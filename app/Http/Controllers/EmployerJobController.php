@@ -98,6 +98,9 @@ class EmployerJobController extends Controller
             'has_bonus' => $request->boolean('benefits.has_bonus'),
             'messenger_whatsapp' => $request->boolean('benefits.messenger_whatsapp'),
             'messenger_telegram' => $request->boolean('benefits.messenger_telegram'),
+            'age_mode' => $request->input('benefits.age_mode', 'any'),
+            'age_min' => $request->input('benefits.age_mode') === 'range' ? $request->input('benefits.age_min') : null,
+            'age_max' => $request->input('benefits.age_mode') === 'range' ? $request->input('benefits.age_max') : null,
         ];
 
         // Process Skills array
@@ -158,6 +161,9 @@ class EmployerJobController extends Controller
             'has_bonus' => $request->boolean('benefits.has_bonus'),
             'messenger_whatsapp' => $request->boolean('benefits.messenger_whatsapp'),
             'messenger_telegram' => $request->boolean('benefits.messenger_telegram'),
+            'age_mode' => $request->input('benefits.age_mode', 'any'),
+            'age_min' => $request->input('benefits.age_mode') === 'range' ? $request->input('benefits.age_min') : null,
+            'age_max' => $request->input('benefits.age_mode') === 'range' ? $request->input('benefits.age_max') : null,
         ];
 
         $skillsInput = $request->input('skills') ?? [];

@@ -242,15 +242,6 @@
         </div>
 
         <div>
-          <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">جنسیت</label>
-          <select name="gender" style="width:100%">
-            <option value="any" @selected(old('gender', $job->gender) == 'any')>فرقی ندارد</option>
-            <option value="male" @selected(old('gender', $job->gender) == 'male')>فقط آقا</option>
-            <option value="female" @selected(old('gender', $job->gender) == 'female')>فقط خانم</option>
-          </select>
-        </div>
-
-        <div>
           <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">وضعیت خدمت سربازی</label>
           <select name="military_service" style="width:100%">
             <option value="not_required" @selected(old('military_service', $job->military_service) == 'not_required')>مهم نیست / فرقی ندارد</option>
@@ -258,6 +249,119 @@
           </select>
         </div>
       </div>
+
+      @php
+        $selectedGender = old('gender', $job->gender ?: 'any');
+        $genderOptions = [
+          'any' => 'تفاوتی ندارد',
+          'prefer_female' => 'ترجیحاً خانم',
+          'prefer_male' => 'ترجیحاً آقا',
+          'female' => 'فقط خانم',
+          'male' => 'فقط آقا',
+        ];
+        $ageMode = old('benefits.age_mode', $job->benefits['age_mode'] ?? 'any');
+        $ageMin = old('benefits.age_min', $job->benefits['age_min'] ?? '');
+        $ageMax = old('benefits.age_max', $job->benefits['age_max'] ?? '');
+      @endphp
+
+      <style>
+        .pill-radio-group { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pill-radio-item { position: relative; cursor: pointer; }
+        .pill-radio-item input { position: absolute; opacity: 0; pointer-events: none; }
+        .pill-radio-item span {
+          display: inline-flex; align-items: center; gap: 5px;
+          padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+          border: 1px solid #cbd5e1; background: #fff; color: #475569; transition: all .15s;
+        }
+        .pill-radio-item input:checked + span {
+          border-color: #2563eb; background: #eff6ff; color: #1d4ed8;
+        }
+        .pill-radio-item input:checked + span::before {
+          content: "✓"; font-weight: 700; font-size: 12px;
+        }
+        .quick-age-btn {
+          padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+          border: 1px solid #e2e8f0; background: #f1f5f9; color: #475569; cursor: pointer;
+          transition: all .15s;
+        }
+        .quick-age-btn:hover, .quick-age-btn.active {
+          border-color: #2563eb; background: #eff6ff; color: #1d4ed8;
+        }
+      </style>
+
+      <div style="margin-bottom:16px">
+        <label style="display:block;margin-bottom:8px;font-size:13px;font-weight:600">جنسیت <span style="color:red">*</span></label>
+        <div class="pill-radio-group">
+          @foreach($genderOptions as $gVal => $gLabel)
+            <label class="pill-radio-item">
+              <input type="radio" name="gender" value="{{ $gVal }}" @checked($selectedGender === $gVal)>
+              <span>{{ $gLabel }}</span>
+            </label>
+          @endforeach
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <label style="display:block;margin-bottom:8px;font-size:13px;font-weight:600">بازه سنی <span style="color:red">*</span></label>
+        <div class="pill-radio-group" style="margin-bottom:12px">
+          <label class="pill-radio-item">
+            <input type="radio" name="benefits[age_mode]" value="any" @checked($ageMode !== 'range') onchange="toggleAgeRangeBox()">
+            <span>تفاوتی ندارد</span>
+          </label>
+          <label class="pill-radio-item">
+            <input type="radio" name="benefits[age_mode]" value="range" @checked($ageMode === 'range') onchange="toggleAgeRangeBox()">
+            <span>تعیین بازه سنی</span>
+          </label>
+        </div>
+
+        <div id="age_range_box" style="{{ $ageMode === 'range' ? '' : 'display:none;' }}">
+          <div class="grid-2" style="margin-bottom:10px">
+            <div>
+              <label style="display:block;margin-bottom:6px;font-size:12.5px;font-weight:600">حداقل سن <span style="color:red">*</span></label>
+              <select name="benefits[age_min]" id="age_min_select" style="width:100%">
+                <option value="">انتخاب کنید</option>
+                @for($age = 18; $age <= 55; $age++)
+                  <option value="{{ $age }}" @selected((string)$ageMin === (string)$age)>{{ $age }} سال</option>
+                @endfor
+              </select>
+            </div>
+            <div>
+              <label style="display:block;margin-bottom:6px;font-size:12.5px;font-weight:600">حداکثر سن <span style="color:red">*</span></label>
+              <select name="benefits[age_max]" id="age_max_select" style="width:100%">
+                <option value="">بدون محدودیت</option>
+                @for($age = 20; $age <= 65; $age++)
+                  <option value="{{ $age }}" @selected((string)$ageMax === (string)$age)>{{ $age }} سال</option>
+                @endfor
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span style="font-size:12.5px;color:var(--muted);margin-left:4px">انتخاب سریع:</span>
+            @foreach([[20,30],[20,35],[25,35],[25,40],[30,40],[30,45]] as [$qMin, $qMax])
+              <button type="button" class="quick-age-btn" onclick="setQuickAge({{ $qMin }}, {{ $qMax }}, this)">
+                {{ $qMin }} تا {{ $qMax }} سال
+              </button>
+            @endforeach
+          </div>
+        </div>
+      </div>
+
+      <script>
+        function toggleAgeRangeBox() {
+          const isRange = document.querySelector('input[name="benefits[age_mode]"][value="range"]')?.checked;
+          const box = document.getElementById('age_range_box');
+          if (box) box.style.display = isRange ? 'block' : 'none';
+        }
+        function setQuickAge(min, max, btn) {
+          const minSel = document.getElementById('age_min_select');
+          const maxSel = document.getElementById('age_max_select');
+          if (minSel) minSel.value = String(min);
+          if (maxSel) maxSel.value = String(max);
+          document.querySelectorAll('.quick-age-btn').forEach(b => b.classList.remove('active'));
+          if (btn) btn.classList.add('active');
+        }
+      </script>
 
       <div style="margin-bottom:16px">
         <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">دستگاه‌ها و مهارت‌های تخصصی (با ویرگول یا کاما جدا کنید)</label>

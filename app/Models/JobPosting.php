@@ -129,9 +129,11 @@ class JobPosting extends Model
     public function getGenderLabelAttribute(): string
     {
         return match ($this->gender) {
-            'male' => 'آقا',
-            'female' => 'خانم',
-            default => 'فرقی ندارد',
+            'male' => 'فقط آقا',
+            'female' => 'فقط خانم',
+            'prefer_male' => 'ترجیحاً آقا',
+            'prefer_female' => 'ترجیحاً خانم',
+            default => 'تفاوتی ندارد',
         };
     }
 

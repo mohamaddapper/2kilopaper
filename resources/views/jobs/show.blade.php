@@ -105,7 +105,7 @@
 
           <div style="background:#f8fafc;padding:12px 14px;border-radius:8px">
             <span style="font-size:12px;color:var(--muted);display:block">جنسیت و خدمت سربازی</span>
-            <b style="font-size:14px;color:var(--text)">{{ $job->gender_label }} {{ $job->military_service === 'exempt_or_done' ? '· کارت پایان خدمت' : '' }}</b>
+            <b style="font-size:14px;color:var(--text)">{{ $job->gender_label }} @if(($job->benefits['age_mode'] ?? 'any') === 'range' && (!empty($job->benefits['age_min']) || !empty($job->benefits['age_max']))) · سن: {{ $job->benefits['age_min'] ?: '۱۸' }} تا {{ $job->benefits['age_max'] ? $job->benefits['age_max'] . ' سال' : 'بدون محدودیت' }} @endif {{ $job->military_service === 'exempt_or_done' ? '· کارت پایان خدمت' : '' }}</b>
           </div>
         </div>
 
