@@ -777,7 +777,7 @@
         </div>
         <div class="field">
           <label>شماره موبایل پشتیبانی</label>
-          <input name="contacts[support_mobile]" value="{{ $cVal('contacts', 'support_mobile') }}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
+          <input name="contacts[support_mobile]" value="{{ $cVal('contacts', 'support_mobile') }}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" style="text-align:right">
           <div style="display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:#475569">
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
               <input type="checkbox" name="contacts[support_whatsapp]" value="1" @checked(old('contacts.support_whatsapp', data_get($company->contacts, 'support_whatsapp')))>
@@ -806,7 +806,7 @@
           </div>
           <div class="field" style="margin-bottom:0">
             <label>شماره تماس مستقیم مدیرعامل</label>
-            <input name="contacts[ceo_phone]" value="{{ $cVal('contacts', 'ceo_phone') }}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
+            <input name="contacts[ceo_phone]" value="{{ $cVal('contacts', 'ceo_phone') }}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" style="text-align:right">
             <div style="display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:#475569">
               <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
                 <input type="checkbox" name="contacts[ceo_whatsapp]" value="1" @checked(old('contacts.ceo_whatsapp', data_get($company->contacts, 'ceo_whatsapp')))>
@@ -827,7 +827,7 @@
           </div>
           <div class="field" style="margin-bottom:0">
             <label>شماره تماس مستقیم مدیر فروش</label>
-            <input name="contacts[sales_phone]" value="{{ $cVal('contacts', 'sales_phone') }}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
+            <input name="contacts[sales_phone]" value="{{ $cVal('contacts', 'sales_phone') }}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" style="text-align:right">
             <div style="display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:#475569">
               <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
                 <input type="checkbox" name="contacts[sales_whatsapp]" value="1" @checked(old('contacts.sales_whatsapp', data_get($company->contacts, 'sales_whatsapp')))>
@@ -848,7 +848,7 @@
           </div>
           <div class="field" style="margin-bottom:0">
             <label>شماره تماس مسئول خرید</label>
-            <input name="contacts[purchase_phone]" value="{{ $cVal('contacts', 'purchase_phone') }}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
+            <input name="contacts[purchase_phone]" value="{{ $cVal('contacts', 'purchase_phone') }}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" style="text-align:right">
             <div style="display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:#475569">
               <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
                 <input type="checkbox" name="contacts[purchase_whatsapp]" value="1" @checked(old('contacts.purchase_whatsapp', data_get($company->contacts, 'purchase_whatsapp')))>
