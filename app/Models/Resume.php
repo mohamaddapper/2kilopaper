@@ -45,15 +45,27 @@ class Resume extends Model
 
     protected $fillable = [
         'user_id',
+        'photo',
         'full_name',
         'phone',
+        'email',
+        'whatsapp',
+        'gender',
+        'birth_year',
+        'military_status',
+        'education_level',
+        'field_of_study',
         'job_title',
         'specialty',
         'machines',
         'province_id',
         'city_id',
+        'address',
         'experience_years',
+        'no_job_record',
+        'career_history',
         'work_type',
+        'attendance_type',
         'needs_accommodation',
         'expected_salary',
         'bio',
@@ -65,8 +77,11 @@ class Resume extends Model
 
     protected $casts = [
         'machines' => 'array',
+        'career_history' => 'array',
+        'no_job_record' => 'boolean',
         'needs_accommodation' => 'boolean',
         'experience_years' => 'integer',
+        'birth_year' => 'integer',
         'views_count' => 'integer',
     ];
 

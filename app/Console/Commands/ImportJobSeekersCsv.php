@@ -1,0 +1,166 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\City;
+use App\Models\Province;
+use App\Models\Resume;
+use Illuminate\Console\Command;
+
+class ImportJobSeekersCsv extends Command
+{
+    protected $signature = 'resumes:import-csv {path? : Path to CSV file}';
+    protected $description = 'Import job seekers from CSV export into resumes table';
+
+    public function handle(): int
+    {
+        $path = $this->argument('path') ?: storage_path('app/import/job_seekers.csv');
+        if (!file_exists($path)) {
+            $this->error("CSV file not found: {$path}");
+            return 1;
+        }
+
+        $handle = fopen($path, 'r');
+        if (!$handle) {
+            $this->error("Cannot open CSV file: {$path}");
+            return 1;
+        }
+
+        $headers = fgetcsv($handle);
+        if (!$headers) {
+            $this->error('Empty CSV.');
+            fclose($handle);
+            return 1;
+        }
+        $headers[0] = preg_replace('/^\xEF\xBB\xBF/', '', $headers[0]);
+
+        $provinces = Province::all();
+        $cities = City::all();
+        $imported = 0;
+
+        while (($row = fgetcsv($handle)) !== false) {
+            if (count($row) !== count($headers)) {
+                continue;
+            }
+            $data = array_combine($headers, $row);
+
+            $firstName = trim($data['field_full_name__first_name'] ?? '');
+            $lastName = trim($data['field_full_name__last_name'] ?? '');
+            $fullName = trim($firstName . ' ' . $lastName);
+            if ($fullName === '') {
+                $fullName = trim($data['frontendsubmit_guest__name'] ?? '');
+            }
+            if ($fullName === '') {
+                $fullName = 'کارجو';
+            }
+
+            $phone = trim($data['field_phone'] ?? '');
+            $jobTitle = trim($data['post_title'] ?? '') ?: 'کارجوی صنعت کاغذ و بسته‌بندی';
+
+            $provName = trim($data['location_address__province'] ?? '');
+            $cityName = trim($data['location_address__city'] ?? '');
+            $province = $provName ? $provinces->first(fn($p) => str_contains($p->name, $provName) || str_contains($provName, $p->name)) : null;
+            $city = $cityName ? $cities->first(fn($c) => str_contains($c->name, $cityName) || str_contains($cityName, $c->name)) : null;
+
+            $workTypeRaw = trim($data['field_cooperation_type_time'] ?? '');
+            $workType = match (true) {
+                str_contains($workTypeRaw, 'پاره') => 'part_time',
+                str_contains($workTypeRaw, 'پروژه') => 'project',
+                default => 'full_time',
+            };
+
+            $genderRaw = trim($data['field_gender'] ?? '');
+            $gender = match ($genderRaw) {
+                'آقا' => 'male',
+                'خانم' => 'female',
+                default => null,
+            };
+
+            $birthYear = preg_replace('/[^0-9]/', '', (string)($data['field_year_of_birth'] ?? ''));
+            $birthYear = ($birthYear !== '' && (int)$birthYear > 1300) ? (int)$birthYear : null;
+
+            $photoFile = trim($data['directory_photos'] ?? '');
+            $photoPath = null;
+            if ($photoFile !== '') {
+                $base = basename(explode(';', $photoFile)[0]);
+                if ($base && file_exists(public_path('uploads/resumes/photos/' . $base))) {
+                    $photoPath = 'uploads/resumes/photos/' . $base;
+                }
+            }
+
+            $resumeFile = trim($data['field_resume_file'] ?? '');
+            $resumePath = null;
+            if ($resumeFile !== '') {
+                $base = basename(explode(';', $resumeFile)[0]);
+                if ($base && file_exists(public_path('uploads/resumes/files/' . $base))) {
+                    $resumePath = 'uploads/resumes/files/' . $base;
+                }
+            }
+
+            $careerHistory = [];
+            $prevTitle = trim($data['field_field_career_history_fieldset__field_previous_job_title'] ?? '');
+            $prevCompany = trim($data['field_field_career_history_fieldset__field_field_name_of_the_company_or_institution'] ?? '');
+            if ($prevTitle !== '' || $prevCompany !== '') {
+                $titles = explode(';', $prevTitle);
+                $companies = explode(';', $prevCompany);
+                $startYears = explode(';', trim($data['field_field_career_history_fieldset__field_field_year_of_starting_work'] ?? ''));
+                $endYears = explode(';', trim($data['field_field_career_history_fieldset__field_field_end_of_work_year'] ?? ''));
+                $stillWorking = explode(';', trim($data['field_field_career_history_fieldset__field_field_i_am_still_working_in_this_company'] ?? ''));
+
+                $count = max(count($titles), count($companies));
+                for ($i = 0; $i < $count; $i++) {
+                    $t = trim($titles[$i] ?? '');
+                    $c = trim($companies[$i] ?? '');
+                    if ($t === '' && $c === '') continue;
+                    $careerHistory[] = [
+                        'job_title' => $t,
+                        'company' => $c,
+                        'start_year' => trim($startYears[$i] ?? ''),
+                        'end_year' => trim($endYears[$i] ?? ''),
+                        'still_working' => !empty(trim($stillWorking[$i] ?? '')),
+                    ];
+                }
+            }
+
+            $bioParts = array_filter([
+                trim(strip_tags($data['field_explanation_of_skills'] ?? '')),
+                trim(strip_tags($data['post_content'] ?? '')),
+            ]);
+            $bio = implode("\n\n", $bioParts) ?: null;
+
+            $status = trim($data['post_status'] ?? '') === 'publish' ? 'approved' : 'pending';
+
+            Resume::updateOrCreate(
+                ['full_name' => $fullName, 'phone' => $phone ?: 'نامشخص'],
+                [
+                    'photo' => $photoPath,
+                    'email' => trim($data['frontendsubmit_guest__email'] ?? '') ?: null,
+                    'whatsapp' => trim($data['field_whatsapp'] ?? '') ?: null,
+                    'gender' => $gender,
+                    'birth_year' => $birthYear,
+                    'military_status' => trim($data['field_military_service_situation'] ?? '') ?: null,
+                    'education_level' => trim($data['field_the_last_level_of_education'] ?? '') ?: null,
+                    'field_of_study' => trim($data['field_field_of_study'] ?? '') ?: null,
+                    'job_title' => $jobTitle,
+                    'province_id' => $province?->id,
+                    'city_id' => $city?->id,
+                    'address' => trim($data['location_address__address'] ?? '') ?: null,
+                    'no_job_record' => !empty(trim($data['field_i_do_not_have_a_job_record'] ?? '')),
+                    'career_history' => !empty($careerHistory) ? $careerHistory : null,
+                    'work_type' => $workType,
+                    'attendance_type' => trim($data['field_conditions_of_attendance'] ?? '') ?: null,
+                    'expected_salary' => trim($data['field_minimum_salary_requested'] ?? '') ?: null,
+                    'bio' => $bio,
+                    'resume_file' => $resumePath,
+                    'availability' => 'available',
+                    'status' => $status,
+                ]
+            );
+            $imported++;
+        }
+
+        fclose($handle);
+        $this->info("Imported {$imported} job seeker resumes.");
+        return 0;
+    }
+}
