@@ -9,7 +9,7 @@ use Illuminate\Console\Command;
 
 class ImportJobSeekersCsv extends Command
 {
-    protected $signature = 'resumes:import-csv {path? : Path to CSV file}';
+    protected $signature = 'resumes:import-csv {path? : Path to CSV file} {--only-career : Only fix career_history without overwriting other fields}';
     protected $description = 'Import job seekers from CSV export into resumes table';
 
     public function handle(): int
@@ -128,25 +128,37 @@ class ImportJobSeekersCsv extends Command
             $prevTitle = trim($data['field_field_career_history_fieldset__field_previous_job_title'] ?? '');
             $prevCompany = trim($data['field_field_career_history_fieldset__field_field_name_of_the_company_or_institution'] ?? '');
             if ($prevTitle !== '' || $prevCompany !== '') {
-                $titles = explode(';', $prevTitle);
-                $companies = explode(';', $prevCompany);
-                $startYears = explode(';', trim($data['field_field_career_history_fieldset__field_field_year_of_starting_work'] ?? ''));
-                $endYears = explode(';', trim($data['field_field_career_history_fieldset__field_field_end_of_work_year'] ?? ''));
-                $stillWorking = explode(';', trim($data['field_field_career_history_fieldset__field_field_i_am_still_working_in_this_company'] ?? ''));
+                $splitField = fn($v) => preg_split('/%%|;/', (string)$v);
+                $titles = $splitField($prevTitle);
+                $companies = $splitField($prevCompany);
+                $startYears = $splitField(trim($data['field_field_career_history_fieldset__field_field_year_of_starting_work'] ?? ''));
+                $endYears = $splitField(trim($data['field_field_career_history_fieldset__field_field_end_of_work_year'] ?? ''));
+                $stillWorking = $splitField(trim($data['field_field_career_history_fieldset__field_field_i_am_still_working_in_this_company'] ?? ''));
 
                 $count = max(count($titles), count($companies));
                 for ($i = 0; $i < $count; $i++) {
                     $t = trim($titles[$i] ?? '');
                     $c = trim($companies[$i] ?? '');
                     if ($t === '' && $c === '') continue;
+                    $sw = trim($stillWorking[$i] ?? '');
                     $careerHistory[] = [
                         'job_title' => $t,
                         'company' => $c,
                         'start_year' => trim($startYears[$i] ?? ''),
                         'end_year' => trim($endYears[$i] ?? ''),
-                        'still_working' => !empty(trim($stillWorking[$i] ?? '')),
+                        'still_working' => $sw === '1' || strtolower($sw) === 'true' || $sw === 'بله',
                     ];
                 }
+            }
+
+            if ($this->option('only-career')) {
+                if (!empty($careerHistory)) {
+                    Resume::where('full_name', $fullName)
+                        ->where('phone', $phone ?: 'نامشخص')
+                        ->update(['career_history' => $careerHistory]);
+                    $imported++;
+                }
+                continue;
             }
 
             $bioParts = array_filter([

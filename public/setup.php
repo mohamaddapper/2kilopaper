@@ -138,6 +138,11 @@ try {
         }
         $kernel->call('resumes:import-csv');
         echo '<pre>' . htmlspecialchars($kernel->output()) . '</pre>';
+    } elseif ($action === 'fix_career_history') {
+        echo '<p><b>۴. اصلاح سوابق شغلی رزومه‌ها (بدون تغییر سایر فیلدها):</b></p>';
+        @set_time_limit(300);
+        $kernel->call('resumes:import-csv', ['--only-career' => true]);
+        echo '<pre>' . htmlspecialchars($kernel->output()) . '</pre>';
     } elseif ($action === 'seed') {
         echo '<p><b>۴. ورود اطلاعات دسته‌ها و استان/شهرها:</b></p>';
         $kernel->call('db:seed', ['--class' => 'CategorySeeder', '--force' => true]);
