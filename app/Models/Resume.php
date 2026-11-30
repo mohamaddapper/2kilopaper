@@ -122,4 +122,12 @@ class Resume extends Model
 
         return $user->companies()->get()->contains(fn (Company $c) => $c->hasActiveBenefits());
     }
+
+    public function maskedName(): string
+    {
+        $parts = preg_split('/\s+/u', trim($this->full_name ?: ''));
+        $first = mb_substr($parts[0] ?? '', 0, 1, 'UTF-8');
+        $last = count($parts) > 1 ? mb_substr($parts[count($parts) - 1], 0, 1, 'UTF-8') : '';
+        return trim($first . ($last !== '' ? '. ' . $last . '.' : '.'));
+    }
 }
