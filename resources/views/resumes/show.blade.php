@@ -49,7 +49,7 @@
         <span style="color:var(--muted);display:block;font-size:11.5px">موقعیت مکانی</span>
         <b style="color:var(--text)">{{ $resume->province->name ?? 'ایران' }}{{ $resume->city ? ' · ' . $resume->city->name : '' }}</b>
         @if($canSeeContact && $resume->address)
-          <span style="display:block;font-size:11.5px;color:var(--muted);margin-top:2px">{{ $resume->address }}</span>
+          <span style="display:block;font-size:13px;color:#475569;margin-top:4px">{{ $resume->address }}</span>
         @endif
       </div>
       @if($resume->gender || $resume->birth_year)
@@ -84,7 +84,12 @@
       </div>
       <div>
         <span style="color:var(--muted);display:block;font-size:11.5px">حقوق درخواستی</span>
-        <b style="color:var(--text)">{{ $resume->expected_salary ?: 'توافقی' }}</b>
+        @php
+          $salRaw = trim((string)($resume->expected_salary ?? ''));
+          $salClean = preg_replace('/[^0-9]/', '', strtr($salRaw, ['۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9']));
+          $salFormatted = ($salClean !== '' && preg_match('/^[0-9,\s\/۰-۹]+$/u', $salRaw)) ? $faDigits(number_format((int)$salClean)) . ' تومان' : ($salRaw ?: 'توافقی');
+        @endphp
+        <b style="color:var(--text)">{{ $salFormatted }}</b>
       </div>
     </div>
 
@@ -97,10 +102,10 @@
               <div>
                 <b style="color:var(--text)">{{ $hist['job_title'] ?? '' }}</b>
                 @if($canSeeContact && !empty($hist['company']))
-                  <span style="color:var(--muted)">در {{ $hist['company'] }}</span>
+                  <span style="color:#475569;font-size:13.5px">در {{ $hist['company'] }}</span>
                 @endif
               </div>
-              <span style="font-size:12px;color:var(--muted)">
+              <span style="font-size:13.5px;color:#475569">
                 @if(!empty($hist['start_year'])) از {{ $faDigits($hist['start_year']) }} @endif
                 @if(!empty($hist['still_working']))
                   تاکنون (مشغول به کار)
