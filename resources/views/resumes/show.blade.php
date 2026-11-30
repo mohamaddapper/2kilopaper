@@ -7,10 +7,15 @@
   </div>
 
   <div class="card" style="padding:26px;margin-bottom:20px">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px">
-      <div>
-        <h1 style="margin:0 0 6px;font-size:22px;color:var(--text)">{{ $resume->job_title }}</h1>
-        <div style="font-size:15px;font-weight:700;color:var(--primary)">{{ $resume->full_name }}</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:14px">
+        @if($resume->photo)
+          <img src="{{ asset($resume->photo) }}" alt="{{ $resume->full_name }}" style="width:72px;height:72px;border-radius:12px;object-fit:cover;border:1px solid #e2e8f0;flex-shrink:0">
+        @endif
+        <div>
+          <h1 style="margin:0 0 6px;font-size:22px;color:var(--text)">{{ $resume->job_title }}</h1>
+          <div style="font-size:15px;font-weight:700;color:var(--primary)">{{ $resume->full_name }}</div>
+        </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <span class="badge ok" style="font-size:12.5px;padding:4px 12px">
@@ -22,28 +27,75 @@
       </div>
     </div>
 
+    @php
+      $faDigits = fn($v) => strtr((string)$v, ['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']);
+    @endphp
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;padding:14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);margin-bottom:20px;font-size:13px">
       <div>
         <span style="color:var(--muted);display:block;font-size:11.5px">موقعیت مکانی</span>
         <b style="color:var(--text)">{{ $resume->province->name ?? 'ایران' }}{{ $resume->city ? ' · ' . $resume->city->name : '' }}</b>
+        @if($resume->address)
+          <span style="display:block;font-size:11.5px;color:var(--muted);margin-top:2px">{{ $resume->address }}</span>
+        @endif
       </div>
-      <div>
-        <span style="color:var(--muted);display:block;font-size:11.5px">سابقه کار مرتبط</span>
-        <b style="color:var(--text)">{{ $resume->experience_years > 0 ? $resume->experience_years . ' سال' : 'تازه‌کار / زیر ۱ سال' }}</b>
-      </div>
+      @if($resume->gender || $resume->birth_year)
+        <div>
+          <span style="color:var(--muted);display:block;font-size:11.5px">جنسیت و سال تولد</span>
+          <b style="color:var(--text)">
+            {{ $resume->gender === 'female' ? 'خانم' : ($resume->gender === 'male' ? 'آقا' : '') }}
+            @if($resume->birth_year)
+              {{ $resume->gender ? '·' : '' }} متولد {{ $faDigits($resume->birth_year) }}
+            @endif
+          </b>
+        </div>
+      @endif
+      @if($resume->gender !== 'female' && $resume->military_status)
+        <div>
+          <span style="color:var(--muted);display:block;font-size:11.5px">نظام وظیفه</span>
+          <b style="color:var(--text)">{{ $resume->military_status }}</b>
+        </div>
+      @endif
+      @if($resume->education_level || $resume->field_of_study)
+        <div>
+          <span style="color:var(--muted);display:block;font-size:11.5px">تحصیلات</span>
+          <b style="color:var(--text)">{{ $resume->education_level }}{{ $resume->field_of_study ? ' · ' . $resume->field_of_study : '' }}</b>
+        </div>
+      @endif
       <div>
         <span style="color:var(--muted);display:block;font-size:11.5px">نوع همکاری</span>
-        <b style="color:var(--text)">{{ $resume->workTypeLabel() }}</b>
+        <b style="color:var(--text)">{{ $resume->workTypeLabel() }}{{ $resume->attendance_type ? ' (' . $resume->attendance_type . ')' : '' }}</b>
       </div>
       <div>
         <span style="color:var(--muted);display:block;font-size:11.5px">حقوق درخواستی</span>
         <b style="color:var(--text)">{{ $resume->expected_salary ?: 'توافقی' }}</b>
       </div>
-      <div>
-        <span style="color:var(--muted);display:block;font-size:11.5px">اسکان / خوابگاه</span>
-        <b style="color:var(--text)">{{ $resume->needs_accommodation ? 'نیاز به خوابگاه / اسکان دارد' : 'نیاز ندارد' }}</b>
-      </div>
     </div>
+
+    @if(!$resume->no_job_record && !empty($resume->career_history))
+      <div style="margin-bottom:22px">
+        <h3 style="margin:0 0 10px;font-size:15px;color:var(--text)">سوابق شغلی</h3>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          @foreach((array)$resume->career_history as $hist)
+            <div style="padding:10px 14px;border-radius:8px;background:#f8fafc;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13.5px">
+              <div>
+                <b style="color:var(--text)">{{ $hist['job_title'] ?? '' }}</b>
+                @if(!empty($hist['company']))
+                  <span style="color:var(--muted)">در {{ $hist['company'] }}</span>
+                @endif
+              </div>
+              <span style="font-size:12px;color:var(--muted)">
+                @if(!empty($hist['start_year'])) از {{ $faDigits($hist['start_year']) }} @endif
+                @if(!empty($hist['still_working']))
+                  تاکنون (مشغول به کار)
+                @elseif(!empty($hist['end_year']))
+                  تا {{ $faDigits($hist['end_year']) }}
+                @endif
+              </span>
+            </div>
+          @endforeach
+        </div>
+      </div>
+    @endif
 
     @if(!empty($resume->machines))
       <div style="margin-bottom:20px">
@@ -68,10 +120,18 @@
       @if($canSeeContact)
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
           <div>
-            <div style="font-size:12.5px;color:#047857;font-weight:700;margin-bottom:4px">اطلاعات تماس کارجو</div>
-            <a href="tel:{{ $resume->phone }}" style="font-size:18px;font-weight:900;color:#065f46;direction:ltr;display:inline-block;text-decoration:none">
-              {!! svg_icon('phone', 16) !!} {{ $resume->phone }}
-            </a>
+            <div style="font-size:12.5px;color:#047857;font-weight:700;margin-bottom:6px">اطلاعات تماس کارجو</div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+              <a href="tel:{{ $resume->phone }}" style="font-size:17px;font-weight:900;color:#065f46;direction:ltr;display:inline-block;text-decoration:none">
+                {!! svg_icon('phone', 16) !!} {{ $resume->phone }}
+              </a>
+              @if($resume->whatsapp)
+                <span style="font-size:14px;font-weight:700;color:#047857;direction:ltr">پیام‌رسان: {{ $resume->whatsapp }}</span>
+              @endif
+              @if($resume->email)
+                <a href="mailto:{{ $resume->email }}" style="font-size:14px;color:#047857;direction:ltr;text-decoration:none">{{ $resume->email }}</a>
+              @endif
+            </div>
           </div>
           @if($resume->resume_file)
             <a href="{{ asset($resume->resume_file) }}" target="_blank" class="btn small" style="background:#059669;color:#fff">
