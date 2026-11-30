@@ -812,6 +812,26 @@ document.addEventListener('click', function(e) {
       if (el.value) el.value = toEn(el.value);
     });
   }, true);
+
+  function formatThousandSep(val) {
+    const en = toEn(String(val || ''));
+    const digits = en.replace(/[^0-9]/g, '');
+    if (!digits) return val;
+    if (/^[0-9,\s۰-۹]+$/.test(String(val).trim())) {
+      return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+    return val;
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.price-format').forEach(el => {
+      if (el.value) el.value = formatThousandSep(el.value);
+    });
+  });
+  document.addEventListener('input', function(e) {
+    if (e.target && e.target.classList && e.target.classList.contains('price-format')) {
+      e.target.value = formatThousandSep(e.target.value);
+    }
+  });
 })();
 </script>
 </body>

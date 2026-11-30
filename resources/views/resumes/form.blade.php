@@ -302,7 +302,7 @@
         </div>
         <div class="field">
           <label>حداقل حقوق درخواستی (تومان)</label>
-          <input name="expected_salary" value="{{ old('expected_salary', $resume->expected_salary) }}" placeholder="مثال: ۲۰,۰۰۰,۰۰۰ تومان یا توافقی">
+          <input name="expected_salary" class="price-format" value="{{ old('expected_salary', $resume->expected_salary) }}" placeholder="مثال: 20,000,000 یا توافقی">
         </div>
       </div>
 
