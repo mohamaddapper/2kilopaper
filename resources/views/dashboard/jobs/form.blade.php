@@ -13,6 +13,12 @@
     <a href="{{ request('return_to') ?: route('dashboard') . '#jobs' }}" class="btn ghost small">{{ request('return_to') ? 'بازگشت به آگهی' : 'بازگشت به میز کار' }}</a>
   </div>
 
+  @if(!empty($copiedFromTitle))
+    <div class="card" style="border-color:#3b82f6;background:#eff6ff;color:#1e40af;margin-bottom:20px;padding:12px 18px;font-size:13.5px">
+      در حال ایجاد آگهی جدید با مشخصات کپی‌شده از <b>«{{ $copiedFromTitle }}»</b> — کافیست عنوان شغلی جدید را وارد کنید.
+    </div>
+  @endif
+
   @if($errors->any())
     <div class="card" style="border-color:#ef4444;background:#fef2f2;color:#991b1b;margin-bottom:20px;padding:14px 18px">
       <b style="display:block;margin-bottom:6px">لطفاً موارد زیر را اصلاح فرمایید:</b>
@@ -314,10 +320,15 @@
       </div>
     </div>
 
-    <div style="display:flex;gap:12px;align-items:center;margin-top:10px">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px">
       <button type="submit" class="btn" style="padding:12px 36px;font-size:16px;font-weight:700">
         {{ $job->exists ? 'ذخیره تغییرات آگهی' : ' انتشار آگهی استخدام' }}
       </button>
+      @if(!$job->exists)
+        <button type="submit" name="after_save" value="create_another" class="btn ghost" style="padding:12px 22px;font-size:14px;font-weight:700;border-color:var(--primary);color:var(--primary)">
+          ذخیره و ثبت آگهی بعدی
+        </button>
+      @endif
       <a href="{{ request('return_to') ?: route('dashboard') . '#jobs' }}" class="btn ghost">انصراف</a>
     </div>
 
@@ -327,6 +338,9 @@
 <script>
 const locationsTree = @json($locationsTree);
 const currentCityId = '{{ old("city_id", $job->city_id) }}';
+const companyDefaults = @json($companyDefaults ?? []);
+const isCreateMode = {{ !$job->exists ? 'true' : 'false' }};
+const isCopiedMode = {{ !empty($copiedFromTitle) ? 'true' : 'false' }};
 
 function updateCities() {
  const provSelect = document.getElementById('job_province');
@@ -422,6 +436,37 @@ document.addEventListener('DOMContentLoaded', function() {
  updateSalaryHelper(this, helperId);
  });
  });
+
+ function applyCompanyDefaults(companyId) {
+  const def = companyDefaults[companyId];
+  if (!def) return;
+  const provSelect = document.getElementById('job_province');
+  const citySelect = document.getElementById('job_city');
+  const addrInput = document.querySelector('input[name="address"]');
+  const phoneInput = document.querySelector('input[name="contact_phone"]');
+  const emailInput = document.querySelector('input[name="contact_email"]');
+
+  if (provSelect && !provSelect.value && def.province_id) {
+   provSelect.value = String(def.province_id);
+   updateCities();
+   if (citySelect && def.city_id) {
+    citySelect.value = String(def.city_id);
+   }
+  }
+  if (addrInput && !addrInput.value && def.address) addrInput.value = def.address;
+  if (phoneInput && !phoneInput.value && def.contact_phone) phoneInput.value = def.contact_phone;
+  if (emailInput && !emailInput.value && def.contact_email) emailInput.value = def.contact_email;
+ }
+
+ const companySelect = document.querySelector('select[name="company_id"]');
+ if (companySelect && isCreateMode) {
+  companySelect.addEventListener('change', function() {
+   applyCompanyDefaults(this.value);
+  });
+  if (!isCopiedMode && companySelect.value) {
+   applyCompanyDefaults(companySelect.value);
+  }
+ }
 });
 </script>
 @endsection

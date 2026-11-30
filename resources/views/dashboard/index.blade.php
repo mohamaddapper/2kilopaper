@@ -428,6 +428,7 @@
                         رزومه‌ها ({{ $job->applications->count() }})
                       </a>
                       <a href="{{ route('employer.jobs.edit', $job) }}" class="btn ghost small" style="font-size:12px;padding:3px 10px">ویرایش</a>
+                      <a href="{{ route('employer.jobs.create', ['copy_from' => $job->id]) }}" class="btn ghost small" style="font-size:12px;padding:3px 10px" title="ایجاد آگهی جدید با مشخصات این آگهی">کپی</a>
                       <form method="post" action="{{ route('employer.jobs.toggle', $job) }}" style="display:inline">
                         @csrf
                         <button type="submit" class="btn ghost small" style="font-size:12px;padding:3px 8px" title="تغییر وضعیت فعال/متوقف">

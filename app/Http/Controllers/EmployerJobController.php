@@ -24,7 +24,7 @@ class EmployerJobController extends Controller
         return $user->companies()->get()->contains(fn (Company $c) => $c->hasActiveBenefits());
     }
 
-    public function create()
+    public function create(Request $request)
     {
         if (!$this->userCanPostJobs()) {
             return redirect()->route('dashboard')
@@ -32,7 +32,7 @@ class EmployerJobController extends Controller
         }
 
         $companies = auth()->user()->isAdmin()
-            ? Company::orderBy('name')->get(['id', 'name'])
+            ? Company::orderBy('name')->get(['id', 'name', 'province_id', 'city_id', 'address', 'phone', 'email'])
             : auth()->user()->companies()->get();
         $categories = Category::whereNull('parent_id')->with('children')->get();
         $provinces = Province::with('cities')->orderBy('name')->get();
@@ -45,8 +45,32 @@ class EmployerJobController extends Controller
         });
 
         $job = new JobPosting();
+        $copiedFromTitle = null;
 
-        return view('dashboard.jobs.form', compact('companies', 'categories', 'provinces', 'locationsTree', 'job'));
+        if ($request->filled('copy_from')) {
+            $source = JobPosting::find($request->input('copy_from'));
+            if ($source && ($source->user_id === auth()->id() || auth()->user()->isAdmin())) {
+                $copiedFromTitle = $source->title;
+                $job = $source->replicate();
+                $job->title = '';
+            }
+        }
+
+        $companyDefaults = [];
+        foreach ($companies as $c) {
+            $latestJob = JobPosting::where('company_id', $c->id)->latest('id')->first();
+            $companyDefaults[$c->id] = [
+                'province_id' => $latestJob?->province_id ?? $c->province_id,
+                'city_id' => $latestJob?->city_id ?? $c->city_id,
+                'address' => $latestJob?->address ?? $c->address,
+                'contact_phone' => $latestJob?->contact_phone ?? $c->phone,
+                'contact_email' => $latestJob?->contact_email ?? $c->email,
+                'workplace_type' => $latestJob?->workplace_type,
+                'contact_type' => $latestJob?->contact_type,
+            ];
+        }
+
+        return view('dashboard.jobs.form', compact('companies', 'categories', 'provinces', 'locationsTree', 'job', 'copiedFromTitle', 'companyDefaults'));
     }
 
     public function store(Request $request)
@@ -81,7 +105,12 @@ class EmployerJobController extends Controller
         }
         $validated['skills'] = array_values(array_filter(is_array($skillsInput) ? $skillsInput : []));
 
-        JobPosting::create($validated);
+        $created = JobPosting::create($validated);
+
+        if ($request->input('after_save') === 'create_another') {
+            return redirect()->route('employer.jobs.create', ['copy_from' => $created->id])
+                ->with('ok', 'آگهی «' . $created->title . '» منتشر شد! مشخصات قبلی آماده است؛ عنوان شغلی بعدی را وارد کنید.');
+        }
 
         return redirect()->to(route('dashboard') . '#jobs')->with('ok', 'آگهی استخدام با موفقیت ثبت و منتشر گردید.');
     }
