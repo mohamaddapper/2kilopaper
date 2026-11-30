@@ -60,9 +60,22 @@ class ImportJobSeekersCsv extends Command
             $normalize = fn($s) => trim(preg_replace('/^(استان|شهرستان|شهر|دهستان)\s+/u', '', str_replace(['ي', 'ك', '‌'], ['ی', 'ک', ' '], trim((string)$s))));
             $provName = $normalize($data['location_address__province'] ?? '');
             $cityName = $normalize($data['location_address__city'] ?? '');
+            $termId = strtolower(trim($data['location_address__term_id'] ?? ''));
+
             $province = $provName ? $provinces->first(fn($p) => str_contains($normalize($p->name), $provName) || str_contains($provName, $normalize($p->name))) : null;
+            if (!$province && $termId !== '') {
+                $province = $provinces->first(fn($p) => $p->slug && str_contains($termId, strtolower($p->slug)));
+            }
+
             $cityPool = $province ? $cities->where('province_id', $province->id) : $cities;
             $city = $cityName ? $cityPool->first(fn($c) => str_contains($normalize($c->name), $cityName) || str_contains($cityName, $normalize($c->name))) : null;
+            if (!$city && $termId !== '') {
+                $termParts = array_filter(explode('-', $termId));
+                $city = $cityPool->first(fn($c) => $c->slug && (strtolower($c->slug) === $termId || in_array(strtolower($c->slug), $termParts, true)));
+            }
+            if ($city && !$province) {
+                $province = $provinces->firstWhere('id', $city->province_id);
+            }
 
             $normPhone = fn($p) => preg_replace('/[^0-9]/', '', strtr(trim((string)$p), ['۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9','٠'=>'0','١'=>'1','٢'=>'2','٣'=>'3','٤'=>'4','٥'=>'5','٦'=>'6','٧'=>'7','٨'=>'8','٩'=>'9']));
             $phoneDigits = $normPhone($phone);
@@ -159,7 +172,7 @@ class ImportJobSeekersCsv extends Command
                     'job_title' => $jobTitle,
                     'province_id' => $province?->id,
                     'city_id' => $city?->id,
-                    'address' => trim($data['location_address__address'] ?? '') ?: null,
+                    'address' => trim($data['location_address__address'] ?? '') ?: (trim($data['location_address__street'] ?? '') ?: null),
                     'no_job_record' => !empty(trim($data['field_i_do_not_have_a_job_record'] ?? '')),
                     'career_history' => !empty($careerHistory) ? $careerHistory : null,
                     'work_type' => $workType,
