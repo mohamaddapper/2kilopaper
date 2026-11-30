@@ -280,6 +280,7 @@
           content: "✓"; font-weight: 700; font-size: 12px;
         }
         .quick-age-btn {
+          font-family: inherit;
           padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
           border: 1px solid #e2e8f0; background: #f1f5f9; color: #475569; cursor: pointer;
           transition: all .15s;
