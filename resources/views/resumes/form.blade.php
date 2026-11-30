@@ -306,13 +306,6 @@
         </div>
       </div>
 
-      <div style="margin-top:10px">
-        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
-          <input type="checkbox" name="needs_accommodation" value="1" @checked(old('needs_accommodation', $resume->needs_accommodation))>
-          <span>نیاز به خوابگاه / اسکان دارم</span>
-        </label>
-      </div>
-
       <div class="field" style="margin-top:14px">
         <label>توضیحات تکمیلی و شرح مهارت‌ها</label>
         <textarea name="bio" rows="4" placeholder="درباره توانایی‌ها، دستگاه‌هایی که با آن‌ها کار کرده‌اید و سوابق خود بنویسید...">{{ old('bio', $resume->bio) }}</textarea>
