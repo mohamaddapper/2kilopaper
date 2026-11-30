@@ -92,7 +92,7 @@ class ImportJobSeekersCsv extends Command
             $workTypeRaw = trim($data['field_cooperation_type_time'] ?? '');
             $workType = match (true) {
                 str_contains($workTypeRaw, 'پاره') => 'part_time',
-                str_contains($workTypeRaw, 'پروژه') => 'project',
+                str_contains($workTypeRaw, 'پروژه') || str_contains($workTypeRaw, 'توافقی') => 'project',
                 default => 'full_time',
             };
 
