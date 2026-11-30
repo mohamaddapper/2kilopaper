@@ -154,8 +154,8 @@
         @if(data_get($company->tech_specs, 'established_year'))
           <span>{!! svg_icon('calendar', 15) !!} <b>تأسیس:</b> {{ data_get($company->tech_specs, 'established_year') }}</span>
         @endif
-        <span>{!! svg_icon('eye', 15) !!} <b>بازدید:</b> {{ number_format($company->views_count ?? 0) }}</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg> <b>ذخیره:</b> <span id="header-bookmarks-count">{{ number_format($bookmarksCount) }}</span></span>
+        <span title="بازدید">{!! svg_icon('eye', 15) !!} {{ number_format($company->views_count ?? 0) }}</span>
+        <span title="ذخیره"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg> <span id="header-bookmarks-count">{{ number_format($bookmarksCount) }}</span></span>
       </div>
 
       <!-- برچسب‌های دسته‌بندی و زمینه‌های فعالیت به تفکیک نقش -->
