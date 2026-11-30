@@ -243,7 +243,7 @@
           <label>دسته‌بندی تخصصی</label>
           <select name="specialty">
             <option value="">انتخاب کنید...</option>
-            @foreach($specialties as $sp)
+            @foreach(\App\Models\Resume::SPECIALTIES as $sp)
               <option value="{{ $sp }}" @selected(old('specialty', $resume->specialty) == $sp)>{{ $sp }}</option>
             @endforeach
           </select>
@@ -296,7 +296,7 @@
       <div class="field" style="margin-top:14px">
         <label>آشنایی با دستگاه‌ها و مهارت‌های تخصصی صنعت</label>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:6px">
-          @foreach($machineSkills as $skill)
+          @foreach(\App\Models\Resume::MACHINE_SKILLS as $skill)
             <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;background:#f8fafc;padding:7px 10px;border-radius:8px;border:1px solid #e2e8f0">
               <input type="checkbox" name="machines[]" value="{{ $skill }}" @checked(in_array($skill, $selectedMachines))>
               <span>{{ $skill }}</span>
@@ -331,7 +331,7 @@
 </div>
 
 <script>
-const resumeLocations = @json($locationsTree);
+const resumeLocations = @json($locationsTree ?? $provinces->map(fn($p) => ['id' => $p->id, 'name' => $p->name, 'cities' => $p->cities->map(fn($c) => ['id' => $c->id, 'name' => $c->name])]));
 const currentResumeCityId = '{{ old("city_id", $resume->city_id) }}';
 let careerIndex = {{ count($careerHistory) }};
 
