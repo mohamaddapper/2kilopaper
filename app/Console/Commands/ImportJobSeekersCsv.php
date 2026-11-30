@@ -57,10 +57,23 @@ class ImportJobSeekersCsv extends Command
             $phone = trim($data['field_phone'] ?? '');
             $jobTitle = trim($data['post_title'] ?? '') ?: 'کارجوی صنعت کاغذ و بسته‌بندی';
 
-            $provName = trim($data['location_address__province'] ?? '');
-            $cityName = trim($data['location_address__city'] ?? '');
-            $province = $provName ? $provinces->first(fn($p) => str_contains($p->name, $provName) || str_contains($provName, $p->name)) : null;
-            $city = $cityName ? $cities->first(fn($c) => str_contains($c->name, $cityName) || str_contains($cityName, $c->name)) : null;
+            $normalize = fn($s) => str_replace(['ي', 'ك', '‌'], ['ی', 'ک', ' '], trim((string)$s));
+            $provName = $normalize($data['location_address__province'] ?? '');
+            $cityName = $normalize($data['location_address__city'] ?? '');
+            $province = $provName ? $provinces->first(fn($p) => str_contains($normalize($p->name), $provName) || str_contains($provName, $normalize($p->name))) : null;
+            $city = $cityName ? $cities->first(fn($c) => str_contains($normalize($c->name), $cityName) || str_contains($cityName, $normalize($c->name))) : null;
+
+            $normPhone = fn($p) => preg_replace('/[^0-9]/', '', strtr(trim((string)$p), ['۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9','٠'=>'0','١'=>'1','٢'=>'2','٣'=>'3','٤'=>'4','٥'=>'5','٦'=>'6','٧'=>'7','٨'=>'8','٩'=>'9']));
+            $phoneDigits = $normPhone($phone);
+            $waRaw = trim($data['field_whatsapp'] ?? '');
+            $waDigits = $normPhone($waRaw);
+            $messengers = ['phone' => [], 'whatsapp' => []];
+            if ($waDigits !== '' && $phoneDigits !== '' && $waDigits === $phoneDigits) {
+                $waRaw = null;
+                $messengers['phone'][] = 'whatsapp';
+            } elseif ($waRaw !== '') {
+                $messengers['whatsapp'][] = 'whatsapp';
+            }
 
             $workTypeRaw = trim($data['field_cooperation_type_time'] ?? '');
             $workType = match (true) {
@@ -135,7 +148,8 @@ class ImportJobSeekersCsv extends Command
                 [
                     'photo' => $photoPath,
                     'email' => trim($data['frontendsubmit_guest__email'] ?? '') ?: null,
-                    'whatsapp' => trim($data['field_whatsapp'] ?? '') ?: null,
+                    'whatsapp' => $waRaw ?: null,
+                    'messengers' => $messengers,
                     'gender' => $gender,
                     'birth_year' => $birthYear,
                     'military_status' => trim($data['field_military_service_situation'] ?? '') ?: null,
