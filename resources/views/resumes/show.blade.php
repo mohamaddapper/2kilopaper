@@ -10,9 +10,16 @@
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:16px">
       <div style="display:flex;align-items:center;gap:14px">
         @if($resume->photo)
-          <div style="width:72px;height:72px;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;flex-shrink:0">
-            <img src="{{ asset($resume->photo) }}" alt="{{ $canSeeContact ? $resume->full_name : 'تصویر کارجو' }}" style="width:100%;height:100%;object-fit:cover;display:block;{{ $canSeeContact ? '' : 'filter:blur(8px);transform:scale(1.12);' }}">
-          </div>
+          @if($canSeeContact)
+            <div style="width:72px;height:72px;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;flex-shrink:0">
+              <img src="{{ asset($resume->photo) }}" alt="{{ $resume->full_name }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            </div>
+          @else
+            <div title="تصویر برای مشترکین قابل مشاهده است" style="width:72px;height:72px;border-radius:12px;border:1px solid #cbd5e1;background:linear-gradient(135deg,#f1f5f9,#e2e8f0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex-shrink:0;color:#64748b">
+              {!! svg_icon('lock', 18) !!}
+              <span style="font-size:11px;font-weight:700">{{ $resume->maskedName() }}</span>
+            </div>
+          @endif
         @endif
         <div>
           <h1 style="margin:0 0 6px;font-size:22px;color:var(--text)">{{ $resume->job_title }}</h1>
