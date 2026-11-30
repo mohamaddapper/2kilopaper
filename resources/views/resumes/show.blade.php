@@ -18,6 +18,11 @@
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        @if(auth()->check() && ($resume->user_id === auth()->id() || auth()->user()->isAdmin()))
+          <a href="{{ route('resumes.edit', $resume) }}" class="btn small ghost" style="font-size:12.5px;padding:4px 12px">
+            {!! svg_icon('edit', 14) !!} ویرایش رزومه
+          </a>
+        @endif
         <span class="badge ok" style="font-size:12.5px;padding:4px 12px">
           {{ $resume->availability === 'available' ? 'آماده به کار' : 'مشغول به کار' }}
         </span>
