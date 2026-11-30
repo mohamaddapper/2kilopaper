@@ -57,11 +57,12 @@ class ImportJobSeekersCsv extends Command
             $phone = trim($data['field_phone'] ?? '');
             $jobTitle = trim($data['post_title'] ?? '') ?: 'کارجوی صنعت کاغذ و بسته‌بندی';
 
-            $normalize = fn($s) => str_replace(['ي', 'ك', '‌'], ['ی', 'ک', ' '], trim((string)$s));
+            $normalize = fn($s) => trim(preg_replace('/^(استان|شهرستان|شهر|دهستان)\s+/u', '', str_replace(['ي', 'ك', '‌'], ['ی', 'ک', ' '], trim((string)$s))));
             $provName = $normalize($data['location_address__province'] ?? '');
             $cityName = $normalize($data['location_address__city'] ?? '');
             $province = $provName ? $provinces->first(fn($p) => str_contains($normalize($p->name), $provName) || str_contains($provName, $normalize($p->name))) : null;
-            $city = $cityName ? $cities->first(fn($c) => str_contains($normalize($c->name), $cityName) || str_contains($cityName, $normalize($c->name))) : null;
+            $cityPool = $province ? $cities->where('province_id', $province->id) : $cities;
+            $city = $cityName ? $cityPool->first(fn($c) => str_contains($normalize($c->name), $cityName) || str_contains($cityName, $normalize($c->name))) : null;
 
             $normPhone = fn($p) => preg_replace('/[^0-9]/', '', strtr(trim((string)$p), ['۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9','٠'=>'0','١'=>'1','٢'=>'2','٣'=>'3','٤'=>'4','٥'=>'5','٦'=>'6','٧'=>'7','٨'=>'8','٩'=>'9']));
             $phoneDigits = $normPhone($phone);
