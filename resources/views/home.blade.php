@@ -447,7 +447,7 @@
                 <span class="badge" style="background:#fee2e2;color:#b91c1c;font-size:11px">فوری</span>
               @endif
               <span class="badge" style="background:#eef2ff;color:#4338ca;font-size:11px">
-                {{ $job->job_type ?? 'تمام وقت' }}
+                {{ $job->job_type_label }}
               </span>
             </div>
           </a>
