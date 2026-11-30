@@ -752,13 +752,15 @@
               </li>
             @endif
 
-            @if(data_get($company->contacts, 'ceo_name'))
+            @if(data_get($company->contacts, 'ceo_name') || data_get($company->contacts, 'ceo_phone'))
               <li style="padding:9px 0;border-bottom:1px dashed var(--border)">
                 <div style="color:var(--muted);font-size:13.5px;margin-bottom:4px">مدیرعامل:</div>
                 <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:15.5px;font-weight:700">
-                  <span>{{ data_get($company->contacts, 'ceo_name') }}</span>
+                  @if(data_get($company->contacts, 'ceo_name'))
+                    <span>{{ data_get($company->contacts, 'ceo_name') }}</span>
+                  @endif
                   @if(data_get($company->contacts, 'ceo_phone'))
-                    <span style="color:#cbd5e1;font-size:14px">●</span>
+                    @if(data_get($company->contacts, 'ceo_name'))<span style="color:#cbd5e1;font-size:14px">●</span>@endif
                     <a href="tel:{{ data_get($company->contacts, 'ceo_phone') }}" dir="ltr" style="font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:5px">{!! svg_icon('phone', 15) !!} <span>{{ data_get($company->contacts, 'ceo_phone') }}</span></a>
                     {!! $renderMessengerBtns(data_get($company->contacts, 'ceo_phone'), data_get($company->contacts, 'ceo_whatsapp'), data_get($company->contacts, 'ceo_telegram')) !!}
                   @endif
@@ -766,13 +768,15 @@
               </li>
             @endif
 
-            @if(data_get($company->contacts, 'sales_name'))
+            @if(data_get($company->contacts, 'sales_name') || data_get($company->contacts, 'sales_phone'))
               <li style="padding:9px 0;border-bottom:1px dashed var(--border)">
                 <div style="color:var(--muted);font-size:13.5px;margin-bottom:4px">مدیر فروش:</div>
                 <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:15.5px;font-weight:700">
-                  <span>{{ data_get($company->contacts, 'sales_name') }}</span>
+                  @if(data_get($company->contacts, 'sales_name'))
+                    <span>{{ data_get($company->contacts, 'sales_name') }}</span>
+                  @endif
                   @if(data_get($company->contacts, 'sales_phone'))
-                    <span style="color:#cbd5e1;font-size:14px">●</span>
+                    @if(data_get($company->contacts, 'sales_name'))<span style="color:#cbd5e1;font-size:14px">●</span>@endif
                     <a href="tel:{{ data_get($company->contacts, 'sales_phone') }}" dir="ltr" style="color:#059669;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:5px">{!! svg_icon('phone', 15) !!} <span>{{ data_get($company->contacts, 'sales_phone') }}</span></a>
                     {!! $renderMessengerBtns(data_get($company->contacts, 'sales_phone'), data_get($company->contacts, 'sales_whatsapp'), data_get($company->contacts, 'sales_telegram')) !!}
                   @endif
@@ -780,13 +784,15 @@
               </li>
             @endif
 
-            @if(data_get($company->contacts, 'purchase_name'))
+            @if(data_get($company->contacts, 'purchase_name') || data_get($company->contacts, 'purchase_phone'))
               <li style="padding:9px 0;border-bottom:1px dashed var(--border)">
                 <div style="color:var(--muted);font-size:13.5px;margin-bottom:4px">مسئول خرید / تدارکات:</div>
                 <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:15.5px;font-weight:700">
-                  <span>{{ data_get($company->contacts, 'purchase_name') }}</span>
+                  @if(data_get($company->contacts, 'purchase_name'))
+                    <span>{{ data_get($company->contacts, 'purchase_name') }}</span>
+                  @endif
                   @if(data_get($company->contacts, 'purchase_phone'))
-                    <span style="color:#cbd5e1;font-size:14px">●</span>
+                    @if(data_get($company->contacts, 'purchase_name'))<span style="color:#cbd5e1;font-size:14px">●</span>@endif
                     <a href="tel:{{ data_get($company->contacts, 'purchase_phone') }}" dir="ltr" style="font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:5px">{!! svg_icon('phone', 15) !!} <span>{{ data_get($company->contacts, 'purchase_phone') }}</span></a>
                     {!! $renderMessengerBtns(data_get($company->contacts, 'purchase_phone'), data_get($company->contacts, 'purchase_whatsapp'), data_get($company->contacts, 'purchase_telegram')) !!}
                   @endif
