@@ -157,6 +157,15 @@ class ImportJobSeekersCsv extends Command
 
             $status = trim($data['post_status'] ?? '') === 'publish' ? 'approved' : 'pending';
 
+            $salaryRaw = trim($data['field_minimum_salary_requested'] ?? '');
+            if ($salaryRaw !== '') {
+                $salaryEn = strtr($salaryRaw, ['۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9','٠'=>'0','١'=>'1','٢'=>'2','٣'=>'3','٤'=>'4','٥'=>'5','٦'=>'6','٧'=>'7','٨'=>'8','٩'=>'9']);
+                $salaryDigits = str_replace(['/', ',', '،', ' '], '', $salaryEn);
+                if (ctype_digit($salaryDigits) && $salaryDigits !== '') {
+                    $salaryRaw = $salaryDigits;
+                }
+            }
+
             Resume::updateOrCreate(
                 ['full_name' => $fullName, 'phone' => $phone ?: 'نامشخص'],
                 [
@@ -177,7 +186,7 @@ class ImportJobSeekersCsv extends Command
                     'career_history' => !empty($careerHistory) ? $careerHistory : null,
                     'work_type' => $workType,
                     'attendance_type' => trim($data['field_conditions_of_attendance'] ?? '') ?: null,
-                    'expected_salary' => trim($data['field_minimum_salary_requested'] ?? '') ?: null,
+                    'expected_salary' => $salaryRaw ?: null,
                     'bio' => $bio,
                     'resume_file' => $resumePath,
                     'availability' => 'available',
