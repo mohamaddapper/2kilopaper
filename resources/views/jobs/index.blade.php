@@ -88,9 +88,9 @@
         <div class="card" style="padding:18px 20px;transition:transform 0.15s, box-shadow 0.15s;border:1px solid var(--border);border-radius:12px;background:#fff;position:relative">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
             
-            <div style="display:flex;gap:16px;align-items:flex-start">
+            <div style="display:flex;gap:16px;align-items:stretch">
               <!-- لوگو یا آیکون شرکت -->
-              <div style="width:58px;height:58px;border-radius:10px;background:#f1f5f9;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
+              <div style="width:92px;min-height:92px;align-self:stretch;border-radius:10px;background:#f1f5f9;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
                 @if($job->company && $job->company->logo)
                   <img src="{{ asset($job->company->logo) }}" alt="{{ $job->company->name }}" style="width:100%;height:100%;object-fit:cover">
                 @else

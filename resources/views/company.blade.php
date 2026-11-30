@@ -84,6 +84,12 @@
         box-shadow: {{ match($tier) { 'gold' => '0 4px 16px rgba(245, 158, 11, 0.12)', 'silver' => '0 4px 16px rgba(100, 116, 139, 0.1)', 'bronze' => '0 4px 16px rgba(217, 119, 6, 0.1)' } }};
       }
     @endif
+    .company-content-grid > div {
+      min-width: 0;
+    }
+    .page-wrapper {
+      overflow-x: hidden;
+    }
     @media (max-width: 860px) {
       .company-content-grid {
         row-gap: 0 !important;
@@ -640,12 +646,12 @@
                 @if(!empty($loc['phone']) || !empty($loc['phone2']))
                   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
                     @if(!empty($loc['phone']))
-                      <a href="tel:{{ $loc['phone'] }}" dir="ltr" class="btn ghost small" style="font-size:15px;padding:6px 12px;font-weight:700;display:inline-flex;align-items:center;gap:6px">
+                      <a href="tel:{{ $loc['phone'] }}" dir="ltr" class="btn ghost small" style="font-size:15px;padding:6px 12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:normal;word-break:break-word;overflow-wrap:anywhere">
                         {!! svg_icon('phone', 15) !!} <span>{{ $loc['phone'] }}</span>
                       </a>
                     @endif
                     @if(!empty($loc['phone2']))
-                      <a href="tel:{{ $loc['phone2'] }}" dir="ltr" class="btn ghost small" style="font-size:15px;padding:6px 12px;font-weight:700;display:inline-flex;align-items:center;gap:6px">
+                      <a href="tel:{{ $loc['phone2'] }}" dir="ltr" class="btn ghost small" style="font-size:15px;padding:6px 12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:normal;word-break:break-word;overflow-wrap:anywhere">
                         {!! svg_icon('phone', 15) !!} <span>{{ $loc['phone2'] }}</span>
                       </a>
                     @endif
