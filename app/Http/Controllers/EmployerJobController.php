@@ -96,6 +96,8 @@ class EmployerJobController extends Controller
             'has_insurance' => $request->boolean('benefits.has_insurance'),
             'has_supplementary_insurance' => $request->boolean('benefits.has_supplementary_insurance'),
             'has_bonus' => $request->boolean('benefits.has_bonus'),
+            'messenger_whatsapp' => $request->boolean('benefits.messenger_whatsapp'),
+            'messenger_telegram' => $request->boolean('benefits.messenger_telegram'),
         ];
 
         // Process Skills array
@@ -154,6 +156,8 @@ class EmployerJobController extends Controller
             'has_insurance' => $request->boolean('benefits.has_insurance'),
             'has_supplementary_insurance' => $request->boolean('benefits.has_supplementary_insurance'),
             'has_bonus' => $request->boolean('benefits.has_bonus'),
+            'messenger_whatsapp' => $request->boolean('benefits.messenger_whatsapp'),
+            'messenger_telegram' => $request->boolean('benefits.messenger_telegram'),
         ];
 
         $skillsInput = $request->input('skills') ?? [];

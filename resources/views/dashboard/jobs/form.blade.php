@@ -309,8 +309,18 @@
         </div>
 
         <div>
-          <label style="display:block;margin-bottom:6px;font-size:13px">شماره واتساپ یا بله</label>
+          <label style="display:block;margin-bottom:6px;font-size:13px">شماره پیام‌رسان</label>
           <input name="contact_whatsapp" value="{{ old('contact_whatsapp', $job->contact_whatsapp) }}" placeholder="مثال: ۰۹۱۲۱۲۳۴۵۶۷" style="width:100%;border:1px solid var(--border)">
+          <div style="display:flex;gap:14px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--muted)">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="checkbox" name="benefits[messenger_whatsapp]" value="1" @checked(old('benefits.messenger_whatsapp', $job->benefits['messenger_whatsapp'] ?? false))>
+              <span>واتساپ</span>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="checkbox" name="benefits[messenger_telegram]" value="1" @checked(old('benefits.messenger_telegram', $job->benefits['messenger_telegram'] ?? false))>
+              <span>تلگرام</span>
+            </label>
+          </div>
         </div>
 
         <div>

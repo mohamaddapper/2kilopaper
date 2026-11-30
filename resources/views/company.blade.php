@@ -246,6 +246,44 @@
         </div>
       @endif
 
+      <!-- فرصت‌های شغلی فعال شرکت -->
+      @if($activeJobs->count() > 0)
+        <div id="company-jobs-section" class="card" style="margin-bottom:20px;border:1px solid #bae6fd;background:#f0f9ff">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0f2fe;padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+            <h3 style="margin:0;font-size:17px;color:#0369a1;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span>{!! svg_icon('briefcase', 15) !!} فرصت‌های شغلی و استخدام فعال</span>
+              <span class="badge" style="background:#0284c7;color:#fff;font-size:11.5px;white-space:nowrap;flex-shrink:0">{{ $activeJobs->count() }} آگهی</span>
+            </h3>
+            <a href="{{ route('jobs.index', ['q' => $company->name]) }}" style="font-size:12.5px;color:#0284c7;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0">مشاهده در کاریابی ←</a>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            @foreach($activeJobs as $aJob)
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#fff;border-radius:8px;border:1px solid #e2e8f0;flex-wrap:wrap;gap:8px">
+                <div>
+                  <a href="{{ route('jobs.show', $aJob) }}" style="font-size:15px;font-weight:700;color:var(--text);text-decoration:none">
+                    {{ $aJob->title }}
+                  </a>
+                  <div style="font-size:12.5px;color:var(--muted);margin-top:4px;display:flex;gap:8px;align-items:center">
+                    <span>{{ $aJob->job_type_label }}</span>
+                    <span>•</span>
+                    <span style="color:#16a34a">{{ $aJob->salary_label }}</span>
+                    @if(!empty($aJob->benefits['has_service']))
+                      <span>•</span>
+                      <span style="color:#0284c7">{!! svg_icon('bus', 15) !!} سرویس دارد</span>
+                    @endif
+                  </div>
+                </div>
+
+                <a href="{{ route('jobs.show', $aJob) }}" class="btn small company-job-apply-btn" style="padding:6px 14px;font-size:12.5px">
+                  مشاهده و ارسال رزومه
+                </a>
+              </div>
+            @endforeach
+          </div>
+        </div>
+      @endif
+
       <!-- ۱. ویدیو معرفی -->
       @if($company->video_code)
         @php
@@ -571,44 +609,6 @@
         <h3 style="margin-top:0;font-size:17px;color:var(--text);border-bottom:1px solid var(--border);padding-bottom:10px">شرح کالا و خدمات</h3>
         <div style="line-height:2;color:#334155;font-size:15px;white-space:pre-line">{!! e($company->description) !!}</div>
       </div>
-
-      <!-- ۴. فرصت‌های شغلی فعال شرکت -->
-      @if($activeJobs->count() > 0)
-        <div id="company-jobs-section" class="card" style="margin-bottom:20px;border:1px solid #bae6fd;background:#f0f9ff">
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0f2fe;padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-            <h3 style="margin:0;font-size:17px;color:#0369a1;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-              <span>{!! svg_icon('briefcase', 15) !!} فرصت‌های شغلی و استخدام فعال</span>
-              <span class="badge" style="background:#0284c7;color:#fff;font-size:11.5px;white-space:nowrap;flex-shrink:0">{{ $activeJobs->count() }} آگهی</span>
-            </h3>
-            <a href="{{ route('jobs.index', ['q' => $company->name]) }}" style="font-size:12.5px;color:#0284c7;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0">مشاهده در کاریابی ←</a>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:10px">
-            @foreach($activeJobs as $aJob)
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#fff;border-radius:8px;border:1px solid #e2e8f0;flex-wrap:wrap;gap:8px">
-                <div>
-                  <a href="{{ route('jobs.show', $aJob) }}" style="font-size:15px;font-weight:700;color:var(--text);text-decoration:none">
-                    {{ $aJob->title }}
-                  </a>
-                  <div style="font-size:12.5px;color:var(--muted);margin-top:4px;display:flex;gap:8px;align-items:center">
-                    <span>{{ $aJob->job_type_label }}</span>
-                    <span>•</span>
-                    <span style="color:#16a34a">{{ $aJob->salary_label }}</span>
-                    @if(!empty($aJob->benefits['has_service']))
-                      <span>•</span>
-                      <span style="color:#0284c7">{!! svg_icon('bus', 15) !!} سرویس دارد</span>
-                    @endif
-                  </div>
-                </div>
-
-                <a href="{{ route('jobs.show', $aJob) }}" class="btn small company-job-apply-btn" style="padding:6px 14px;font-size:12.5px">
-                  مشاهده و ارسال رزومه
-                </a>
-              </div>
-            @endforeach
-          </div>
-        </div>
-      @endif
 
       <!-- ۵. موقعیت‌های مکانی و دفاتر شرکت -->
       @php
