@@ -72,6 +72,7 @@ echo '<h2 style="margin-top:0;color:#0369a1">⚙️ ابزار به‌روزرس
 echo '<div style="margin-bottom:15px;display:flex;gap:8px;flex-wrap:wrap">';
 echo '<a href="setup.php?action=all" class="btn">🚀 به‌روزرسانی کامل (گیت + کش + مایگریشن)</a>';
 echo '<a href="setup.php?action=import_companies" class="btn" style="background:#059669">🏢 ثبت کامل شرکت‌ها و لوگوها (۹۱۹ شرکت)</a>';
+echo '<a href="setup.php?action=import_resumes" class="btn" style="background:#0284c7">📄 ایمپورت رزومه کارجویان (CSV)</a>';
 echo '<a href="setup.php?action=clear" class="btn" style="background:#64748b">🧹 فقط پاک‌سازی کش و ویوها</a>';
 echo '<a href="setup.php?action=seed" class="btn" style="background:#475569">🌱 ثبت مجدد شهرها و دسته‌ها</a>';
 echo '</div><hr style="border:none;border-top:1px solid #e2e8f0;margin:15px 0">';
@@ -101,7 +102,7 @@ try {
     echo '<pre>' . htmlspecialchars($kernel->output()) . '</pre>';
 
     // 3. Migrations & Schema Adjustments
-    if (in_array($action, ['all', 'clear', 'migrate', 'import_companies'])) {
+    if (in_array($action, ['all', 'clear', 'migrate', 'import_companies', 'import_resumes'])) {
         echo '<p><b>۳. بررسی و اجرای مایگریشن‌های جدید دیتابیس:</b></p>';
         try {
             \Illuminate\Support\Facades\DB::statement("ALTER TABLE companies MODIFY phone VARCHAR(255) NULL");
@@ -121,6 +122,11 @@ try {
         $kernel->call('db:seed', ['--class' => 'LocationSeeder', '--force' => true]);
         echo '<pre>' . htmlspecialchars($kernel->output()) . '</pre>';
         $kernel->call('db:seed', ['--class' => 'CompanySeeder', '--force' => true]);
+        echo '<pre>' . htmlspecialchars($kernel->output()) . '</pre>';
+    } elseif ($action === 'import_resumes') {
+        echo '<p><b>۴. ایمپورت رزومه‌های کارجویان از فایل CSV:</b></p>';
+        @set_time_limit(300);
+        $kernel->call('resumes:import-csv');
         echo '<pre>' . htmlspecialchars($kernel->output()) . '</pre>';
     } elseif ($action === 'seed') {
         echo '<p><b>۴. ورود اطلاعات دسته‌ها و استان/شهرها:</b></p>';
