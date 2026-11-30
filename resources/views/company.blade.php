@@ -121,14 +121,14 @@
       @if($company->activeTier() || $activeJobs->count() > 0)
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px">
           @if($company->activeTier() === 'gold')
-            <span class="badge gold" style="font-size:13px;padding:3px 12px">{!! svg_icon('star-filled', 14) !!} طلایی</span>
+            <span class="badge gold" style="font-size:13px;padding:3px 12px;border-radius:10px">{!! svg_icon('star-filled', 14) !!} طلایی</span>
           @elseif($company->activeTier() === 'silver')
-            <span class="badge silver" style="font-size:13px;padding:3px 12px">{!! svg_icon('star-filled', 14) !!} نقره‌ای</span>
+            <span class="badge silver" style="font-size:13px;padding:3px 12px;border-radius:10px">{!! svg_icon('star-filled', 14) !!} نقره‌ای</span>
           @elseif($company->activeTier() === 'bronze')
-            <span class="badge bronze" style="font-size:13px;padding:3px 12px">{!! svg_icon('star-filled', 14) !!} برنزی</span>
+            <span class="badge bronze" style="font-size:13px;padding:3px 12px;border-radius:10px">{!! svg_icon('star-filled', 14) !!} برنزی</span>
           @endif
           @if($activeJobs->count() > 0)
-            <a href="#company-jobs-section" class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #86efac;font-size:13px;padding:3px 12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px">
+            <a href="#company-jobs-section" class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #86efac;font-size:13px;padding:3px 12px;border-radius:10px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px">
               {!! svg_icon('briefcase', 14) !!} در حال استخدام
             </a>
           @endif
@@ -154,14 +154,14 @@
         <div style="display:flex;flex-direction:column;gap:7px;margin-top:12px">
           @foreach($roleGroups as $group)
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-              <span class="badge" style="background:{{ $group['bg'] }};color:{{ $group['color'] }};border:1px solid {{ $group['border'] }};font-weight:800;font-size:12px;padding:3px 10px;display:inline-flex;align-items:center;gap:4px">
+              <span class="badge" style="background:{{ $group['bg'] }};color:{{ $group['color'] }};border:1px solid {{ $group['border'] }};font-weight:800;font-size:12px;padding:3px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:4px">
                 <span style="display:inline-flex;align-items:center">{!! $group['icon'] !!}</span>
                 <span>{{ $group['label'] }}</span>
               </span>
               @foreach($group['items'] as $catItem)
                 <a href="{{ $catItem['url'] ?? route('directory', ['cat' => $catItem['id']]) }}"
                    class="badge"
-                   style="@if($catItem['is_primary']) background:#e0f2fe;color:#0369a1;font-weight:700;border:1px solid #bae6fd; @else background:#f8fafc;color:#334155;border:1px solid #e2e8f0; @endif text-decoration:none;font-size:12px;padding:3px 10px">
+                   style="@if($catItem['is_primary']) background:#e0f2fe;color:#0369a1;font-weight:700;border:1px solid #bae6fd; @else background:#f8fafc;color:#334155;border:1px solid #e2e8f0; @endif text-decoration:none;font-size:12px;padding:3px 10px;border-radius:10px">
                   {{ $catItem['name'] }}
                 </a>
               @endforeach
@@ -180,7 +180,7 @@
             id="bookmark-btn-head"
             class="btn ghost small"
             title="{{ $isBookmarked ? 'حذف از ذخیره‌شده‌ها' : 'ذخیره شرکت' }}"
-            style="padding:7px 14px;font-size:13px;font-weight:700;border-radius:10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:all 0.2s ease;{{ $isBookmarked ? 'background:#f0fdf4;color:#166534;border:1.5px solid #86efac' : 'background:#fff;color:#475569;border:1.5px solid #cbd5e1' }}">
+            style="padding:7px 14px;font-size:13px;font-weight:700;border-radius:8px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:all 0.2s ease;{{ $isBookmarked ? 'background:#f0fdf4;color:#166534;border:1.5px solid #86efac' : 'background:#fff;color:#475569;border:1.5px solid #cbd5e1' }}">
       <svg id="bookmark-icon-head" width="15" height="15" viewBox="0 0 24 24" fill="{{ $isBookmarked ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:{{ $isBookmarked ? '#16a34a' : '#64748b' }}"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
       <span id="bookmark-text-head">{{ $isBookmarked ? 'ذخیره شده' : 'ذخیره' }}</span>
     </button>
@@ -188,7 +188,7 @@
     <button type="button"
             onclick="openCommentNotice()"
             class="btn ghost small"
-            style="padding:7px 14px;font-size:13px;font-weight:700;border-radius:10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:#fff;color:#475569;border:1.5px solid #cbd5e1">
+            style="padding:7px 14px;font-size:13px;font-weight:700;border-radius:8px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:#fff;color:#475569;border:1.5px solid #cbd5e1">
       {!! svg_icon('message', 15) !!}
       <span>ثبت نظر</span>
     </button>
@@ -198,7 +198,7 @@
          class="btn small"
          title="ویرایش اطلاعات این شرکت"
          aria-label="ویرایش اطلاعات این شرکت"
-         style="background:#0284c7;color:#fff;padding:8px 10px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center">
+         style="background:#0284c7;color:#fff;padding:8px 10px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center">
         {!! svg_icon('edit', 16) !!}
       </a>
       <form method="POST" action="{{ route('companies.destroy', $company) }}" style="display:inline;margin:0" onsubmit="return confirm('آیا از حذف کامل شرکت «{{ addslashes($company->name) }}» اطمینان دارید؟ این عملیات قابل بازگشت نیست.')">
@@ -209,7 +209,7 @@
                 class="btn small"
                 title="حذف شرکت"
                 aria-label="حذف شرکت"
-                style="background:#dc2626;color:#fff;padding:8px 10px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border:none;cursor:pointer">
+                style="background:#dc2626;color:#fff;padding:8px 10px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:none;cursor:pointer">
           {!! svg_icon('trash', 16) !!}
         </button>
       </form>
