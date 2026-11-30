@@ -74,7 +74,12 @@
         </div>
 
         <div style="padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)">
-          <span>حقوق: {{ $resume->expected_salary ?: 'توافقی' }}</span>
+          @php
+            $salRaw = trim((string)($resume->expected_salary ?? ''));
+            $salClean = preg_replace('/[^0-9]/', '', strtr($salRaw, ['۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9']));
+            $salFormatted = ($salClean !== '' && preg_match('/^[0-9,\s\/۰-۹]+$/u', $salRaw)) ? strtr(number_format((int)$salClean), ['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']) . ' تومان' : ($salRaw ?: 'توافقی');
+          @endphp
+          <span>حقوق: {{ $salFormatted }}</span>
           <span style="color:var(--primary);font-weight:700">مشاهده رزومه ←</span>
         </div>
       </a>
