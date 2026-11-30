@@ -92,7 +92,7 @@
               <!-- لوگو یا آیکون شرکت -->
               <div class="job-card-logo-box" style="width:92px;min-height:92px;align-self:stretch;border-radius:10px;background:#fff;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
                 @if($job->company && $job->company->logo)
-                  <img src="{{ asset($job->company->logo) }}" alt="{{ $job->company->name }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                  <img src="{{ asset($job->company->logo) }}" alt="{{ $job->company->name }}" style="width:100%;height:100%;object-fit:contain;display:block">
                 @else
                   <span style="font-size:24px">{!! svg_icon('factory', 15) !!}</span>
                 @endif
