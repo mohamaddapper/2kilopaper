@@ -175,9 +175,7 @@
       @if($job->description)
         <div class="card" style="padding:20px;margin-bottom:20px;border-radius:12px;background:#fff">
           <h3 style="margin:0 0 12px;font-size:16px;color:var(--text)">{!! svg_icon('clipboard', 15) !!} شرح وظایف و مسئولیت‌ها</h3>
-          <div style="line-height:2;color:#334155;font-size:14.5px;white-space:pre-line">
-            {{ $job->description }}
-          </div>
+          <div style="line-height:2;color:#334155;font-size:14.5px;white-space:pre-line">{{ trim($job->description) }}</div>
         </div>
       @endif
 
@@ -185,14 +183,12 @@
       @if($job->requirements)
         <div class="card" style="padding:20px;margin-bottom:20px;border-radius:12px;background:#fff">
           <h3 style="margin:0 0 12px;font-size:16px;color:var(--text)">{!! svg_icon('target', 15) !!} شرایط احراز و شایستگی‌ها</h3>
-          <div style="line-height:2;color:#334155;font-size:14.5px;white-space:pre-line">
-            {{ $job->requirements }}
-          </div>
+          <div style="line-height:2;color:#334155;font-size:14.5px;white-space:pre-line">{{ trim($job->requirements) }}</div>
         </div>
       @endif
 
       <!-- تماس مستقیم کارفرما (برای کارهای فوری کارگاهی) -->
-      @if($job->contact_phone || $job->contact_whatsapp || $job->company?->email)
+      @if($job->contact_phone || $job->contact_whatsapp || $job->contact_email)
         <div class="card" style="padding:20px;margin-bottom:20px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0">
           <h3 style="margin:0 0 10px;font-size:16px;color:#166534">{!! svg_icon('phone', 15) !!} راه‌های تماس مستقیم جهت استخدام فوری</h3>
           <p style="margin:0 0 14px;font-size:13.5px;color:#15803d">در صورت تمایل، می‌توانید مستقیماً با مسئول استخدام تماس حاصل فرمایید:</p>
@@ -207,9 +203,9 @@
                 {!! svg_icon('message', 15) !!} پیام در واتساپ: {{ $job->contact_whatsapp }}
               </a>
             @endif
-            @if($job->company?->email)
-              <a href="mailto:{{ $job->company->email }}" class="btn ghost" style="background:#fff;border-color:#86efac;color:#15803d;padding:9px 18px;font-size:14px">
-                {!! svg_icon('mail', 15) !!} ایمیل ارسال رزومه: {{ $job->company->email }}
+            @if($job->contact_email)
+              <a href="mailto:{{ $job->contact_email }}" class="btn ghost" style="background:#fff;border-color:#86efac;color:#15803d;padding:9px 18px;font-size:14px">
+                {!! svg_icon('mail', 15) !!} ایمیل ارسال رزومه: {{ $job->contact_email }}
               </a>
             @endif
           </div>

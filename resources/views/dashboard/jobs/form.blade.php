@@ -305,6 +305,11 @@
           <label style="display:block;margin-bottom:6px;font-size:13px">شماره واتساپ یا بله</label>
           <input name="contact_whatsapp" value="{{ old('contact_whatsapp', $job->contact_whatsapp) }}" placeholder="مثال: ۰۹۱۲۱۲۳۴۵۶۷" style="width:100%;border:1px solid var(--border)">
         </div>
+
+        <div>
+          <label style="display:block;margin-bottom:6px;font-size:13px">ایمیل دریافت رزومه (اختیاری)</label>
+          <input type="email" name="contact_email" value="{{ old('contact_email', $job->contact_email) }}" placeholder="hr@company.ir" dir="ltr" style="width:100%;border:1px solid var(--border);text-align:left">
+        </div>
       </div>
     </div>
 

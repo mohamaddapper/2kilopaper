@@ -32,6 +32,7 @@ class JobPosting extends Model
         'contact_type',
         'contact_phone',
         'contact_whatsapp',
+        'contact_email',
         'status',
         'views_count',
         'is_featured',

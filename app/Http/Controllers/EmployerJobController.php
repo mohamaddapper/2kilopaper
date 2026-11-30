@@ -243,6 +243,7 @@ class EmployerJobController extends Controller
             'contact_type' => 'required|string|max:50',
             'contact_phone' => 'nullable|string|max:50',
             'contact_whatsapp' => 'nullable|string|max:50',
+            'contact_email' => 'nullable|email|max:120',
             'is_immediate' => 'nullable|boolean',
         ]);
     }
