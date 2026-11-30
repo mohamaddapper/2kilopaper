@@ -197,6 +197,10 @@ class ResumeController extends Controller
         $data['no_job_record'] = $r->boolean('no_job_record');
         $data['experience_years'] = (int) ($data['experience_years'] ?? 0);
         $data['machines'] = array_values(array_filter((array) ($data['machines'] ?? [])));
+        $data['messengers'] = [
+            'phone' => array_values(array_filter((array) $r->input('phone_messengers', []))),
+            'whatsapp' => array_values(array_filter((array) $r->input('whatsapp_messengers', []))),
+        ];
 
         if ($data['no_job_record']) {
             $data['career_history'] = [];

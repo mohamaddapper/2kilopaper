@@ -127,11 +127,11 @@
           <input name="phone" value="{{ old('phone', $resume->phone) }}" required dir="ltr" style="text-align:left" placeholder="09121234567">
           <div style="display:flex;gap:14px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--muted)">
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
-              <input type="checkbox" name="phone_messengers[]" value="whatsapp" @checked(in_array('whatsapp', (array)old('phone_messengers', [])))>
+              <input type="checkbox" name="phone_messengers[]" value="whatsapp" @checked(in_array('whatsapp', (array)old('phone_messengers', $resume->messengers['phone'] ?? [])))>
               <span>واتساپ</span>
             </label>
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
-              <input type="checkbox" name="phone_messengers[]" value="telegram" @checked(in_array('telegram', (array)old('phone_messengers', [])))>
+              <input type="checkbox" name="phone_messengers[]" value="telegram" @checked(in_array('telegram', (array)old('phone_messengers', $resume->messengers['phone'] ?? [])))>
               <span>تلگرام</span>
             </label>
           </div>
@@ -142,11 +142,11 @@
           <input name="whatsapp" value="{{ old('whatsapp', $resume->whatsapp) }}" dir="ltr" style="text-align:left" placeholder="09121234567">
           <div style="display:flex;gap:14px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--muted)">
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
-              <input type="checkbox" name="whatsapp_messengers[]" value="whatsapp" @checked(in_array('whatsapp', (array)old('whatsapp_messengers', [])))>
+              <input type="checkbox" name="whatsapp_messengers[]" value="whatsapp" @checked(in_array('whatsapp', (array)old('whatsapp_messengers', $resume->messengers['whatsapp'] ?? [])))>
               <span>واتساپ</span>
             </label>
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
-              <input type="checkbox" name="whatsapp_messengers[]" value="telegram" @checked(in_array('telegram', (array)old('whatsapp_messengers', [])))>
+              <input type="checkbox" name="whatsapp_messengers[]" value="telegram" @checked(in_array('telegram', (array)old('whatsapp_messengers', $resume->messengers['whatsapp'] ?? [])))>
               <span>تلگرام</span>
             </label>
           </div>

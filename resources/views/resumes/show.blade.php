@@ -137,16 +137,38 @@
       @if($canSeeContact)
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
           <div>
-            <div style="font-size:12.5px;color:#047857;font-weight:700;margin-bottom:6px">اطلاعات تماس کارجو</div>
-            <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-              <a href="tel:{{ $resume->phone }}" style="font-size:17px;font-weight:900;color:#065f46;direction:ltr;display:inline-block;text-decoration:none">
-                {!! svg_icon('phone', 16) !!} {{ $resume->phone }}
+            <div style="font-size:12.5px;color:#047857;font-weight:700;margin-bottom:8px">اطلاعات تماس کارجو</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <a href="tel:{{ $resume->phone }}" class="btn small" style="background:#065f46;color:#fff;direction:ltr;text-decoration:none">
+                {!! svg_icon('phone', 15) !!} {{ $resume->phone }}
               </a>
+              @php
+                $phoneMs = (array)($resume->messengers['phone'] ?? []);
+                $waMs = (array)($resume->messengers['whatsapp'] ?? []);
+                $cleanPhone = preg_replace('/[^0-9]/', '', (string)$resume->phone);
+                $intlPhone = str_starts_with($cleanPhone, '0') ? '98' . substr($cleanPhone, 1) : $cleanPhone;
+                $cleanWa = preg_replace('/[^0-9]/', '', (string)$resume->whatsapp);
+                $intlWa = str_starts_with($cleanWa, '0') ? '98' . substr($cleanWa, 1) : $cleanWa;
+              @endphp
+              @if(in_array('whatsapp', $phoneMs) && $intlPhone)
+                <a href="https://wa.me/{{ $intlPhone }}" target="_blank" class="btn small" style="background:#25d366;color:#fff;text-decoration:none">واتساپ</a>
+              @endif
+              @if(in_array('telegram', $phoneMs) && $intlPhone)
+                <a href="https://t.me/+{{ $intlPhone }}" target="_blank" class="btn small" style="background:#0088cc;color:#fff;text-decoration:none">تلگرام</a>
+              @endif
               @if($resume->whatsapp)
-                <span style="font-size:14px;font-weight:700;color:#047857;direction:ltr">پیام‌رسان: {{ $resume->whatsapp }}</span>
+                @if(in_array('whatsapp', $waMs) && $intlWa)
+                  <a href="https://wa.me/{{ $intlWa }}" target="_blank" class="btn small" style="background:#25d366;color:#fff;text-decoration:none">واتساپ ({{ $resume->whatsapp }})</a>
+                @endif
+                @if(in_array('telegram', $waMs) && $intlWa)
+                  <a href="https://t.me/+{{ $intlWa }}" target="_blank" class="btn small" style="background:#0088cc;color:#fff;text-decoration:none">تلگرام ({{ $resume->whatsapp }})</a>
+                @endif
+                @if(empty($waMs))
+                  <span style="font-size:13.5px;font-weight:700;color:#047857;direction:ltr">پیام‌رسان: {{ $resume->whatsapp }}</span>
+                @endif
               @endif
               @if($resume->email)
-                <a href="mailto:{{ $resume->email }}" style="font-size:14px;color:#047857;direction:ltr;text-decoration:none">{{ $resume->email }}</a>
+                <a href="mailto:{{ $resume->email }}" class="btn small ghost" style="direction:ltr;text-decoration:none">{{ $resume->email }}</a>
               @endif
             </div>
           </div>

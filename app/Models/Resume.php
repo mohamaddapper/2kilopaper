@@ -50,6 +50,7 @@ class Resume extends Model
         'phone',
         'email',
         'whatsapp',
+        'messengers',
         'gender',
         'marital_status',
         'birth_year',
@@ -78,6 +79,7 @@ class Resume extends Model
 
     protected $casts = [
         'machines' => 'array',
+        'messengers' => 'array',
         'career_history' => 'array',
         'no_job_record' => 'boolean',
         'needs_accommodation' => 'boolean',
