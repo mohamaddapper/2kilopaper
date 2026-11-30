@@ -19,7 +19,7 @@
   </div>
 
   <!-- کارت‌های آمار کلیدی -->
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:24px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px">
     
     <div class="stat-card" style="border-right:4px solid #f59e0b">
       <div class="stat-icon" style="background:#fef3c7;color:#b45309">{!! svg_icon('clock', 15) !!}</div>
