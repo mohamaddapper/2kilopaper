@@ -1,6 +1,41 @@
 @extends('layouts.app', ['title' => $resume->exists ? 'ویرایش رزومه کارجو' : 'ثبت رزومه کارجو در بانک متخصصین'])
 
 @section('content')
+@php
+  $faDigits = fn($v) => strtr((string)$v, ['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']);
+  $selectedGender = old('gender', $resume->gender ?: 'male');
+  $selectedWorkType = old('work_type', $resume->work_type ?: 'full_time');
+  $selectedAttendance = old('attendance_type', $resume->attendance_type ?: 'حضوری');
+  $selectedMilitary = old('military_status', $resume->military_status ?: 'پایان خدمت');
+  $selectedEdu = old('education_level', $resume->education_level ?: '');
+  $noJobRecord = old('no_job_record', $resume->no_job_record);
+  $careerHistory = old('career_history', $resume->career_history ?? []);
+  if (!is_array($careerHistory) || empty($careerHistory)) {
+      $careerHistory = [['job_title' => '', 'company' => '', 'start_year' => '', 'end_year' => '', 'still_working' => false]];
+  }
+  $selectedMachines = (array) old('machines', $resume->machines ?? []);
+@endphp
+
+<style>
+  .pill-radio-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill-radio-item { position: relative; cursor: pointer; }
+  .pill-radio-item input { position: absolute; opacity: 0; pointer-events: none; }
+  .pill-radio-item span {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    border: 1px solid #cbd5e1; background: #fff; color: #475569; transition: all .15s;
+  }
+  .pill-radio-item input:checked + span {
+    border-color: #2563eb; background: #eff6ff; color: #1d4ed8;
+  }
+  .pill-radio-item input:checked + span::before {
+    content: "✓"; font-weight: 700; font-size: 12px;
+  }
+  .career-item {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 12px; position: relative;
+  }
+</style>
+
 <div class="page-wrapper" style="margin:28px 0 56px">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
     <div>
@@ -28,43 +63,84 @@
       @method('PUT')
     @endif
 
+    <!-- ۱. مشخصات فردی و تماس -->
     <div class="form-card">
-      <h3><span>۱. مشخصات فردی و عنوان شغلی</span></h3>
+      <h3><span>۱. مشخصات فردی و اطلاعات تماس</span></h3>
+
       <div class="form-row">
         <div class="field">
           <label>نام و نام خانوادگی <span style="color:red">*</span></label>
           <input name="full_name" value="{{ old('full_name', $resume->full_name) }}" required placeholder="مثال: علی محمدی">
         </div>
         <div class="field">
-          <label>شماره تماس <span style="color:red">*</span></label>
-          <input name="phone" value="{{ old('phone', $resume->phone) }}" required dir="ltr" style="text-align:left" placeholder="۰۹۱۲۱۲۳۴۵۶۷">
-          <div class="note">شماره شما برای عموم مخفی است و فقط به کارفرمایان معتبر نمایش داده می‌شود.</div>
+          <label>سال تولد</label>
+          <select name="birth_year">
+            <option value="">انتخاب سال تولد...</option>
+            @for($y = 1387; $y >= 1330; $y--)
+              <option value="{{ $y }}" @selected((string)old('birth_year', $resume->birth_year) === (string)$y)>{{ $faDigits($y) }}</option>
+            @endfor
+          </select>
         </div>
       </div>
 
-      <div class="form-row" style="margin-top:10px">
+      <div class="form-row" style="margin-top:12px">
         <div class="field">
-          <label>عنوان شغلی / مهارت اصلی <span style="color:red">*</span></label>
-          <input name="job_title" value="{{ old('job_title', $resume->job_title) }}" required placeholder="مثال: اپراتور خط ورق‌سازی ۵ لایه / کارشناس فروش کارتن">
+          <label>جنسیت</label>
+          <div class="pill-radio-group">
+            <label class="pill-radio-item">
+              <input type="radio" name="gender" value="male" @checked($selectedGender === 'male')>
+              <span>آقا</span>
+            </label>
+            <label class="pill-radio-item">
+              <input type="radio" name="gender" value="female" @checked($selectedGender === 'female')>
+              <span>خانم</span>
+            </label>
+          </div>
         </div>
         <div class="field">
-          <label>گروه تخصصی در صنعت</label>
-          <select name="specialty">
-            <option value="">انتخاب کنید...</option>
-            @foreach(\App\Models\Resume::SPECIALTIES as $sp)
-              <option value="{{ $sp }}" @selected(old('specialty', $resume->specialty) === $sp)>{{ $sp }}</option>
+          <label>وضعیت نظام وظیفه</label>
+          <select name="military_status">
+            @foreach(['پایان خدمت', 'معاف', 'مشمول', 'غیرمشمول (بانوان)'] as $ms)
+              <option value="{{ $ms }}" @selected($selectedMilitary === $ms)>{{ $ms }}</option>
             @endforeach
           </select>
         </div>
       </div>
-    </div>
 
-    <div class="form-card">
-      <h3><span>۲. موقعیت مکانی و شرایط همکاری</span></h3>
-      <div class="form-row">
+      <div class="form-row" style="margin-top:12px">
         <div class="field">
-          <label>استان <span style="color:red">*</span></label>
-          <select name="province_id" id="resume_province_id" required onchange="syncResumeCities()">
+          <label>شماره تماس <span style="color:red">*</span></label>
+          <input name="phone" value="{{ old('phone', $resume->phone) }}" required dir="ltr" style="text-align:left" placeholder="09121234567">
+          <div class="note">شماره شما برای عموم مخفی است و فقط به کارفرمایان معتبر نمایش داده می‌شود.</div>
+        </div>
+        <div class="field">
+          <label>شماره پیام‌رسان (واتساپ / تلگرام)</label>
+          <input name="whatsapp" value="{{ old('whatsapp', $resume->whatsapp) }}" dir="ltr" style="text-align:left" placeholder="09121234567">
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-top:12px">
+        <div class="field">
+          <label>ایمیل (اختیاری)</label>
+          <input type="email" name="email" value="{{ old('email', $resume->email) }}" dir="ltr" style="text-align:left" placeholder="name@example.com">
+        </div>
+        <div class="field">
+          <label>تصویر پرسنلی (اختیاری)</label>
+          <div style="display:flex;align-items:center;gap:12px">
+            @if($resume->photo)
+              <img id="photoPreview" src="{{ asset($resume->photo) }}" alt="تصویر کارجو" style="width:52px;height:52px;border-radius:8px;object-fit:cover;border:1px solid #cbd5e1">
+            @else
+              <img id="photoPreview" src="" alt="" style="display:none;width:52px;height:52px;border-radius:8px;object-fit:cover;border:1px solid #cbd5e1">
+            @endif
+            <input type="file" name="photo" accept="image/*" onchange="previewPhoto(this)">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-top:12px">
+        <div class="field">
+          <label>استان محل سکونت <span style="color:red">*</span></label>
+          <select name="province_id" id="resume_province" required onchange="updateResumeCities()">
             <option value="">انتخاب استان...</option>
             @foreach($provinces as $prov)
               <option value="{{ $prov->id }}" @selected(old('province_id', $resume->province_id) == $prov->id)>{{ $prov->name }}</option>
@@ -73,49 +149,156 @@
         </div>
         <div class="field">
           <label>شهر</label>
-          <select name="city_id" id="resume_city_id">
-            <option value="">انتخاب شهر...</option>
+          <select name="city_id" id="resume_city">
+            <option value="">ابتدا استان را انتخاب کنید...</option>
           </select>
         </div>
       </div>
 
-      <div class="form-row-3" style="margin-top:10px">
+      <div class="field" style="margin-top:10px">
+        <label>آدرس یا محدوده سکونت (اختیاری)</label>
+        <input name="address" value="{{ old('address', $resume->address) }}" placeholder="مثال: تهران، شهرک صنعتی چهاردانگه">
+      </div>
+    </div>
+
+    <!-- ۲. سوابق تحصیلی -->
+    <div class="form-card">
+      <h3><span>۲. سوابق تحصیلی</span></h3>
+      <div class="form-row">
         <div class="field">
-          <label>سابقه کار مرتبط (سال)</label>
-          <input type="number" min="0" max="60" name="experience_years" value="{{ old('experience_years', $resume->experience_years ?? 0) }}">
-        </div>
-        <div class="field">
-          <label>نوع همکاری</label>
-          <select name="work_type">
-            @foreach(\App\Models\Resume::WORK_TYPES as $wtKey => $wtLabel)
-              <option value="{{ $wtKey }}" @selected(old('work_type', $resume->work_type ?? 'full_time') === $wtKey)>{{ $wtLabel }}</option>
+          <label>آخرین مدرک تحصیلی</label>
+          <select name="education_level">
+            <option value="">انتخاب کنید...</option>
+            @foreach(['زیر دیپلم', 'دیپلم', 'کاردانی', 'کارشناسی', 'کارشناسی ارشد', 'دکترا'] as $edu)
+              <option value="{{ $edu }}" @selected($selectedEdu === $edu)>{{ $edu }}</option>
             @endforeach
           </select>
         </div>
         <div class="field">
-          <label>حقوق درخواستی (اختیاری)</label>
-          <input name="expected_salary" value="{{ old('expected_salary', $resume->expected_salary) }}" placeholder="مثال: توافقی / ۲۵ میلیون تومان">
+          <label>رشته تحصیلی</label>
+          <input name="field_of_study" value="{{ old('field_of_study', $resume->field_of_study) }}" placeholder="مثال: مهندسی صنایع / چاپ و بسته‌بندی / حسابداری">
+        </div>
+      </div>
+    </div>
+
+    <!-- ۳. سوابق شغلی -->
+    <div class="form-card">
+      <h3><span>۳. سوابق شغلی</span></h3>
+
+      <div style="margin-bottom:14px">
+        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:13.5px">
+          <input type="checkbox" name="no_job_record" id="no_job_record_chk" value="1" @checked($noJobRecord) onchange="toggleCareerSection()">
+          <span>سابقه شغلی ندارم</span>
+        </label>
+      </div>
+
+      <div id="career_history_section" style="{{ $noJobRecord ? 'display:none;' : '' }}">
+        <div id="career_list">
+          @foreach($careerHistory as $idx => $hist)
+            <div class="career-item">
+              <div class="form-row">
+                <div class="field">
+                  <label>عنوان شغلی قبلی</label>
+                  <input name="career_history[{{ $idx }}][job_title]" value="{{ $hist['job_title'] ?? '' }}" placeholder="مثال: اپراتور دایکات بوبست">
+                </div>
+                <div class="field">
+                  <label>نام شرکت یا کارخانه</label>
+                  <input name="career_history[{{ $idx }}][company]" value="{{ $hist['company'] ?? '' }}" placeholder="مثال: کارتن‌سازی نمونه">
+                </div>
+              </div>
+              <div class="form-row" style="margin-top:8px;align-items:center">
+                <div class="field">
+                  <label>سال شروع</label>
+                  <input name="career_history[{{ $idx }}][start_year]" value="{{ $hist['start_year'] ?? '' }}" placeholder="مثال: ۱۳۹۸">
+                </div>
+                <div class="field">
+                  <label>سال پایان</label>
+                  <input name="career_history[{{ $idx }}][end_year]" value="{{ $hist['end_year'] ?? '' }}" placeholder="مثال: ۱۴۰۲">
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
+                  <input type="checkbox" name="career_history[{{ $idx }}][still_working]" value="1" @checked(!empty($hist['still_working']))>
+                  <span>هنوز در این شرکت مشغول به کار هستم</span>
+                </label>
+                <button type="button" class="btn ghost small" style="color:#dc2626;border-color:#fecaca;font-size:12px" onclick="this.closest('.career-item').remove()">حذف</button>
+              </div>
+            </div>
+          @endforeach
+        </div>
+        <button type="button" class="btn ghost small" onclick="addCareerItem()">+ افزودن سابقه شغلی دیگر</button>
+      </div>
+    </div>
+
+    <!-- ۴. شرایط همکاری و مهارت‌ها -->
+    <div class="form-card">
+      <h3><span>۴. شرایط همکاری و مهارت‌ها</span></h3>
+
+      <div class="form-row">
+        <div class="field">
+          <label>عنوان شغلی / تخصص اصلی <span style="color:red">*</span></label>
+          <input name="job_title" value="{{ old('job_title', $resume->job_title) }}" required placeholder="مثال: اپراتور خط ورق‌سازی ۵ لایه / کارشناس فروش کارتن">
+        </div>
+        <div class="field">
+          <label>دسته‌بندی تخصصی</label>
+          <select name="specialty">
+            <option value="">انتخاب کنید...</option>
+            @foreach($specialties as $sp)
+              <option value="{{ $sp }}" @selected(old('specialty', $resume->specialty) == $sp)>{{ $sp }}</option>
+            @endforeach
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-top:12px">
+        <div class="field">
+          <label>نوع همکاری <span style="color:red">*</span></label>
+          <div class="pill-radio-group">
+            @foreach(\App\Models\Resume::WORK_TYPES as $wtKey => $wtLabel)
+              <label class="pill-radio-item">
+                <input type="radio" name="work_type" value="{{ $wtKey }}" @checked($selectedWorkType === $wtKey)>
+                <span>{{ $wtLabel }}</span>
+              </label>
+            @endforeach
+          </div>
+        </div>
+        <div class="field">
+          <label>شرایط حضور</label>
+          <div class="pill-radio-group">
+            @foreach(['حضوری', 'غیرحضوری', 'منعطف'] as $att)
+              <label class="pill-radio-item">
+                <input type="radio" name="attendance_type" value="{{ $att }}" @checked($selectedAttendance === $att)>
+                <span>{{ $att }}</span>
+              </label>
+            @endforeach
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-top:12px">
+        <div class="field">
+          <label>سابقه کار (به سال)</label>
+          <input type="number" name="experience_years" min="0" max="60" value="{{ old('experience_years', $resume->experience_years ?? 0) }}">
+        </div>
+        <div class="field">
+          <label>حداقل حقوق درخواستی (تومان)</label>
+          <input name="expected_salary" value="{{ old('expected_salary', $resume->expected_salary) }}" placeholder="مثال: ۲۰,۰۰۰,۰۰۰ تومان یا توافقی">
         </div>
       </div>
 
       <div style="margin-top:10px">
-        <label class="check-item" style="display:inline-flex">
-          <input type="hidden" name="needs_accommodation" value="0">
+        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
           <input type="checkbox" name="needs_accommodation" value="1" @checked(old('needs_accommodation', $resume->needs_accommodation))>
-          <span>در صورت اشتغال در شهرک‌های صنعتی یا شهر دیگر، نیاز به خوابگاه / اسکان دارم</span>
+          <span>نیاز به خوابگاه / اسکان دارم</span>
         </label>
       </div>
-    </div>
 
-    <div class="form-card">
-      <h3><span>۳. تسلط بر دستگاه‌ها، سوابق و فایل رزومه</span></h3>
-      <div class="field">
-        <label style="margin-bottom:8px;display:block">دستگاه‌ها و مهارت‌هایی که به آن‌ها تسلط دارید:</label>
-        @php $selectedMachines = (array) old('machines', $resume->machines ?? []); @endphp
-        <div class="check-grid">
-          @foreach(\App\Models\Resume::MACHINE_SKILLS as $skill)
-            <label class="check-item">
-              <input type="checkbox" name="machines[]" value="{{ $skill }}" @checked(in_array($skill, $selectedMachines, true))>
+      <div class="field" style="margin-top:14px">
+        <label>آشنایی با دستگاه‌ها و مهارت‌های تخصصی صنعت</label>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:6px">
+          @foreach($machineSkills as $skill)
+            <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;background:#f8fafc;padding:7px 10px;border-radius:8px;border:1px solid #e2e8f0">
+              <input type="checkbox" name="machines[]" value="{{ $skill }}" @checked(in_array($skill, $selectedMachines))>
               <span>{{ $skill }}</span>
             </label>
           @endforeach
@@ -123,45 +306,103 @@
       </div>
 
       <div class="field" style="margin-top:14px">
-        <label>شرح سوابق کاری و توانمندی‌ها</label>
-        <textarea name="bio" rows="5" placeholder="توضیح دهید در کدام کارخانه‌ها یا چاپخانه‌ها کار کرده‌اید، با چه مدل دستگاه‌هایی مسلط هستید و چه توانایی‌هایی دارید...">{{ old('bio', $resume->bio) }}</textarea>
+        <label>توضیحات تکمیلی و شرح مهارت‌ها</label>
+        <textarea name="bio" rows="4" placeholder="درباره توانایی‌ها، دستگاه‌هایی که با آن‌ها کار کرده‌اید و سوابق خود بنویسید...">{{ old('bio', $resume->bio) }}</textarea>
       </div>
 
-      <div class="field" style="margin-top:10px;margin-bottom:0">
-        <label>آپلود فایل رزومه PDF (اختیاری)</label>
+      <div class="field" style="margin-top:12px">
+        <label>آپلود فایل رزومه (PDF - حداکثر ۵ مگابایت)</label>
         @if($resume->resume_file)
-          <div style="margin-bottom:6px"><a href="{{ asset($resume->resume_file) }}" target="_blank" style="font-weight:700">مشاهده فایل فعلی</a></div>
+          <div style="margin-bottom:6px;font-size:12.5px">
+            فایل فعلی: <a href="{{ asset($resume->resume_file) }}" target="_blank" style="color:var(--primary)">مشاهده رزومه فعلی</a>
+          </div>
         @endif
         <input type="file" name="resume_file" accept="application/pdf">
-        <div class="note">اجباری نیست؛ در صورت داشتن فایل PDF می‌توانید بارگذاری کنید (حداکثر ۵ مگابایت).</div>
       </div>
     </div>
 
-    <div style="display:flex;gap:10px;justify-content:flex-end">
+    <div style="display:flex;gap:12px;align-items:center;margin-top:16px">
+      <button type="submit" class="btn" style="padding:12px 36px;font-size:15px;font-weight:700">
+        {{ $resume->exists ? 'ذخیره تغییرات رزومه' : 'ثبت و انتشار رزومه' }}
+      </button>
       <a href="{{ route('dashboard') }}" class="btn ghost">انصراف</a>
-      <button type="submit" class="btn">{{ $resume->exists ? 'ذخیره تغییرات رزومه' : 'ثبت و ارسال رزومه' }}</button>
     </div>
   </form>
 </div>
 
 <script>
-const RESUME_PROVINCES = @json($provinces);
-const INITIAL_CITY_ID = @json((string) old('city_id', $resume->city_id ?? ''));
+const resumeLocations = @json($locationsTree);
+const currentResumeCityId = '{{ old("city_id", $resume->city_id) }}';
+let careerIndex = {{ count($careerHistory) }};
 
-function syncResumeCities() {
-  const provId = document.getElementById('resume_province_id').value;
-  const citySelect = document.getElementById('resume_city_id');
-  citySelect.innerHTML = '<option value="">انتخاب شهر...</option>';
-  const prov = RESUME_PROVINCES.find(p => String(p.id) === String(provId));
-  if (!prov || !Array.isArray(prov.cities)) return;
-  prov.cities.forEach(c => {
-    const opt = document.createElement('option');
-    opt.value = c.id;
-    opt.textContent = c.name;
-    if (String(c.id) === String(INITIAL_CITY_ID)) opt.selected = true;
-    citySelect.appendChild(opt);
-  });
+function updateResumeCities() {
+  const prov = document.getElementById('resume_province');
+  const city = document.getElementById('resume_city');
+  if (!prov || !city) return;
+  const p = resumeLocations.find(x => String(x.id) === String(prov.value));
+  city.innerHTML = '<option value="">انتخاب شهر...</option>';
+  if (p && p.cities) {
+    p.cities.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.name;
+      if (String(c.id) === String(currentResumeCityId)) opt.selected = true;
+      city.appendChild(opt);
+    });
+  }
 }
-document.addEventListener('DOMContentLoaded', syncResumeCities);
+
+function toggleCareerSection() {
+  const chk = document.getElementById('no_job_record_chk');
+  const sec = document.getElementById('career_history_section');
+  if (chk && sec) sec.style.display = chk.checked ? 'none' : 'block';
+}
+
+function addCareerItem() {
+  const list = document.getElementById('career_list');
+  const idx = careerIndex++;
+  const div = document.createElement('div');
+  div.className = 'career-item';
+  div.innerHTML = `
+    <div class="form-row">
+      <div class="field">
+        <label>عنوان شغلی قبلی</label>
+        <input name="career_history[${idx}][job_title]" placeholder="مثال: اپراتور دایکات بوبست">
+      </div>
+      <div class="field">
+        <label>نام شرکت یا کارخانه</label>
+        <input name="career_history[${idx}][company]" placeholder="مثال: کارتن‌سازی نمونه">
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:8px;align-items:center">
+      <div class="field">
+        <label>سال شروع</label>
+        <input name="career_history[${idx}][start_year]" placeholder="مثال: ۱۳۹۸">
+      </div>
+      <div class="field">
+        <label>سال پایان</label>
+        <input name="career_history[${idx}][end_year]" placeholder="مثال: ۱۴۰۲">
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
+        <input type="checkbox" name="career_history[${idx}][still_working]" value="1">
+        <span>هنوز در این شرکت مشغول به کار هستم</span>
+      </label>
+      <button type="button" class="btn ghost small" style="color:#dc2626;border-color:#fecaca;font-size:12px" onclick="this.closest('.career-item').remove()">حذف</button>
+    </div>
+  `;
+  list.appendChild(div);
+}
+
+function previewPhoto(input) {
+  const img = document.getElementById('photoPreview');
+  if (!img || !input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => { img.src = e.target.result; img.style.display = 'block'; };
+  reader.readAsDataURL(input.files[0]);
+}
+
+document.addEventListener('DOMContentLoaded', updateResumeCities);
 </script>
 @endsection

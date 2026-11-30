@@ -84,6 +84,9 @@ class ResumeController extends Controller
         if ($r->hasFile('resume_file')) {
             $data['resume_file'] = $this->uploadResumeFile($r->file('resume_file'));
         }
+        if ($r->hasFile('photo')) {
+            $data['photo'] = $this->uploadPhotoFile($r->file('photo'));
+        }
 
         $resume = Resume::create($data);
 
@@ -113,6 +116,9 @@ class ResumeController extends Controller
         $data = $this->validated($r);
         if ($r->hasFile('resume_file')) {
             $data['resume_file'] = $this->uploadResumeFile($r->file('resume_file'));
+        }
+        if ($r->hasFile('photo')) {
+            $data['photo'] = $this->uploadPhotoFile($r->file('photo'));
         }
 
         $resume->update($data);
@@ -170,6 +176,9 @@ class ResumeController extends Controller
             'expected_salary' => 'nullable|string|max:100',
             'bio' => 'nullable|string|max:3000',
             'resume_file' => 'nullable|file|mimes:pdf|max:5120',
+            'photo' => 'nullable|image|max:3072',
+            'no_job_record' => 'nullable|boolean',
+            'career_history' => 'nullable|array',
         ], [
             'full_name.required' => 'نام و نام خانوادگی الزامی است.',
             'phone.required' => 'شماره تماس الزامی است.',
@@ -180,8 +189,28 @@ class ResumeController extends Controller
         ]);
 
         $data['needs_accommodation'] = $r->boolean('needs_accommodation');
+        $data['no_job_record'] = $r->boolean('no_job_record');
         $data['experience_years'] = (int) ($data['experience_years'] ?? 0);
         $data['machines'] = array_values(array_filter((array) ($data['machines'] ?? [])));
+
+        if ($data['no_job_record']) {
+            $data['career_history'] = [];
+        } else {
+            $history = [];
+            foreach ((array) $r->input('career_history', []) as $item) {
+                $t = trim($item['job_title'] ?? '');
+                $c = trim($item['company'] ?? '');
+                if ($t === '' && $c === '') continue;
+                $history[] = [
+                    'job_title' => $t,
+                    'company' => $c,
+                    'start_year' => trim($item['start_year'] ?? ''),
+                    'end_year' => trim($item['end_year'] ?? ''),
+                    'still_working' => !empty($item['still_working']),
+                ];
+            }
+            $data['career_history'] = $history;
+        }
 
         return $data;
     }
@@ -198,5 +227,19 @@ class ResumeController extends Controller
         $name = time() . '_' . Str::random(10) . '.pdf';
         $file->move($dir, $name);
         return 'uploads/resumes/' . $name;
+    }
+
+    private function uploadPhotoFile($file): ?string
+    {
+        if (!$file || !$file->isValid()) {
+            return null;
+        }
+        $dir = public_path('uploads/resumes/photos');
+        if (!File::isDirectory($dir)) {
+            File::makeDirectory($dir, 0755, true);
+        }
+        $name = 'photo_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
+        $file->move($dir, $name);
+        return 'uploads/resumes/photos/' . $name;
     }
 }
