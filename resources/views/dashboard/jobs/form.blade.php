@@ -321,7 +321,7 @@
               <select name="benefits[age_min]" id="age_min_select" style="width:100%">
                 <option value="">انتخاب کنید</option>
                 @for($age = 18; $age <= 55; $age++)
-                  <option value="{{ $age }}" @selected((string)$ageMin === (string)$age)>{{ $age }} سال</option>
+                  <option value="{{ $age }}" @selected((string)$ageMin === (string)$age)>{{ strtr((string)$age, ['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']) }} سال</option>
                 @endfor
               </select>
             </div>
@@ -330,7 +330,7 @@
               <select name="benefits[age_max]" id="age_max_select" style="width:100%">
                 <option value="">بدون محدودیت</option>
                 @for($age = 20; $age <= 65; $age++)
-                  <option value="{{ $age }}" @selected((string)$ageMax === (string)$age)>{{ $age }} سال</option>
+                  <option value="{{ $age }}" @selected((string)$ageMax === (string)$age)>{{ strtr((string)$age, ['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']) }} سال</option>
                 @endfor
               </select>
             </div>
@@ -340,7 +340,7 @@
             <span style="font-size:12.5px;color:var(--muted);margin-left:4px">انتخاب سریع:</span>
             @foreach([[20,30],[20,35],[25,35],[25,40],[30,40],[30,45]] as [$qMin, $qMax])
               <button type="button" class="quick-age-btn" onclick="setQuickAge({{ $qMin }}, {{ $qMax }}, this)">
-                {{ $qMin }} تا {{ $qMax }} سال
+                {{ strtr($qMin . ' تا ' . $qMax . ' سال', ['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']) }}
               </button>
             @endforeach
           </div>
@@ -385,15 +385,8 @@
         ۵. نحوه دریافت رزومه و ارتباط با کارجویان
       </h3>
 
+      <input type="hidden" name="contact_type" value="{{ old('contact_type', $job->contact_type ?: 'both') }}">
       <div class="grid-3" style="margin-bottom:16px">
-        <div>
-          <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">روش ارتباطی اصلی</label>
-          <select name="contact_type" style="width:100%">
-            <option value="platform" @selected(old('contact_type', $job->contact_type) == 'platform')>دریافت رزومه در سامانه (پیش‌فرض)</option>
-            <option value="direct" @selected(old('contact_type', $job->contact_type) == 'direct')>تماس تلفنی مستقیم / واتساپ (فوری)</option>
-            <option value="both" @selected(old('contact_type', $job->contact_type) == 'both')>هر دو حالت (رزومه + تماس مستقیم)</option>
-          </select>
-        </div>
 
         <div>
           <label style="display:block;margin-bottom:6px;font-size:13px">تلفن تماس مستقیم مسئول استخدام</label>
