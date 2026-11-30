@@ -10,7 +10,7 @@
       </h1>
       <p style="margin:0;color:var(--muted);font-size:13.5px">اطلاعات شغل، شرایط کارخانه یا دفتر و تسهیلات رفاهی را مشخص کنید.</p>
     </div>
-    <a href="{{ route('dashboard') }}#jobs" class="btn ghost small">بازگشت به میز کار</a>
+    <a href="{{ request('return_to') ?: route('dashboard') . '#jobs' }}" class="btn ghost small">{{ request('return_to') ? 'بازگشت به آگهی' : 'بازگشت به میز کار' }}</a>
   </div>
 
   @if($errors->any())
@@ -29,6 +29,7 @@
     @if($job->exists)
       @method('PUT')
     @endif
+    <input type="hidden" name="return_to" value="{{ request('return_to', old('return_to')) }}">
 
     <!-- بخش ۱: اطلاعات پایه آگهی -->
     <div class="card" style="background:#fff;border-radius:12px;padding:22px">
@@ -317,7 +318,7 @@
       <button type="submit" class="btn" style="padding:12px 36px;font-size:16px;font-weight:700">
         {{ $job->exists ? 'ذخیره تغییرات آگهی' : ' انتشار آگهی استخدام' }}
       </button>
-      <a href="{{ route('dashboard') }}#jobs" class="btn ghost">انصراف</a>
+      <a href="{{ request('return_to') ?: route('dashboard') . '#jobs' }}" class="btn ghost">انصراف</a>
     </div>
 
   </form>

@@ -53,15 +53,21 @@
           </div>
 
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <a href="#apply_section" class="btn" style="padding:10px 24px;font-size:14px;font-weight:700">
-              ارسال رزومه و درخواست
-            </a>
+            @if($job->contact_type === 'phone')
+              <a href="#direct_contact_section" class="btn" style="height:40px;padding:0 18px;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">
+                اطلاعات تماس کارفرما
+              </a>
+            @else
+              <a href="#apply_section" class="btn" style="height:40px;padding:0 18px;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">
+                ارسال رزومه و درخواست
+              </a>
+            @endif
             @if(auth()->check() && (auth()->id() === $job->user_id || auth()->user()->isAdmin()))
-              <a href="{{ route('employer.jobs.edit', $job) }}"
+              <a href="{{ route('employer.jobs.edit', ['job' => $job, 'return_to' => route('jobs.show', $job)]) }}"
                  class="btn small"
                  title="ویرایش آگهی استخدام"
                  aria-label="ویرایش آگهی استخدام"
-                 style="background:#0284c7;color:#fff;padding:10px 12px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center">
+                 style="background:#0284c7;color:#fff;width:40px;height:40px;padding:0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">
                 {!! svg_icon('edit', 16) !!}
               </a>
             @endif
@@ -199,8 +205,8 @@
       @endif
 
       <!-- تماس مستقیم کارفرما (برای کارهای فوری کارگاهی) -->
-      @if($job->contact_phone || $job->contact_whatsapp || $job->contact_email)
-        <div class="card" style="padding:20px;margin-bottom:20px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0">
+      @if($job->contact_type !== 'resume' && ($job->contact_phone || $job->contact_whatsapp || $job->contact_email))
+        <div id="direct_contact_section" class="card" style="padding:20px;margin-bottom:20px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0">
           <h3 style="margin:0 0 10px;font-size:16px;color:#166534">{!! svg_icon('phone', 15) !!} راه‌های تماس مستقیم جهت استخدام فوری</h3>
           <p style="margin:0 0 14px;font-size:13.5px;color:#15803d">در صورت تمایل، می‌توانید مستقیماً با مسئول استخدام تماس حاصل فرمایید:</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
@@ -224,6 +230,7 @@
       @endif
 
       <!-- فرم ارسال رزومه و درخواست همکاری -->
+      @if($job->contact_type !== 'phone')
       <div id="apply_section" class="card" style="padding:24px;border-radius:12px;background:#fff;border:2px solid var(--primary)">
         <h3 style="margin:0 0 8px;font-size:18px;color:var(--text)">{!! svg_icon('mail', 15) !!} فرم ارسال رزومه و درخواست همکاری</h3>
         <p style="margin:0 0 20px;color:var(--muted);font-size:13.5px">رزومه و اطلاعات شما مستقیماً در پنل مدیریت این شرکت قرار خواهد گرفت.</p>
@@ -300,6 +307,7 @@
           </button>
         </form>
       </div>
+      @endif
 
     </div>
 

@@ -135,6 +135,17 @@ class EmployerJobController extends Controller
 
         $job->update($validated);
 
+        $returnTo = (string) $request->input('return_to', '');
+        if ($returnTo !== '') {
+            $appHost = parse_url(url('/'), PHP_URL_HOST);
+            $retHost = parse_url($returnTo, PHP_URL_HOST);
+            $isSafeLocal = (str_starts_with($returnTo, '/') && !str_starts_with($returnTo, '//'))
+                || ($retHost && $appHost && strcasecmp($retHost, $appHost) === 0);
+            if ($isSafeLocal) {
+                return redirect()->to($returnTo)->with('ok', 'تغییرات آگهی با موفقیت ذخیره شد.');
+            }
+        }
+
         return redirect()->to(route('dashboard') . '#jobs')->with('ok', 'تغییرات آگهی با موفقیت ذخیره شد.');
     }
 
