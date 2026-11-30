@@ -10,11 +10,13 @@
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:16px">
       <div style="display:flex;align-items:center;gap:14px">
         @if($resume->photo)
-          <img src="{{ asset($resume->photo) }}" alt="{{ $resume->full_name }}" style="width:72px;height:72px;border-radius:12px;object-fit:cover;border:1px solid #e2e8f0;flex-shrink:0">
+          <div style="width:72px;height:72px;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;flex-shrink:0">
+            <img src="{{ asset($resume->photo) }}" alt="{{ $canSeeContact ? $resume->full_name : 'تصویر کارجو' }}" style="width:100%;height:100%;object-fit:cover;display:block;{{ $canSeeContact ? '' : 'filter:blur(8px);transform:scale(1.12);' }}">
+          </div>
         @endif
         <div>
           <h1 style="margin:0 0 6px;font-size:22px;color:var(--text)">{{ $resume->job_title }}</h1>
-          <div style="font-size:15px;font-weight:700;color:var(--primary)">{{ $resume->full_name }}</div>
+          <div style="font-size:15px;font-weight:700;color:var(--primary)">{{ $canSeeContact ? $resume->full_name : $resume->maskedName() }}</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -39,7 +41,7 @@
       <div>
         <span style="color:var(--muted);display:block;font-size:11.5px">موقعیت مکانی</span>
         <b style="color:var(--text)">{{ $resume->province->name ?? 'ایران' }}{{ $resume->city ? ' · ' . $resume->city->name : '' }}</b>
-        @if($resume->address)
+        @if($canSeeContact && $resume->address)
           <span style="display:block;font-size:11.5px;color:var(--muted);margin-top:2px">{{ $resume->address }}</span>
         @endif
       </div>
@@ -87,7 +89,7 @@
             <div style="padding:10px 14px;border-radius:8px;background:#f8fafc;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13.5px">
               <div>
                 <b style="color:var(--text)">{{ $hist['job_title'] ?? '' }}</b>
-                @if(!empty($hist['company']))
+                @if($canSeeContact && !empty($hist['company']))
                   <span style="color:var(--muted)">در {{ $hist['company'] }}</span>
                 @endif
               </div>

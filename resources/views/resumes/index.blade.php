@@ -53,7 +53,7 @@
           </div>
 
           <div style="font-size:13px;color:var(--primary);font-weight:700;margin-bottom:8px">
-            {{ $resume->full_name }}
+            {{ (auth()->check() && \App\Models\Resume::viewerCanSeeContact(auth()->user())) ? $resume->full_name : $resume->maskedName() }}
           </div>
 
           <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap">
