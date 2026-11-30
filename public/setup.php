@@ -126,6 +126,16 @@ try {
     } elseif ($action === 'import_resumes') {
         echo '<p><b>۴. ایمپورت رزومه‌های کارجویان از فایل CSV:</b></p>';
         @set_time_limit(300);
+        $srcResumes = base_path('public/uploads/resumes');
+        $dstResumes = rtrim($_SERVER['DOCUMENT_ROOT'] ?? '', '/') . '/uploads/resumes';
+        if (is_dir($srcResumes) && $dstResumes !== '/uploads/resumes' && realpath($srcResumes) !== realpath($dstResumes)) {
+            foreach (['photos', 'files'] as $sub) {
+                if (!is_dir($dstResumes . '/' . $sub)) @mkdir($dstResumes . '/' . $sub, 0755, true);
+                foreach (glob($srcResumes . '/' . $sub . '/*') ?: [] as $f) {
+                    if (is_file($f)) @copy($f, $dstResumes . '/' . $sub . '/' . basename($f));
+                }
+            }
+        }
         $kernel->call('resumes:import-csv');
         echo '<pre>' . htmlspecialchars($kernel->output()) . '</pre>';
     } elseif ($action === 'seed') {
