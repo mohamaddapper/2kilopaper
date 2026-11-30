@@ -46,7 +46,7 @@
         اطلاعات شما در بانک کارجویان کارخانجات کاغذ، کارتن، چاپ و بسته‌بندی ثبت می‌شود تا مدیران و کارفرمایان با شما تماس بگیرند.
       </p>
     </div>
-    <a href="{{ route('dashboard') }}" class="btn ghost small">بازگشت به میز کار</a>
+    <a href="{{ request('return_to') ?: route('dashboard') }}" class="btn ghost small">{{ request('return_to') ? 'بازگشت به رزومه' : 'بازگشت به میز کار' }}</a>
   </div>
 
   @if($errors->any())
@@ -59,6 +59,7 @@
 
   <form method="POST" action="{{ $resume->exists ? route('resumes.update', $resume) : route('resumes.store') }}" enctype="multipart/form-data">
     @csrf
+    <input type="hidden" name="return_to" value="{{ old('return_to', request('return_to')) }}">
     @if($resume->exists)
       @method('PUT')
     @endif
@@ -326,7 +327,7 @@
       <button type="submit" class="btn" style="padding:12px 36px;font-size:15px;font-weight:700">
         {{ $resume->exists ? 'ذخیره تغییرات رزومه' : 'ثبت و انتشار رزومه' }}
       </button>
-      <a href="{{ route('dashboard') }}" class="btn ghost">انصراف</a>
+      <a href="{{ request('return_to') ?: route('dashboard') }}" class="btn ghost">انصراف</a>
     </div>
   </form>
 </div>

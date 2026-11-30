@@ -83,7 +83,7 @@ class ImportJobSeekersCsv extends Command
             $photoPath = null;
             if ($photoFile !== '') {
                 $base = basename(explode(';', $photoFile)[0]);
-                if ($base && file_exists(public_path('uploads/resumes/photos/' . $base))) {
+                if ($base) {
                     $photoPath = 'uploads/resumes/photos/' . $base;
                 }
             }
@@ -92,7 +92,7 @@ class ImportJobSeekersCsv extends Command
             $resumePath = null;
             if ($resumeFile !== '') {
                 $base = basename(explode(';', $resumeFile)[0]);
-                if ($base && file_exists(public_path('uploads/resumes/files/' . $base))) {
+                if ($base) {
                     $resumePath = 'uploads/resumes/files/' . $base;
                 }
             }
