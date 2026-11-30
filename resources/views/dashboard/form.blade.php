@@ -364,7 +364,7 @@
 
           <div>
             <label style="font-weight:700;font-size:13px;display:block;margin-bottom:6px;color:#0f172a">شماره موبایل کاربر مالک</label>
-            <input type="text" name="user_phone" value="{{ old('user_phone', $company->user?->phone) }}" placeholder="مثال: 09121234567" style="width:100%;padding:9px;border:1px solid #94a3b8;border-radius:8px;background:#fff;direction:ltr;text-align:right">
+            <input type="text" name="user_phone" value="{{ old('user_phone', $company->user?->phone) }}" placeholder="مثال: ۰۹۱۲۱۲۳۴۵۶۷" style="width:100%;padding:9px;border:1px solid #94a3b8;border-radius:8px;background:#fff;direction:ltr;text-align:right">
             <span style="display:block;font-size:11.5px;color:#64748b;margin-top:3px">برای واگذاری یا انتقال شرکت به اکانت کاربری مشخص</span>
           </div>
         </div>
@@ -617,11 +617,11 @@
             <div class="form-row" style="margin-bottom:0;margin-top:10px">
               <div class="field" style="flex:1;margin-bottom:0">
                 <label>تلفن مستقیم ۱ این مکان (اختیاری)</label>
-                <input name="locations[{{ $idx }}][phone]" value="{{ $loc['phone'] ?? '' }}" placeholder="مثال: 02128421075">
+                <input name="locations[{{ $idx }}][phone]" value="{{ $loc['phone'] ?? '' }}" placeholder="مثال: ۰۲۱۲۸۴۲۱۰۷۵">
               </div>
               <div class="field" style="flex:1;margin-bottom:0">
                 <label>تلفن مستقیم ۲ این مکان (اختیاری)</label>
-                <input name="locations[{{ $idx }}][phone2]" value="{{ $loc['phone2'] ?? '' }}" placeholder="مثال: 02128421076">
+                <input name="locations[{{ $idx }}][phone2]" value="{{ $loc['phone2'] ?? '' }}" placeholder="مثال: ۰۲۱۲۸۴۲۱۰۷۶">
               </div>
             </div>
           </div>
@@ -773,11 +773,11 @@
       <div class="form-row">
         <div class="field">
           <label>شماره تلفن ثابت اصلی دفتر مرکزی <span style="color:red">*</span></label>
-          <input name="phone" value="{{ $f('phone') }}" placeholder="مثال: 02128421075" required>
+          <input name="phone" value="{{ $f('phone') }}" placeholder="مثال: ۰۲۱۲۸۴۲۱۰۷۵" required>
         </div>
         <div class="field">
           <label>شماره موبایل پشتیبانی</label>
-          <input name="contacts[support_mobile]" value="{{ $cVal('contacts', 'support_mobile') }}" placeholder="09121234567" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
+          <input name="contacts[support_mobile]" value="{{ $cVal('contacts', 'support_mobile') }}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
           <div style="display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:#475569">
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
               <input type="checkbox" name="contacts[support_whatsapp]" value="1" @checked(old('contacts.support_whatsapp', data_get($company->contacts, 'support_whatsapp')))>
@@ -806,7 +806,7 @@
           </div>
           <div class="field" style="margin-bottom:0">
             <label>شماره تماس مستقیم مدیرعامل</label>
-            <input name="contacts[ceo_phone]" value="{{ $cVal('contacts', 'ceo_phone') }}" placeholder="09121234567" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
+            <input name="contacts[ceo_phone]" value="{{ $cVal('contacts', 'ceo_phone') }}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
             <div style="display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:#475569">
               <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
                 <input type="checkbox" name="contacts[ceo_whatsapp]" value="1" @checked(old('contacts.ceo_whatsapp', data_get($company->contacts, 'ceo_whatsapp')))>
@@ -827,7 +827,7 @@
           </div>
           <div class="field" style="margin-bottom:0">
             <label>شماره تماس مستقیم مدیر فروش</label>
-            <input name="contacts[sales_phone]" value="{{ $cVal('contacts', 'sales_phone') }}" placeholder="09121234567" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
+            <input name="contacts[sales_phone]" value="{{ $cVal('contacts', 'sales_phone') }}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
             <div style="display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:#475569">
               <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
                 <input type="checkbox" name="contacts[sales_whatsapp]" value="1" @checked(old('contacts.sales_whatsapp', data_get($company->contacts, 'sales_whatsapp')))>
@@ -848,7 +848,7 @@
           </div>
           <div class="field" style="margin-bottom:0">
             <label>شماره تماس مسئول خرید</label>
-            <input name="contacts[purchase_phone]" value="{{ $cVal('contacts', 'purchase_phone') }}" placeholder="09121234567" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
+            <input name="contacts[purchase_phone]" value="{{ $cVal('contacts', 'purchase_phone') }}" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
             <div style="display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:#475569">
               <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
                 <input type="checkbox" name="contacts[purchase_whatsapp]" value="1" @checked(old('contacts.purchase_whatsapp', data_get($company->contacts, 'purchase_whatsapp')))>
@@ -1470,11 +1470,11 @@ function addNewLocation() {
  <div class="form-row" style="margin-bottom:0;margin-top:10px">
  <div class="field" style="flex:1;margin-bottom:0">
  <label>تلفن مستقیم ۱ این مکان (اختیاری)</label>
- <input name="locations[${idx}][phone]" placeholder="مثال: 02128421075">
+ <input name="locations[${idx}][phone]" placeholder="مثال: ۰۲۱۲۸۴۲۱۰۷۵">
  </div>
  <div class="field" style="flex:1;margin-bottom:0">
  <label>تلفن مستقیم ۲ این مکان (اختیاری)</label>
- <input name="locations[${idx}][phone2]" placeholder="مثال: 02128421076">
+ <input name="locations[${idx}][phone2]" placeholder="مثال: ۰۲۱۲۸۴۲۱۰۷۶">
  </div>
  </div>
  </div>

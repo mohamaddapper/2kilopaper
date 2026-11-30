@@ -227,7 +227,7 @@
 
             <div>
               <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">شماره موبایل تماس <span style="color:red">*</span></label>
-              <input name="phone" required placeholder="مثال: 09121234567" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              <input name="phone" required placeholder="مثال: ۰۹۱۲۱۲۳۴۵۶۷" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
           </div>
 

@@ -37,7 +37,7 @@
         </div>
         <div class="field">
           <label>شماره تماس <span style="color:red">*</span></label>
-          <input name="phone" value="{{ old('phone', $resume->phone) }}" required dir="ltr" style="text-align:left" placeholder="09121234567">
+          <input name="phone" value="{{ old('phone', $resume->phone) }}" required dir="ltr" style="text-align:left" placeholder="۰۹۱۲۱۲۳۴۵۶۷">
           <div class="note">شماره شما برای عموم مخفی است و فقط به کارفرمایان معتبر نمایش داده می‌شود.</div>
         </div>
       </div>

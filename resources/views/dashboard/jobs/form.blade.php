@@ -298,12 +298,12 @@
 
         <div>
           <label style="display:block;margin-bottom:6px;font-size:13px">تلفن تماس مستقیم مسئول استخدام</label>
-          <input name="contact_phone" value="{{ old('contact_phone', $job->contact_phone) }}" placeholder="مثال: 09121234567" style="width:100%;border:1px solid var(--border)">
+          <input name="contact_phone" value="{{ old('contact_phone', $job->contact_phone) }}" placeholder="مثال: ۰۹۱۲۱۲۳۴۵۶۷" style="width:100%;border:1px solid var(--border)">
         </div>
 
         <div>
           <label style="display:block;margin-bottom:6px;font-size:13px">شماره واتساپ یا بله</label>
-          <input name="contact_whatsapp" value="{{ old('contact_whatsapp', $job->contact_whatsapp) }}" placeholder="مثال: 09121234567" style="width:100%;border:1px solid var(--border)">
+          <input name="contact_whatsapp" value="{{ old('contact_whatsapp', $job->contact_whatsapp) }}" placeholder="مثال: ۰۹۱۲۱۲۳۴۵۶۷" style="width:100%;border:1px solid var(--border)">
         </div>
       </div>
     </div>

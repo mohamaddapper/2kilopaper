@@ -779,6 +779,40 @@ document.addEventListener('click', function(e) {
     document.querySelectorAll('.header-dropdown.open').forEach(el => el.classList.remove('open'));
   }
 });
+
+(function() {
+  const PHONE_SEL = 'input[type="tel"], input[name*="phone"], input[name*="mobile"], input[name*="whatsapp"]';
+  const toFa = s => String(s).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]).replace(/[٠-٩]/g, d => '۰۱۲۳۴۵۶۷۸۹'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
+  const toEn = s => String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+
+  function convertInputToFa(el) {
+    if (!el || !el.value) return;
+    const converted = toFa(el.value);
+    if (converted !== el.value) {
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      el.value = converted;
+      if (start !== null && end !== null) {
+        try { el.setSelectionRange(start, end); } catch (err) {}
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll(PHONE_SEL).forEach(convertInputToFa);
+  });
+  document.addEventListener('input', function(e) {
+    if (e.target && e.target.matches && e.target.matches(PHONE_SEL)) {
+      convertInputToFa(e.target);
+    }
+  });
+  document.addEventListener('submit', function(e) {
+    if (!e.target || !e.target.querySelectorAll) return;
+    e.target.querySelectorAll(PHONE_SEL).forEach(el => {
+      if (el.value) el.value = toEn(el.value);
+    });
+  }, true);
+})();
 </script>
 </body>
 </html>
