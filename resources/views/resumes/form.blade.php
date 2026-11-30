@@ -330,8 +330,15 @@
   </form>
 </div>
 
+@php
+  $resumeLocationsData = $locationsTree ?? $provinces->map(fn($p) => [
+    'id' => $p->id,
+    'name' => $p->name,
+    'cities' => $p->cities->map(fn($c) => ['id' => $c->id, 'name' => $c->name]),
+  ]);
+@endphp
 <script>
-const resumeLocations = @json($locationsTree ?? $provinces->map(fn($p) => ['id' => $p->id, 'name' => $p->name, 'cities' => $p->cities->map(fn($c) => ['id' => $c->id, 'name' => $c->name])]));
+const resumeLocations = @json($resumeLocationsData);
 const currentResumeCityId = '{{ old("city_id", $resume->city_id) }}';
 let careerIndex = {{ count($careerHistory) }};
 
