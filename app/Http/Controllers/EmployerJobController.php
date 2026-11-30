@@ -75,11 +75,11 @@ class EmployerJobController extends Controller
         ];
 
         // Process Skills array
-        $skillsInput = $request->input('skills', []);
+        $skillsInput = $request->input('skills') ?? [];
         if (is_string($skillsInput)) {
             $skillsInput = array_filter(array_map('trim', explode(',', $skillsInput)));
         }
-        $validated['skills'] = array_values(array_filter($skillsInput));
+        $validated['skills'] = array_values(array_filter(is_array($skillsInput) ? $skillsInput : []));
 
         JobPosting::create($validated);
 
@@ -127,11 +127,11 @@ class EmployerJobController extends Controller
             'has_bonus' => $request->boolean('benefits.has_bonus'),
         ];
 
-        $skillsInput = $request->input('skills', []);
+        $skillsInput = $request->input('skills') ?? [];
         if (is_string($skillsInput)) {
             $skillsInput = array_filter(array_map('trim', explode(',', $skillsInput)));
         }
-        $validated['skills'] = array_values(array_filter($skillsInput));
+        $validated['skills'] = array_values(array_filter(is_array($skillsInput) ? $skillsInput : []));
 
         $job->update($validated);
 
