@@ -776,8 +776,18 @@
           <input name="phone" value="{{ $f('phone') }}" placeholder="مثال: 02128421075" required>
         </div>
         <div class="field">
-          <label>شماره موبایل پشتیبانی / پیام‌رسان‌ها</label>
-          <input name="contacts[support_mobile]" value="{{ $cVal('contacts', 'support_mobile') }}" placeholder="مثال: 09121234567">
+          <label>شماره موبایل پشتیبانی</label>
+          <input name="contacts[support_mobile]" value="{{ $cVal('contacts', 'support_mobile') }}" placeholder="09121234567" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
+          <div style="display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:#475569">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
+              <input type="checkbox" name="contacts[support_whatsapp]" value="1" @checked(old('contacts.support_whatsapp', data_get($company->contacts, 'support_whatsapp')))>
+              <span>واتساپ</span>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
+              <input type="checkbox" name="contacts[support_telegram]" value="1" @checked(old('contacts.support_telegram', data_get($company->contacts, 'support_telegram')))>
+              <span>تلگرام</span>
+            </label>
+          </div>
         </div>
       </div>
 
@@ -797,6 +807,16 @@
           <div class="field" style="margin-bottom:0">
             <label>شماره تماس مستقیم مدیرعامل</label>
             <input name="contacts[ceo_phone]" value="{{ $cVal('contacts', 'ceo_phone') }}" placeholder="09121234567" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
+            <div style="display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:#475569">
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
+                <input type="checkbox" name="contacts[ceo_whatsapp]" value="1" @checked(old('contacts.ceo_whatsapp', data_get($company->contacts, 'ceo_whatsapp')))>
+                <span>واتساپ</span>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
+                <input type="checkbox" name="contacts[ceo_telegram]" value="1" @checked(old('contacts.ceo_telegram', data_get($company->contacts, 'ceo_telegram')))>
+                <span>تلگرام</span>
+              </label>
+            </div>
           </div>
         </div>
 
@@ -808,6 +828,16 @@
           <div class="field" style="margin-bottom:0">
             <label>شماره تماس مستقیم مدیر فروش</label>
             <input name="contacts[sales_phone]" value="{{ $cVal('contacts', 'sales_phone') }}" placeholder="09121234567" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
+            <div style="display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:#475569">
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
+                <input type="checkbox" name="contacts[sales_whatsapp]" value="1" @checked(old('contacts.sales_whatsapp', data_get($company->contacts, 'sales_whatsapp')))>
+                <span>واتساپ</span>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
+                <input type="checkbox" name="contacts[sales_telegram]" value="1" @checked(old('contacts.sales_telegram', data_get($company->contacts, 'sales_telegram')))>
+                <span>تلگرام</span>
+              </label>
+            </div>
           </div>
         </div>
 
@@ -819,6 +849,16 @@
           <div class="field" style="margin-bottom:0">
             <label>شماره تماس مسئول خرید</label>
             <input name="contacts[purchase_phone]" value="{{ $cVal('contacts', 'purchase_phone') }}" placeholder="09121234567" dir="ltr" style="text-align:right;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
+            <div style="display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:#475569">
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
+                <input type="checkbox" name="contacts[purchase_whatsapp]" value="1" @checked(old('contacts.purchase_whatsapp', data_get($company->contacts, 'purchase_whatsapp')))>
+                <span>واتساپ</span>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-weight:600">
+                <input type="checkbox" name="contacts[purchase_telegram]" value="1" @checked(old('contacts.purchase_telegram', data_get($company->contacts, 'purchase_telegram')))>
+                <span>تلگرام</span>
+              </label>
+            </div>
           </div>
         </div>
       </div>
@@ -969,10 +1009,6 @@
       </div>
 
       <div class="form-row" style="margin-top:10px">
-        <div class="field">
-          <label>شماره واتساپ</label>
-          <input name="socials[whatsapp]" value="{{ $sVal('socials', 'whatsapp') }}" placeholder="09123456789" dir="ltr" style="text-align:left;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">
-        </div>
         <div class="field">
           <label>آیدی اینستاگرام</label>
           <input name="socials[instagram]" value="{{ $sVal('socials', 'instagram') }}" placeholder="2kilopaper" dir="ltr" style="text-align:left;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif">

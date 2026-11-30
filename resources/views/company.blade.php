@@ -722,6 +722,26 @@
 
       <!-- افراد کلیدی و مدیران -->
       @if($company->contacts && count(array_filter($company->contacts)) > 0)
+        @php
+          $renderMessengerBtns = function (?string $rawPhone, $hasWa, $hasTg): string {
+              if (!$rawPhone || (!$hasWa && !$hasTg)) return '';
+              $digits = preg_replace('/\D+/', '', fa_to_en_digits($rawPhone));
+              if (str_starts_with($digits, '0')) {
+                  $digits = '98' . substr($digits, 1);
+              } elseif (str_starts_with($digits, '9') && strlen($digits) === 10) {
+                  $digits = '98' . $digits;
+              }
+              if (strlen($digits) < 10) return '';
+              $out = '';
+              if ($hasWa) {
+                  $out .= '<a href="https://wa.me/' . $digits . '" target="_blank" rel="noopener" title="چت در واتساپ" aria-label="چت در واتساپ" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#ecfdf5;border:1px solid #25D366;color:#15803d;text-decoration:none">' . svg_icon('message', 14) . '</a>';
+              }
+              if ($hasTg) {
+                  $out .= '<a href="https://t.me/+' . $digits . '" target="_blank" rel="noopener" title="چت در تلگرام" aria-label="چت در تلگرام" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#f0f9ff;border:1px solid #0088cc;color:#0369a1;text-decoration:none">' . svg_icon('send', 14) . '</a>';
+              }
+              return $out;
+          };
+        @endphp
         <div class="card" style="margin-bottom:20px">
           <h3 style="margin-top:0;font-size:16.5px;color:var(--text);border-bottom:1px solid var(--border);padding-bottom:8px">{!! svg_icon('users', 16) !!} افراد کلیدی و مسئولین</h3>
           <ul style="list-style:none;padding:0;margin:0;font-size:15px">
@@ -740,6 +760,7 @@
                   @if(data_get($company->contacts, 'ceo_phone'))
                     <span style="color:#cbd5e1;font-size:14px">●</span>
                     <a href="tel:{{ data_get($company->contacts, 'ceo_phone') }}" dir="ltr" style="font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:5px">{!! svg_icon('phone', 15) !!} <span>{{ data_get($company->contacts, 'ceo_phone') }}</span></a>
+                    {!! $renderMessengerBtns(data_get($company->contacts, 'ceo_phone'), data_get($company->contacts, 'ceo_whatsapp'), data_get($company->contacts, 'ceo_telegram')) !!}
                   @endif
                 </div>
               </li>
@@ -753,6 +774,7 @@
                   @if(data_get($company->contacts, 'sales_phone'))
                     <span style="color:#cbd5e1;font-size:14px">●</span>
                     <a href="tel:{{ data_get($company->contacts, 'sales_phone') }}" dir="ltr" style="color:#059669;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:5px">{!! svg_icon('phone', 15) !!} <span>{{ data_get($company->contacts, 'sales_phone') }}</span></a>
+                    {!! $renderMessengerBtns(data_get($company->contacts, 'sales_phone'), data_get($company->contacts, 'sales_whatsapp'), data_get($company->contacts, 'sales_telegram')) !!}
                   @endif
                 </div>
               </li>
@@ -766,6 +788,7 @@
                   @if(data_get($company->contacts, 'purchase_phone'))
                     <span style="color:#cbd5e1;font-size:14px">●</span>
                     <a href="tel:{{ data_get($company->contacts, 'purchase_phone') }}" dir="ltr" style="font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:5px">{!! svg_icon('phone', 15) !!} <span>{{ data_get($company->contacts, 'purchase_phone') }}</span></a>
+                    {!! $renderMessengerBtns(data_get($company->contacts, 'purchase_phone'), data_get($company->contacts, 'purchase_whatsapp'), data_get($company->contacts, 'purchase_telegram')) !!}
                   @endif
                 </div>
               </li>
@@ -774,7 +797,10 @@
             @if(data_get($company->contacts, 'support_mobile'))
               <li style="padding:9px 0">
                 <div style="color:var(--muted);font-size:13.5px;margin-bottom:4px">همراه پشتیبانی:</div>
-                <a href="tel:{{ data_get($company->contacts, 'support_mobile') }}" dir="ltr" style="font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:5px">{!! svg_icon('phone', 15) !!} <span>{{ data_get($company->contacts, 'support_mobile') }}</span></a>
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px">
+                  <a href="tel:{{ data_get($company->contacts, 'support_mobile') }}" dir="ltr" style="font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:5px">{!! svg_icon('phone', 15) !!} <span>{{ data_get($company->contacts, 'support_mobile') }}</span></a>
+                  {!! $renderMessengerBtns(data_get($company->contacts, 'support_mobile'), data_get($company->contacts, 'support_whatsapp'), data_get($company->contacts, 'support_telegram')) !!}
+                </div>
               </li>
             @endif
           </ul>
