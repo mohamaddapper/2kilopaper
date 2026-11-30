@@ -52,9 +52,20 @@
             </div>
           </div>
 
-          <a href="#apply_section" class="btn" style="padding:10px 24px;font-size:14px;font-weight:700">
-            ارسال رزومه و درخواست
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <a href="#apply_section" class="btn" style="padding:10px 24px;font-size:14px;font-weight:700">
+              ارسال رزومه و درخواست
+            </a>
+            @if(auth()->check() && (auth()->id() === $job->user_id || auth()->user()->isAdmin()))
+              <a href="{{ route('employer.jobs.edit', $job) }}"
+                 class="btn small"
+                 title="ویرایش آگهی استخدام"
+                 aria-label="ویرایش آگهی استخدام"
+                 style="background:#0284c7;color:#fff;padding:10px 12px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center">
+                {!! svg_icon('edit', 16) !!}
+              </a>
+            @endif
+          </div>
         </div>
 
         <hr style="border:none;border-top:1px solid var(--border);margin:18px 0">
