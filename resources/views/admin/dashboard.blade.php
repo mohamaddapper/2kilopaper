@@ -23,53 +23,61 @@
     
     <div class="stat-card" style="border-right:4px solid #f59e0b">
       <div class="stat-icon" style="background:#fef3c7;color:#b45309">{!! svg_icon('clock', 15) !!}</div>
-      <div>
-        <span style="font-size:12px;color:#64748b;display:block">در انتظار بررسی</span>
-        <b style="font-size:22px;color:#b45309">{{ number_format($stats['companies_pending']) }}</b>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
+        <span style="font-size:13px;color:#475569;white-space:nowrap">در انتظار بررسی</span>
+        <b style="font-size:20px;color:#b45309;white-space:nowrap">{{ number_format($stats['companies_pending']) }}</b>
       </div>
     </div>
 
     <div class="stat-card" style="border-right:4px solid #0284c7">
       <div class="stat-icon" style="background:#e0f2fe;color:#0284c7">{!! svg_icon('building', 15) !!}</div>
-      <div>
-        <span style="font-size:12px;color:#64748b;display:block">کل شرکت‌ها</span>
-        <b style="font-size:22px;color:#0f172a">{{ number_format($stats['companies_total']) }}</b>
-        <span style="font-size:11px;color:#16a34a;display:block">({{ $stats['companies_approved'] }} فعال)</span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
+        <span style="font-size:13px;color:#475569;white-space:nowrap">کل شرکت‌ها</span>
+        <span style="display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap">
+          <b style="font-size:20px;color:#0f172a">{{ number_format($stats['companies_total']) }}</b>
+          <span style="font-size:11px;color:#16a34a">({{ $stats['companies_approved'] }} فعال)</span>
+        </span>
       </div>
     </div>
 
     <div class="stat-card" style="border-right:4px solid #eab308">
       <div class="stat-icon" style="background:#fef9c3;color:#854d0e">{!! svg_icon('star-filled', 15) !!}</div>
-      <div>
-        <span style="font-size:12px;color:#64748b;display:block">شرکت‌های ویژه</span>
-        <b style="font-size:22px;color:#854d0e">{{ number_format($stats['companies_gold'] + $stats['companies_silver'] + $stats['companies_bronze']) }}</b>
-        <span style="font-size:11px;color:#64748b;display:block">{{ $stats['companies_gold'] }} طلایی · {{ $stats['companies_silver'] }} نقره‌ای</span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
+        <span style="font-size:13px;color:#475569;white-space:nowrap">شرکت‌های ویژه</span>
+        <span style="display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap">
+          <b style="font-size:20px;color:#854d0e">{{ number_format($stats['companies_gold'] + $stats['companies_silver'] + $stats['companies_bronze']) }}</b>
+          <span style="font-size:11px;color:#64748b">({{ $stats['companies_gold'] }} طلایی · {{ $stats['companies_silver'] }} نقره‌ای)</span>
+        </span>
       </div>
     </div>
 
     <div class="stat-card" style="border-right:4px solid #10b981">
       <div class="stat-icon" style="background:#d1fae5;color:#047857">{!! svg_icon('briefcase', 15) !!}</div>
-      <div>
-        <span style="font-size:12px;color:#64748b;display:block">آگهی‌های استخدامی</span>
-        <b style="font-size:22px;color:#047857">{{ number_format($stats['jobs_active']) }}</b>
-        <span style="font-size:11px;color:#dc2626;display:block">{{ $stats['jobs_immediate'] }} آگهی فوری</span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
+        <span style="font-size:13px;color:#475569;white-space:nowrap">آگهی‌های استخدامی</span>
+        <span style="display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap">
+          <b style="font-size:20px;color:#047857">{{ number_format($stats['jobs_active']) }}</b>
+          <span style="font-size:11px;color:#dc2626">({{ $stats['jobs_immediate'] }} فوری)</span>
+        </span>
       </div>
     </div>
 
     <div class="stat-card" style="border-right:4px solid #6366f1">
       <div class="stat-icon" style="background:#e0e7ff;color:#4338ca">{!! svg_icon('users', 15) !!}</div>
-      <div>
-        <span style="font-size:12px;color:#64748b;display:block">رزومه‌ها و متقاضیان</span>
-        <b style="font-size:22px;color:#4338ca">{{ number_format($stats['applications_total']) }}</b>
-        <span style="font-size:11px;color:#64748b;display:block">{{ $stats['applications_new'] }} رزومه جدید</span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
+        <span style="font-size:13px;color:#475569;white-space:nowrap">رزومه‌ها و متقاضیان</span>
+        <span style="display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap">
+          <b style="font-size:20px;color:#4338ca">{{ number_format($stats['applications_total']) }}</b>
+          <span style="font-size:11px;color:#64748b">({{ $stats['applications_new'] }} جدید)</span>
+        </span>
       </div>
     </div>
 
     <div class="stat-card" style="border-right:4px solid #8b5cf6">
       <div class="stat-icon" style="background:#ede9fe;color:#6d28d9">{!! svg_icon('user', 15) !!}</div>
-      <div>
-        <span style="font-size:12px;color:#64748b;display:block">کاربران عضو سامانه</span>
-        <b style="font-size:22px;color:#6d28d9">{{ number_format($stats['users_total']) }}</b>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
+        <span style="font-size:13px;color:#475569;white-space:nowrap">کاربران عضو سامانه</span>
+        <b style="font-size:20px;color:#6d28d9;white-space:nowrap">{{ number_format($stats['users_total']) }}</b>
       </div>
     </div>
 
