@@ -4,7 +4,10 @@
 <div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
     <div>
-      <h1 style="margin:0 0 6px;font-size:22px;color:#0f172a">{!! svg_icon('users', 18) !!} مدیریت رزومه‌ها و کارجویان</h1>
+      <h1 style="margin:0 0 6px;font-size:22px;color:#0f172a;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span>{!! svg_icon('users', 18) !!} مدیریت رزومه‌ها و کارجویان</span>
+        <span class="badge" style="background:#e0f2fe;color:#0369a1;font-size:12.5px;padding:3px 10px">{{ number_format($resumes->total()) }} رزومه</span>
+      </h1>
       <p style="margin:0;color:#64748b;font-size:13.5px">تأیید، رد یا حذف رزومه‌های ثبت‌شده در بانک کارجویان صنعت</p>
     </div>
     <form method="get" action="{{ route('admin.resumes') }}" style="display:flex;gap:8px;flex-wrap:wrap">
