@@ -62,15 +62,15 @@ class ImportJobSeekersCsv extends Command
             $cityName = $normalize($data['location_address__city'] ?? '');
             $termId = strtolower(trim($data['location_address__term_id'] ?? ''));
 
+            $termParts = $termId !== '' ? array_filter(explode('-', $termId)) : [];
             $province = $provName ? $provinces->first(fn($p) => str_contains($normalize($p->name), $provName) || str_contains($provName, $normalize($p->name))) : null;
-            if (!$province && $termId !== '') {
-                $province = $provinces->first(fn($p) => $p->slug && str_contains($termId, strtolower($p->slug)));
+            if (!$province && !empty($termParts)) {
+                $province = $provinces->first(fn($p) => $p->slug && (strtolower($p->slug) === $termId || in_array(strtolower($p->slug), $termParts, true)));
             }
 
             $cityPool = $province ? $cities->where('province_id', $province->id) : $cities;
             $city = $cityName ? $cityPool->first(fn($c) => str_contains($normalize($c->name), $cityName) || str_contains($cityName, $normalize($c->name))) : null;
-            if (!$city && $termId !== '') {
-                $termParts = array_filter(explode('-', $termId));
+            if (!$city && !empty($termParts)) {
                 $city = $cityPool->first(fn($c) => $c->slug && (strtolower($c->slug) === $termId || in_array(strtolower($c->slug), $termParts, true)));
             }
             if ($city && !$province) {
