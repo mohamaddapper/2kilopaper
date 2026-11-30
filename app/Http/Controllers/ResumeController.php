@@ -123,6 +123,10 @@ class ResumeController extends Controller
 
         $resume->update($data);
 
+        if ($r->filled('return_to')) {
+            return redirect()->to($r->input('return_to'))->with('ok', 'رزومه با موفقیت ویرایش و ذخیره شد.');
+        }
+
         return redirect()->route('dashboard')->with('ok', 'رزومه با موفقیت ویرایش و ذخیره شد.');
     }
 
