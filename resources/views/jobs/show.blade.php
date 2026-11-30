@@ -192,7 +192,7 @@
       @endif
 
       <!-- تماس مستقیم کارفرما (برای کارهای فوری کارگاهی) -->
-      @if($job->contact_phone || $job->contact_whatsapp)
+      @if($job->contact_phone || $job->contact_whatsapp || $job->company?->email)
         <div class="card" style="padding:20px;margin-bottom:20px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0">
           <h3 style="margin:0 0 10px;font-size:16px;color:#166534">{!! svg_icon('phone', 15) !!} راه‌های تماس مستقیم جهت استخدام فوری</h3>
           <p style="margin:0 0 14px;font-size:13.5px;color:#15803d">در صورت تمایل، می‌توانید مستقیماً با مسئول استخدام تماس حاصل فرمایید:</p>
@@ -205,6 +205,11 @@
             @if($job->contact_whatsapp)
               <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $job->contact_whatsapp) }}" target="_blank" class="btn" style="background:#25d366;padding:9px 20px;font-size:14px">
                 {!! svg_icon('message', 15) !!} پیام در واتساپ: {{ $job->contact_whatsapp }}
+              </a>
+            @endif
+            @if($job->company?->email)
+              <a href="mailto:{{ $job->company->email }}" class="btn ghost" style="background:#fff;border-color:#86efac;color:#15803d;padding:9px 18px;font-size:14px">
+                {!! svg_icon('mail', 15) !!} ایمیل ارسال رزومه: {{ $job->company->email }}
               </a>
             @endif
           </div>
@@ -295,15 +300,15 @@
     <div>
       @if($job->company)
         <div class="card" style="padding:20px;border-radius:12px;background:#fff;margin-bottom:20px">
-          <div style="text-align:center;margin-bottom:14px">
-            <div style="width:80px;height:80px;border-radius:14px;background:#f1f5f9;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #e2e8f0">
+          <div style="text-align:right;margin-bottom:14px">
+            <div style="width:50%;aspect-ratio:1/1;border-radius:10px;background:#f1f5f9;margin:0 0 12px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #e2e8f0">
               @if($job->company->logo)
-                <img src="{{ asset($job->company->logo) }}" alt="{{ $job->company->name }}" style="width:100%;height:100%;object-fit:cover">
+                <img src="{{ asset($job->company->logo) }}" alt="{{ $job->company->name }}" style="width:100%;height:100%;object-fit:cover;display:block">
               @else
-                <span style="font-size:32px">{!! svg_icon('factory', 15) !!}</span>
+                <span style="font-size:32px">{!! svg_icon('factory', 28) !!}</span>
               @endif
             </div>
-            <h3 style="margin:0 0 4px;font-size:16.5px;color:var(--text)">{{ $job->company->name }}</h3>
+            <h3 style="margin:0 0 4px;font-size:17px;color:var(--text)">{{ $job->company->name }}</h3>
             @if($job->company->brand_name)
               <span style="font-size:12.5px;color:var(--muted)">نام تجاری: {{ $job->company->brand_name }}</span>
             @endif
@@ -319,13 +324,10 @@
             @if($job->company->city)
               <div>{!! svg_icon('map-pin', 15) !!} <b>شهر:</b> {{ $job->company->province->name ?? '' }} · {{ $job->company->city->name }}</div>
             @endif
-            @if($job->company->website)
-              <div>{!! svg_icon('globe', 15) !!} <b>سایت:</b> <a href="https://{{ preg_replace('#^https?://#', '', $job->company->website) }}" target="_blank" style="color:var(--primary)">{{ $job->company->website }}</a></div>
-            @endif
           </div>
 
-          <a href="{{ $job->company->url }}" class="btn ghost small" style="width:100%;text-align:center;padding:8px 0;font-size:13px">
-            مشاهده کامل مشخصات و محصولات کارخانه ←
+          <a href="{{ $job->company->url }}" class="btn ghost small" style="width:100%;text-align:center;padding:8px 0;font-size:13.5px;font-weight:700">
+            مشاهده اطلاعات شرکت
           </a>
         </div>
       @endif

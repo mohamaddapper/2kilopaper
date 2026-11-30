@@ -180,7 +180,7 @@
             id="bookmark-btn-head"
             class="btn ghost small"
             title="{{ $isBookmarked ? 'حذف از ذخیره‌شده‌ها' : 'ذخیره شرکت' }}"
-            style="padding:7px 14px;font-size:13px;font-weight:700;border-radius:8px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:all 0.2s ease;{{ $isBookmarked ? 'background:#f0fdf4;color:#166534;border:1.5px solid #86efac' : 'background:#fff;color:#475569;border:1.5px solid #cbd5e1' }}">
+            style="padding:7px 14px;font-size:13px;font-weight:700;border-radius:10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:all 0.2s ease;{{ $isBookmarked ? 'background:#f0fdf4;color:#166534;border:1.5px solid #86efac' : 'background:#fff;color:#475569;border:1.5px solid #cbd5e1' }}">
       <svg id="bookmark-icon-head" width="15" height="15" viewBox="0 0 24 24" fill="{{ $isBookmarked ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:{{ $isBookmarked ? '#16a34a' : '#64748b' }}"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
       <span id="bookmark-text-head">{{ $isBookmarked ? 'ذخیره شده' : 'ذخیره' }}</span>
     </button>
@@ -188,7 +188,7 @@
     <button type="button"
             onclick="openCommentNotice()"
             class="btn ghost small"
-            style="padding:7px 14px;font-size:13px;font-weight:700;border-radius:8px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:#fff;color:#475569;border:1.5px solid #cbd5e1">
+            style="padding:7px 14px;font-size:13px;font-weight:700;border-radius:10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:#fff;color:#475569;border:1.5px solid #cbd5e1">
       {!! svg_icon('message', 15) !!}
       <span>ثبت نظر</span>
     </button>
@@ -198,7 +198,7 @@
          class="btn small"
          title="ویرایش اطلاعات این شرکت"
          aria-label="ویرایش اطلاعات این شرکت"
-         style="background:#0284c7;color:#fff;padding:8px 10px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center">
+         style="background:#0284c7;color:#fff;padding:8px 10px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center">
         {!! svg_icon('edit', 16) !!}
       </a>
       <form method="POST" action="{{ route('companies.destroy', $company) }}" style="display:inline;margin:0" onsubmit="return confirm('آیا از حذف کامل شرکت «{{ addslashes($company->name) }}» اطمینان دارید؟ این عملیات قابل بازگشت نیست.')">
@@ -209,7 +209,7 @@
                 class="btn small"
                 title="حذف شرکت"
                 aria-label="حذف شرکت"
-                style="background:#dc2626;color:#fff;padding:8px 10px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:none;cursor:pointer">
+                style="background:#dc2626;color:#fff;padding:8px 10px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border:none;cursor:pointer">
           {!! svg_icon('trash', 16) !!}
         </button>
       </form>
