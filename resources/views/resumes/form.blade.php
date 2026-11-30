@@ -88,19 +88,19 @@
           <label>جنسیت</label>
           <div class="pill-radio-group">
             <label class="pill-radio-item">
-              <input type="radio" name="gender" value="male" @checked($selectedGender === 'male')>
+              <input type="radio" name="gender" value="male" @checked($selectedGender === 'male') onchange="toggleMilitaryField()">
               <span>آقا</span>
             </label>
             <label class="pill-radio-item">
-              <input type="radio" name="gender" value="female" @checked($selectedGender === 'female')>
+              <input type="radio" name="gender" value="female" @checked($selectedGender === 'female') onchange="toggleMilitaryField()">
               <span>خانم</span>
             </label>
           </div>
         </div>
-        <div class="field">
+        <div class="field" id="military_status_field" style="{{ $selectedGender === 'female' ? 'display:none;' : '' }}">
           <label>وضعیت نظام وظیفه</label>
           <select name="military_status">
-            @foreach(['پایان خدمت', 'معاف', 'مشمول', 'غیرمشمول (بانوان)'] as $ms)
+            @foreach(['پایان خدمت', 'معاف', 'مشمول'] as $ms)
               <option value="{{ $ms }}" @selected($selectedMilitary === $ms)>{{ $ms }}</option>
             @endforeach
           </select>
@@ -111,11 +111,31 @@
         <div class="field">
           <label>شماره تماس <span style="color:red">*</span></label>
           <input name="phone" value="{{ old('phone', $resume->phone) }}" required dir="ltr" style="text-align:left" placeholder="09121234567">
+          <div style="display:flex;gap:14px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--muted)">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="checkbox" name="phone_messengers[]" value="whatsapp" @checked(in_array('whatsapp', (array)old('phone_messengers', [])))>
+              <span>واتساپ</span>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="checkbox" name="phone_messengers[]" value="telegram" @checked(in_array('telegram', (array)old('phone_messengers', [])))>
+              <span>تلگرام</span>
+            </label>
+          </div>
           <div class="note">شماره شما برای عموم مخفی است و فقط به کارفرمایان معتبر نمایش داده می‌شود.</div>
         </div>
         <div class="field">
-          <label>شماره پیام‌رسان (واتساپ / تلگرام)</label>
+          <label>شماره پیام‌رسان</label>
           <input name="whatsapp" value="{{ old('whatsapp', $resume->whatsapp) }}" dir="ltr" style="text-align:left" placeholder="09121234567">
+          <div style="display:flex;gap:14px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--muted)">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="checkbox" name="whatsapp_messengers[]" value="whatsapp" @checked(in_array('whatsapp', (array)old('whatsapp_messengers', [])))>
+              <span>واتساپ</span>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="checkbox" name="whatsapp_messengers[]" value="telegram" @checked(in_array('telegram', (array)old('whatsapp_messengers', [])))>
+              <span>تلگرام</span>
+            </label>
+          </div>
         </div>
       </div>
 
@@ -294,18 +314,6 @@
       </div>
 
       <div class="field" style="margin-top:14px">
-        <label>آشنایی با دستگاه‌ها و مهارت‌های تخصصی صنعت</label>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:6px">
-          @foreach(\App\Models\Resume::MACHINE_SKILLS as $skill)
-            <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;background:#f8fafc;padding:7px 10px;border-radius:8px;border:1px solid #e2e8f0">
-              <input type="checkbox" name="machines[]" value="{{ $skill }}" @checked(in_array($skill, $selectedMachines))>
-              <span>{{ $skill }}</span>
-            </label>
-          @endforeach
-        </div>
-      </div>
-
-      <div class="field" style="margin-top:14px">
         <label>توضیحات تکمیلی و شرح مهارت‌ها</label>
         <textarea name="bio" rows="4" placeholder="درباره توانایی‌ها، دستگاه‌هایی که با آن‌ها کار کرده‌اید و سوابق خود بنویسید...">{{ old('bio', $resume->bio) }}</textarea>
       </div>
@@ -410,6 +418,15 @@ function previewPhoto(input) {
   reader.readAsDataURL(input.files[0]);
 }
 
-document.addEventListener('DOMContentLoaded', updateResumeCities);
+function toggleMilitaryField() {
+  const isFemale = document.querySelector('input[name="gender"][value="female"]')?.checked;
+  const milField = document.getElementById('military_status_field');
+  if (milField) milField.style.display = isFemale ? 'none' : '';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  updateResumeCities();
+  toggleMilitaryField();
+});
 </script>
 @endsection
