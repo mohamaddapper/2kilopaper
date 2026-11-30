@@ -90,9 +90,9 @@
             
             <div style="display:flex;gap:16px;align-items:stretch">
               <!-- لوگو یا آیکون شرکت -->
-              <div style="width:92px;min-height:92px;align-self:stretch;border-radius:10px;background:#f1f5f9;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
+              <div class="job-card-logo-box" style="width:92px;min-height:92px;align-self:stretch;border-radius:10px;background:#fff;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
                 @if($job->company && $job->company->logo)
-                  <img src="{{ asset($job->company->logo) }}" alt="{{ $job->company->name }}" style="width:100%;height:100%;object-fit:cover">
+                  <img src="{{ asset($job->company->logo) }}" alt="{{ $job->company->name }}" style="width:100%;height:100%;object-fit:contain;padding:4px;display:block">
                 @else
                   <span style="font-size:24px">{!! svg_icon('factory', 15) !!}</span>
                 @endif
@@ -147,12 +147,30 @@
             </div>
 
             <!-- دکمه اقدام و تاریخ -->
-            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:4px">
+            <div class="job-card-actions" style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:4px">
               <span style="font-size:12px;color:var(--muted)">{{ $job->created_at->diffForHumans() }}</span>
-              <a href="{{ route('jobs.show', $job) }}" class="btn ghost small" style="padding:7px 16px;font-size:13px;border-radius:8px">
+              <a href="{{ route('jobs.show', $job) }}" class="btn ghost small job-card-apply-btn" style="padding:7px 16px;font-size:13px;border-radius:8px">
                 مشاهده و ارسال رزومه ←
               </a>
             </div>
+            <style>
+              @media (max-width: 640px) {
+                .job-card-logo-box {
+                  width: 64px !important;
+                  height: 64px !important;
+                  min-height: 64px !important;
+                  align-self: flex-start !important;
+                }
+                .job-card-actions {
+                  width: 100% !important;
+                  align-items: stretch !important;
+                }
+                .job-card-apply-btn {
+                  width: 100% !important;
+                  text-align: center !important;
+                }
+              }
+            </style>
 
           </div>
         </div>

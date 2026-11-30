@@ -108,6 +108,10 @@
         margin: 0 !important;
         align-self: flex-start !important;
       }
+      .company-job-apply-btn {
+        width: 100%;
+        text-align: center;
+      }
     }
   </style>
 
@@ -571,12 +575,12 @@
       <!-- ۴. فرصت‌های شغلی فعال شرکت -->
       @if($activeJobs->count() > 0)
         <div id="company-jobs-section" class="card" style="margin-bottom:20px;border:1px solid #bae6fd;background:#f0f9ff">
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0f2fe;padding-bottom:10px;margin-bottom:12px">
-            <h3 style="margin:0;font-size:17px;color:#0369a1;display:flex;align-items:center;gap:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0f2fe;padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+            <h3 style="margin:0;font-size:17px;color:#0369a1;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
               <span>{!! svg_icon('briefcase', 15) !!} فرصت‌های شغلی و استخدام فعال</span>
-              <span class="badge" style="background:#0284c7;color:#fff;font-size:11.5px">{{ $activeJobs->count() }} آگهی</span>
+              <span class="badge" style="background:#0284c7;color:#fff;font-size:11.5px;white-space:nowrap;flex-shrink:0">{{ $activeJobs->count() }} آگهی</span>
             </h3>
-            <a href="{{ route('jobs.index', ['q' => $company->name]) }}" style="font-size:12.5px;color:#0284c7;font-weight:600;text-decoration:none">مشاهده در کاریابی ←</a>
+            <a href="{{ route('jobs.index', ['q' => $company->name]) }}" style="font-size:12.5px;color:#0284c7;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0">مشاهده در کاریابی ←</a>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:10px">
@@ -597,7 +601,7 @@
                   </div>
                 </div>
 
-                <a href="{{ route('jobs.show', $aJob) }}" class="btn small" style="padding:6px 14px;font-size:12.5px">
+                <a href="{{ route('jobs.show', $aJob) }}" class="btn small company-job-apply-btn" style="padding:6px 14px;font-size:12.5px">
                   مشاهده و ارسال رزومه
                 </a>
               </div>
