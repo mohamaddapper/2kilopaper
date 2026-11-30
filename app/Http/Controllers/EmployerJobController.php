@@ -31,7 +31,9 @@ class EmployerJobController extends Controller
                 ->with('error', 'درج آگهی استخدام مخصوص شرکت‌های دارای اشتراک فعال است. ابتدا اشتراک تهیه کنید.');
         }
 
-        $companies = auth()->user()->companies()->get();
+        $companies = auth()->user()->isAdmin()
+            ? Company::orderBy('name')->get(['id', 'name'])
+            : auth()->user()->companies()->get();
         $categories = Category::whereNull('parent_id')->with('children')->get();
         $provinces = Province::with('cities')->orderBy('name')->get();
         $locationsTree = Province::with('cities')->orderBy('name')->get()->map(function ($p) {
@@ -86,11 +88,13 @@ class EmployerJobController extends Controller
 
     public function edit(JobPosting $job)
     {
-        if ($job->user_id !== auth()->id()) {
+        if ($job->user_id !== auth()->id() && !auth()->user()->isAdmin()) {
             abort(403);
         }
 
-        $companies = auth()->user()->companies()->get();
+        $companies = auth()->user()->isAdmin()
+            ? Company::orderBy('name')->get(['id', 'name'])
+            : auth()->user()->companies()->get();
         $categories = Category::whereNull('parent_id')->with('children')->get();
         $provinces = Province::with('cities')->orderBy('name')->get();
         $locationsTree = Province::with('cities')->orderBy('name')->get()->map(function ($p) {
@@ -106,7 +110,7 @@ class EmployerJobController extends Controller
 
     public function update(Request $request, JobPosting $job)
     {
-        if ($job->user_id !== auth()->id()) {
+        if ($job->user_id !== auth()->id() && !auth()->user()->isAdmin()) {
             abort(403);
         }
 
@@ -136,7 +140,7 @@ class EmployerJobController extends Controller
 
     public function toggle(JobPosting $job)
     {
-        if ($job->user_id !== auth()->id()) {
+        if ($job->user_id !== auth()->id() && !auth()->user()->isAdmin()) {
             abort(403);
         }
 
@@ -149,7 +153,7 @@ class EmployerJobController extends Controller
 
     public function destroy(JobPosting $job)
     {
-        if ($job->user_id !== auth()->id()) {
+        if ($job->user_id !== auth()->id() && !auth()->user()->isAdmin()) {
             abort(403);
         }
 
@@ -160,7 +164,7 @@ class EmployerJobController extends Controller
 
     public function applications(JobPosting $job)
     {
-        if ($job->user_id !== auth()->id()) {
+        if ($job->user_id !== auth()->id() && !auth()->user()->isAdmin()) {
             abort(403);
         }
 
@@ -175,7 +179,7 @@ class EmployerJobController extends Controller
 
     public function updateApplicationStatus(Request $request, JobApplication $application)
     {
-        if ($application->jobPosting->user_id !== auth()->id()) {
+        if ($application->jobPosting->user_id !== auth()->id() && !auth()->user()->isAdmin()) {
             abort(403);
         }
 
