@@ -103,7 +103,7 @@ class EmployerJobController extends Controller
         // Process Skills array
         $skillsInput = $request->input('skills') ?? [];
         if (is_string($skillsInput)) {
-            $skillsInput = array_filter(array_map('trim', explode(',', $skillsInput)));
+            $skillsInput = array_filter(array_map('trim', preg_split('/[,،]+/u', $skillsInput)));
         }
         $validated['skills'] = array_values(array_filter(is_array($skillsInput) ? $skillsInput : []));
 
@@ -162,7 +162,7 @@ class EmployerJobController extends Controller
 
         $skillsInput = $request->input('skills') ?? [];
         if (is_string($skillsInput)) {
-            $skillsInput = array_filter(array_map('trim', explode(',', $skillsInput)));
+            $skillsInput = array_filter(array_map('trim', preg_split('/[,،]+/u', $skillsInput)));
         }
         $validated['skills'] = array_values(array_filter(is_array($skillsInput) ? $skillsInput : []));
 

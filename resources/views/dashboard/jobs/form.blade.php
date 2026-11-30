@@ -65,18 +65,6 @@
       </div>
 
       <div class="grid-3">
-        <div>
-          <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">دسته‌بندی تخصصی</label>
-          <select name="category_id" style="width:100%">
-            <option value="">انتخاب زمینه فعالیت...</option>
-            @foreach($categories as $cat)
-              <option value="{{ $cat->id }}" @selected(old('category_id', $job->category_id) == $cat->id)>{{ $cat->name }}</option>
-              @foreach($cat->children as $child)
-                <option value="{{ $child->id }}" @selected(old('category_id', $job->category_id) == $child->id)>— {{ $child->name }}</option>
-              @endforeach
-            @endforeach
-          </select>
-        </div>
 
         <div>
           <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">نوع همکاری <span style="color:red">*</span></label>
@@ -272,7 +260,7 @@
       </div>
 
       <div style="margin-bottom:16px">
-        <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">دستگاه‌ها و مهارت‌های تخصصی (با کاما جدا کنید)</label>
+        <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">دستگاه‌ها و مهارت‌های تخصصی (با ویرگول یا کاما جدا کنید)</label>
         <input name="skills" value="{{ is_array($job->skills) ? implode('، ', $job->skills) : old('skills', $job->skills) }}" placeholder="مثال: دایکات بوبست، چاپ فلکسو، ورق‌سازی، لمینت اتوماتیک، کنترل کیفیت" style="width:100%;border:1px solid var(--border)">
       </div>
 
