@@ -166,6 +166,7 @@ class ResumeController extends Controller
             'email' => 'nullable|email|max:150',
             'whatsapp' => 'nullable|string|max:30',
             'gender' => 'nullable|in:male,female',
+            'marital_status' => 'nullable|in:مجرد,متأهل',
             'birth_year' => 'nullable|integer|min:1320|max:1405',
             'military_status' => 'nullable|string|max:40',
             'education_level' => 'nullable|string|max:60',

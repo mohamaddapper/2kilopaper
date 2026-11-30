@@ -51,6 +51,9 @@
             @if($resume->birth_year)
               {{ $resume->gender ? '·' : '' }} متولد {{ $faDigits($resume->birth_year) }}
             @endif
+            @if($resume->marital_status)
+              · {{ $resume->marital_status }}
+            @endif
           </b>
         </div>
       @endif

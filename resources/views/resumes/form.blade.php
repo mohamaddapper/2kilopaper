@@ -98,6 +98,19 @@
             </label>
           </div>
         </div>
+        <div class="field">
+          <label>وضعیت تأهل</label>
+          <div class="pill-radio-group">
+            <label class="pill-radio-item">
+              <input type="radio" name="marital_status" value="مجرد" @checked(old('marital_status', $resume->marital_status) === 'مجرد')>
+              <span>مجرد</span>
+            </label>
+            <label class="pill-radio-item">
+              <input type="radio" name="marital_status" value="متأهل" @checked(old('marital_status', $resume->marital_status) === 'متأهل')>
+              <span>متأهل</span>
+            </label>
+          </div>
+        </div>
         <div class="field" id="military_status_field" style="{{ $selectedGender === 'female' ? 'display:none;' : '' }}">
           <label>وضعیت نظام وظیفه</label>
           <select name="military_status">

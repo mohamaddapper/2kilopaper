@@ -51,6 +51,7 @@ class Resume extends Model
         'email',
         'whatsapp',
         'gender',
+        'marital_status',
         'birth_year',
         'military_status',
         'education_level',
