@@ -138,9 +138,9 @@
             <span class="badge bronze" style="font-size:13px;padding:3px 12px;border-radius:10px">{!! svg_icon('star-filled', 14) !!} برنزی</span>
           @endif
           @if($activeJobs->count() > 0)
-            <a href="#company-jobs-section" class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #86efac;font-size:13px;padding:3px 12px;border-radius:10px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px">
+            <span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #86efac;font-size:13px;padding:3px 12px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:5px">
               {!! svg_icon('briefcase', 14) !!} در حال استخدام
-            </a>
+            </span>
           @endif
         </div>
       @endif
