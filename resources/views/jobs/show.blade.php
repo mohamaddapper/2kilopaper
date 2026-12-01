@@ -232,7 +232,33 @@
 
       <!-- فرم ارسال رزومه و درخواست همکاری -->
       @if($job->contact_type !== 'phone' && !$isJobOwner)
+      @php
+        $existingApplication = auth()->check()
+          ? \App\Models\JobApplication::where('job_posting_id', $job->id)->where('user_id', auth()->id())->latest('id')->first()
+          : null;
+        $appStatusLabels = [
+          'new' => ['label' => 'جدید (بررسی‌نشده)', 'bg' => '#eff6ff', 'color' => '#1d4ed8'],
+          'reviewed' => ['label' => 'در حال بررسی', 'bg' => '#fefce8', 'color' => '#a16207'],
+          'interview' => ['label' => 'دعوت به مصاحبه', 'bg' => '#f0fdf4', 'color' => '#15803d'],
+          'rejected' => ['label' => 'رد متقاضی', 'bg' => '#fef2f2', 'color' => '#b91c1c'],
+          'hired' => ['label' => 'استخدام شد', 'bg' => '#ecfdf5', 'color' => '#047857'],
+        ];
+      @endphp
       <div id="apply_section" class="card" style="padding:24px;border-radius:12px;background:#fff;border:2px solid var(--primary)">
+        @if($existingApplication)
+          @php $st = $appStatusLabels[$existingApplication->status] ?? $appStatusLabels['new']; @endphp
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <div>
+              <h3 style="margin:0 0 6px;font-size:17px;color:var(--text)">{!! svg_icon('check-circle', 16) !!} شما قبلاً برای این آگهی رزومه ارسال کرده‌اید</h3>
+              <p style="margin:0;color:var(--muted);font-size:13.5px">
+                تاریخ ارسال: <b>{{ $existingApplication->created_at->diffForHumans() }}</b>
+              </p>
+            </div>
+            <span style="padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;background:{{ $st['bg'] }};color:{{ $st['color'] }}">
+              وضعیت فعلی: {{ $st['label'] }}
+            </span>
+          </div>
+        @else
         <h3 style="margin:0 0 8px;font-size:18px;color:var(--text)">{!! svg_icon('mail', 15) !!} فرم ارسال رزومه و درخواست همکاری</h3>
         <p style="margin:0 0 20px;color:var(--muted);font-size:13.5px">رزومه و اطلاعات شما مستقیماً در پنل مدیریت این شرکت قرار خواهد گرفت.</p>
 
@@ -316,6 +342,7 @@
             {!! svg_icon('rocket', 15) !!} ثبت و ارسال درخواست همکاری به کارفرما
           </button>
         </form>
+        @endif
       </div>
       @endif
 

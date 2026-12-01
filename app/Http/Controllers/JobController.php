@@ -126,6 +126,10 @@ class JobController extends Controller
             return back()->with('error', 'مهلت ارسال رزومه برای این آگهی به پایان رسیده است.');
         }
 
+        if (auth()->check() && auth()->id() === $job->user_id) {
+            return back()->with('error', 'امکان ارسال رزومه برای آگهی خودتان وجود ندارد.');
+        }
+
         $validated = $request->validate([
             'full_name' => 'required|string|max:191',
             'phone' => 'required|string|max:50',
@@ -143,6 +147,19 @@ class JobController extends Controller
             'resume_file' => 'nullable|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:5120',
             'cover_letter' => 'nullable|string|max:2000',
         ]);
+
+        $alreadyApplied = JobApplication::where('job_posting_id', $job->id)
+            ->where(function ($q) use ($validated) {
+                $q->where('phone', $validated['phone']);
+                if (auth()->check()) {
+                    $q->orWhere('user_id', auth()->id());
+                }
+            })
+            ->exists();
+
+        if ($alreadyApplied) {
+            return back()->withInput()->with('error', 'شما قبلاً برای این آگهی رزومه ارسال کرده‌اید.');
+        }
 
         if ($request->hasFile('resume_file')) {
             $file = $request->file('resume_file');
