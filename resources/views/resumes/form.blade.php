@@ -361,7 +361,7 @@
                 @endforeach
               </select>
               <select name="languages[{{ $lIdx }}][level]" style="flex:1;min-width:160px">
-                @foreach(['مبتدی / آشنا', 'متوسط', 'مسلط / پیشرفته', 'زبان مادری'] as $lv)
+                @foreach(['مبتدی', 'متوسط', 'پیشرفته'] as $lv)
                   <option value="{{ $lv }}" @selected(($lang['level'] ?? 'متوسط') === $lv)>{{ $lv }}</option>
                 @endforeach
               </select>
@@ -502,10 +502,9 @@ function addLanguageItem() {
       <option value="سایر">سایر</option>
     </select>
     <select name="languages[${idx}][level]" style="flex:1;min-width:160px">
-      <option value="مبتدی / آشنا">مبتدی / آشنا</option>
+      <option value="مبتدی">مبتدی</option>
       <option value="متوسط" selected>متوسط</option>
-      <option value="مسلط / پیشرفته">مسلط / پیشرفته</option>
-      <option value="زبان مادری">زبان مادری</option>
+      <option value="پیشرفته">پیشرفته</option>
     </select>
     <button type="button" class="btn ghost small" style="color:#dc2626;border-color:#fecaca;font-size:12px" onclick="this.closest('.lang-item').remove()">حذف</button>
   `;
