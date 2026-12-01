@@ -12,10 +12,10 @@ class ChangeSummary
         $parts = [];
 
         foreach ($dirty as $field => $newVal) {
-            if (in_array($field, ['status', 'admin_note', 'updated_at', 'created_at', 'views_count'], true)) {
+            if (!isset($labels[$field])) {
                 continue;
             }
-            $label = $labels[$field] ?? $field;
+            $label = $labels[$field];
             $oldVal = $model->getOriginal($field);
 
             $fmt = function ($v) {
