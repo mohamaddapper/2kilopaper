@@ -152,8 +152,9 @@
           <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">نوع حقوق پیشنهادی <span style="color:red">*</span></label>
           <select name="salary_type" id="salary_type_select" required style="width:100%">
             <option value="negotiable" @selected(old('salary_type', $job->salary_type) == 'negotiable')>توافقی</option>
-            <option value="ministry_plus" @selected(old('salary_type', $job->salary_type) == 'ministry_plus')>قانون کار + پاداش تولید</option>
-            <option value="range" @selected(old('salary_type', $job->salary_type) == 'range')>بازه عددی مشخص (تومان)</option>
+            <option value="ministry" @selected(old('salary_type', $job->salary_type) == 'ministry')>قانون کار</option>
+            <option value="ministry_plus" @selected(old('salary_type', $job->salary_type) == 'ministry_plus')>قانون کار + پاداش</option>
+            <option value="range" @selected(old('salary_type', $job->salary_type) == 'range')>بازه عددی مشخص</option>
           </select>
         </div>
 

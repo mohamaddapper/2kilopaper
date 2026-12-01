@@ -150,8 +150,11 @@ class JobPosting extends Model
 
     public function getSalaryLabelAttribute(): string
     {
+        if ($this->salary_type === 'ministry') {
+            return 'قانون کار';
+        }
         if ($this->salary_type === 'ministry_plus') {
-            return 'قانون کار + پاداش تولید';
+            return 'قانون کار + پاداش';
         }
         if ($this->salary_type === 'range' && ($this->salary_min || $this->salary_max)) {
             if ($this->salary_min && $this->salary_max) {
