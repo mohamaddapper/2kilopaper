@@ -58,33 +58,75 @@ class SiteController extends Controller
                 ->get();
         }
 
-        $packagingPaperTerms = ['تست لاینر', 'فلوتینگ', 'کرافت', 'لاینر', 'وایت تاپ', 'شبه کرافت'];
-        $packagingPaperCompanies = Company::approved()
-            ->where(function ($q) use ($packagingPaperTerms) {
-                $q->whereHas('category', function ($cq) use ($packagingPaperTerms) {
-                    foreach ($packagingPaperTerms as $t) {
-                        $cq->orWhere('name', 'like', "%{$t}%");
-                    }
-                })->orWhereHas('categories', function ($cq) use ($packagingPaperTerms) {
-                    foreach ($packagingPaperTerms as $t) {
-                        $cq->orWhere('name', 'like', "%{$t}%");
-                    }
-                });
-            })
-            ->ranked()
-            ->with(['city', 'category', 'province', 'categories', 'bookmarks'])
-            ->limit(18)
-            ->get();
-
-        $sheetCartonCompanies = Company::approved()
-            ->where(function ($q) {
-                $q->whereHas('category', fn($cq) => $cq->where('name', 'like', '%ورق%')->orWhere('name', 'like', '%کارتن%'))
-                  ->orWhereHas('categories', fn($cq) => $cq->where('name', 'like', '%ورق%')->orWhere('name', 'like', '%کارتن%'));
-            })
-            ->ranked()
-            ->with(['city', 'category', 'province', 'categories', 'bookmarks'])
-            ->limit(18)
-            ->get();
+        $homeCarousels = collect([
+            [
+                'id' => 'packaging-paper',
+                'title' => 'تولیدکنندگان کاغذ بسته‌بندی',
+                'icon' => 'layers',
+                'link' => route('directory', ['q' => 'کاغذ']),
+                'pills' => ['تست لاینر', 'فلوتینگ', 'کرافت', 'لاینر', 'وایت تاپ', 'شبه کرافت'],
+                'terms' => ['تست لاینر', 'فلوتینگ', 'کرافت', 'لاینر', 'وایت تاپ', 'شبه کرافت'],
+            ],
+            [
+                'id' => 'sheet-carton',
+                'title' => 'تولیدکنندگان ورق و کارتن',
+                'icon' => 'package',
+                'link' => route('directory', ['q' => 'کارتن']),
+                'pills' => ['ورق کارتن', 'جعبه کارتن'],
+                'terms' => ['ورق', 'کارتن'],
+            ],
+            [
+                'id' => 'printing',
+                'title' => 'چاپخانه‌ها و خدمات چاپ و پس‌ازچاپ',
+                'icon' => 'printer',
+                'link' => route('directory', ['q' => 'چاپ']),
+                'pills' => ['چاپ افست', 'چاپ فلکسو', 'لمینت', 'سلفون', 'دایکات'],
+                'terms' => ['چاپ', 'لمینت', 'سلفون', 'دایکات'],
+            ],
+            [
+                'id' => 'writing-board',
+                'title' => 'تامین‌کنندگان کاغذ تحریر، گلاسه و مقوا',
+                'icon' => 'file-text',
+                'link' => route('directory', ['q' => 'مقوا']),
+                'pills' => ['گلاسه', 'تحریر', 'پشت طوسی', 'ایندربرد'],
+                'terms' => ['گلاسه', 'تحریر', 'مقوا', 'پشت طوسی', 'ایندربرد'],
+            ],
+            [
+                'id' => 'materials',
+                'title' => 'تامین‌کنندگان مواد اولیه و ملزومات',
+                'icon' => 'droplet',
+                'link' => route('directory', ['q' => 'چسب']),
+                'pills' => ['چسب', 'مرکب', 'زینک', 'کلیشه', 'نشاسته'],
+                'terms' => ['چسب', 'مرکب', 'زینک', 'کلیشه', 'نشاسته'],
+            ],
+            [
+                'id' => 'machinery-parts',
+                'title' => 'ماشین‌آلات، قطعات و تعمیرات',
+                'icon' => 'settings',
+                'link' => route('directory', ['q' => 'ماشین']),
+                'pills' => ['کارتن‌سازی', 'چاپ', 'تعمیر', 'قطعات'],
+                'terms' => ['ماشین', 'تعمیر', 'قطعات'],
+            ],
+        ])->map(function ($cfg) {
+            $terms = $cfg['terms'];
+            $cfg['companies'] = Company::approved()
+                ->where(function ($q) use ($terms) {
+                    $q->whereHas('category', function ($cq) use ($terms) {
+                        foreach ($terms as $t) {
+                            $cq->orWhere('name', 'like', "%{$t}%");
+                        }
+                    })->orWhereHas('categories', function ($cq) use ($terms) {
+                        foreach ($terms as $t) {
+                            $cq->orWhere('name', 'like', "%{$t}%");
+                        }
+                    });
+                })
+                ->ranked()
+                ->with(['city', 'category', 'province', 'categories', 'bookmarks'])
+                ->limit(18)
+                ->get();
+            return $cfg;
+        })->filter(fn($cfg) => $cfg['companies']->count() > 0)->values();
 
         // شرکت‌های تخصصی برای تب‌های تفکیکی (اسلایدرهای ۶ تایی صفحه اصلی)
         $cartonCompanies = Company::approved()
@@ -134,8 +176,7 @@ class SiteController extends Controller
             'coreCategories',
             'topProvinces',
             'featured',
-            'packagingPaperCompanies',
-            'sheetCartonCompanies',
+            'homeCarousels',
             'cartonCompanies',
             'paperCompanies',
             'machineryCompanies',

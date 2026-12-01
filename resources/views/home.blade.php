@@ -405,53 +405,60 @@
     </button>
   </div>
 
-  @if($packagingPaperCompanies->count())
-    <div style="display:flex;justify-content:space-between;align-items:center;margin:32px 0 14px;flex-wrap:wrap;gap:10px">
-      <h2 class="section-title" style="margin:0">{!! svg_icon('layers', 16) !!} تولیدکنندگان کاغذ بسته‌بندی</h2>
-      <a href="{{ route('directory', ['q' => 'کاغذ']) }}" class="btn ghost small">مشاهده همه ←</a>
+  @foreach($homeCarousels as $hc)
+    <div style="margin:32px 0 12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <h2 class="section-title" style="margin:0">{!! svg_icon($hc['icon'], 16) !!} {{ $hc['title'] }}</h2>
+        <a href="{{ $hc['link'] }}" class="btn ghost small">مشاهده همه ←</a>
+      </div>
+      <div class="home-pill-filters" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn small home-pill-btn active" onclick="filterCarouselRow('{{ $hc['id'] }}', '', this)" style="border-radius:999px;padding:5px 14px;font-size:12.5px">همه</button>
+        @foreach($hc['pills'] as $pill)
+          <button type="button" class="btn ghost small home-pill-btn" onclick="filterCarouselRow('{{ $hc['id'] }}', '{{ $pill }}', this)" style="border-radius:999px;padding:5px 14px;font-size:12.5px">{{ $pill }}</button>
+        @endforeach
+      </div>
     </div>
-    <div class="company-carousel-wrap" data-carousel="packaging-paper">
-      <button type="button" class="company-carousel-nav-btn prev-btn" aria-label="قبلی" onclick="slideCompanyRow('packaging-paper', -1)">
+    <div class="company-carousel-wrap" data-carousel="{{ $hc['id'] }}">
+      <button type="button" class="company-carousel-nav-btn prev-btn" aria-label="قبلی" onclick="slideCompanyRow('{{ $hc['id'] }}', -1)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
-      <div class="company-carousel-viewport" id="carousel-packaging-paper">
+      <div class="company-carousel-viewport" id="carousel-{{ $hc['id'] }}">
         <div class="company-carousel-track">
-          @foreach($packagingPaperCompanies as $c)
-            <div class="company-carousel-slide">
+          @foreach($hc['companies'] as $c)
+            @php
+              $catNames = collect([$c->category?->name])->merge($c->categories->pluck('name'))->filter()->implode(' | ');
+            @endphp
+            <div class="company-carousel-slide" data-cats="{{ $catNames }}">
               @include('partials.card', ['company' => $c])
             </div>
           @endforeach
         </div>
       </div>
-      <button type="button" class="company-carousel-nav-btn next-btn" aria-label="بعدی" onclick="slideCompanyRow('packaging-paper', 1)">
+      <button type="button" class="company-carousel-nav-btn next-btn" aria-label="بعدی" onclick="slideCompanyRow('{{ $hc['id'] }}', 1)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
     </div>
-  @endif
+  @endforeach
 
-  @if($sheetCartonCompanies->count())
-    <div style="display:flex;justify-content:space-between;align-items:center;margin:32px 0 14px;flex-wrap:wrap;gap:10px">
-      <h2 class="section-title" style="margin:0">{!! svg_icon('package', 16) !!} تولیدکنندگان ورق و کارتن</h2>
-      <a href="{{ route('directory', ['q' => 'کارتن']) }}" class="btn ghost small">مشاهده همه ←</a>
-    </div>
-    <div class="company-carousel-wrap" data-carousel="sheet-carton">
-      <button type="button" class="company-carousel-nav-btn prev-btn" aria-label="قبلی" onclick="slideCompanyRow('sheet-carton', -1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-      <div class="company-carousel-viewport" id="carousel-sheet-carton">
-        <div class="company-carousel-track">
-          @foreach($sheetCartonCompanies as $c)
-            <div class="company-carousel-slide">
-              @include('partials.card', ['company' => $c])
-            </div>
-          @endforeach
-        </div>
-      </div>
-      <button type="button" class="company-carousel-nav-btn next-btn" aria-label="بعدی" onclick="slideCompanyRow('sheet-carton', 1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </button>
-    </div>
-  @endif
+  <script>
+    function filterCarouselRow(carouselId, term, btn) {
+      const wrap = btn.closest('div').parentElement;
+      wrap.querySelectorAll('.home-pill-btn').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('ghost');
+      });
+      btn.classList.add('active');
+      btn.classList.remove('ghost');
+
+      const viewport = document.getElementById('carousel-' + carouselId);
+      if (!viewport) return;
+      viewport.querySelectorAll('.company-carousel-slide').forEach(slide => {
+        const cats = slide.getAttribute('data-cats') || '';
+        slide.style.display = (!term || cats.includes(term)) ? '' : 'none';
+      });
+      viewport.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+  </script>
 
   <!-- نوار ترغیب مدیران به ارتقای اشتراک -->
   <div class="vip-cta-bar">
