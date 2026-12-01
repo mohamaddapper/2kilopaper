@@ -13,7 +13,7 @@ class BannerController extends Controller
     public function index()
     {
         $banners = Banner::with('company')->orderBy('position')->orderBy('sort_order')->latest('id')->get();
-        $companies = Company::orderBy('name')->get(['id', 'name']);
+        $companies = Company::orderBy('name')->get();
 
         return view('admin.banners', compact('banners', 'companies'));
     }

@@ -15,7 +15,7 @@ class BannerController extends Controller
         }
 
         if ($banner->company) {
-            return redirect()->route('companies.show', $banner->company);
+            return redirect()->route('company', $banner->company);
         }
 
         return redirect('/');
