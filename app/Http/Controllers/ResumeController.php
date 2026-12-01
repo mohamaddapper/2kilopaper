@@ -184,6 +184,8 @@ class ResumeController extends Controller
             'photo' => 'nullable|image|max:3072',
             'no_job_record' => 'nullable|boolean',
             'career_history' => 'nullable|array',
+            'languages' => 'nullable|array',
+            'preferences' => 'nullable|array',
         ], [
             'full_name.required' => 'نام و نام خانوادگی الزامی است.',
             'phone.required' => 'شماره تماس الزامی است.',
@@ -201,6 +203,15 @@ class ResumeController extends Controller
             'phone' => array_values(array_filter((array) $r->input('phone_messengers', []))),
             'whatsapp' => array_values(array_filter((array) $r->input('whatsapp_messengers', []))),
         ];
+        $langs = [];
+        foreach ((array) $r->input('languages', []) as $lang) {
+            $name = trim($lang['name'] ?? '');
+            $level = trim($lang['level'] ?? '');
+            if ($name === '') continue;
+            $langs[] = ['name' => $name, 'level' => $level ?: 'متوسط'];
+        }
+        $data['languages'] = $langs;
+        $data['preferences'] = array_values(array_filter((array) $r->input('preferences', [])));
 
         if ($data['no_job_record']) {
             $data['career_history'] = [];

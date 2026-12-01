@@ -130,6 +130,28 @@
       </div>
     @endif
 
+    @if(!empty($resume->languages))
+      <div style="margin-bottom:20px">
+        <h3 style="margin:0 0 10px;font-size:15px;color:var(--text)">زبان‌های خارجی</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          @foreach((array)$resume->languages as $lang)
+            <span class="badge" style="background:#f5f3ff;color:#5b21b6;font-size:12.5px;padding:5px 12px">{{ $lang['name'] ?? '' }} · {{ $lang['level'] ?? '' }}</span>
+          @endforeach
+        </div>
+      </div>
+    @endif
+
+    @if(!empty($resume->preferences))
+      <div style="margin-bottom:20px">
+        <h3 style="margin:0 0 10px;font-size:15px;color:var(--text)">شرایط و اولویت‌های همکاری</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          @foreach((array)$resume->preferences as $pref)
+            <span class="badge" style="background:#f0fdf4;color:#166534;font-size:12.5px;padding:5px 12px">{{ $pref }}</span>
+          @endforeach
+        </div>
+      </div>
+    @endif
+
     @if($resume->bio)
       <div style="margin-bottom:22px">
         <h3 style="margin:0 0 8px;font-size:15px;color:var(--text)">شرح سوابق کاری و توانمندی‌ها</h3>

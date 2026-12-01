@@ -321,6 +321,58 @@
       </div>
 
       <div class="field" style="margin-top:14px">
+        <label>شرایط و اولویت‌های مورد نیاز</label>
+        @php
+          $prefOptions = [
+            'بیمه تأمین اجتماعی (الزامی)',
+            'بیمه تکمیلی',
+            'نیاز به سرویس ایاب‌وذهاب',
+            'ناهار / وعده غذایی',
+            'آمادگی کار در شیفت شب',
+            'آمادگی اضافه‌کاری',
+          ];
+          $selectedPrefs = (array) old('preferences', $resume->preferences ?? []);
+        @endphp
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:6px">
+          @foreach($prefOptions as $pref)
+            <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;background:#f8fafc;padding:7px 10px;border-radius:8px;border:1px solid #e2e8f0">
+              <input type="checkbox" name="preferences[]" value="{{ $pref }}" @checked(in_array($pref, $selectedPrefs))>
+              <span>{{ $pref }}</span>
+            </label>
+          @endforeach
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <label>زبان‌های خارجی</label>
+        @php
+          $langList = old('languages', $resume->languages ?? []);
+          if (!is_array($langList) || empty($langList)) {
+              $langList = [['name' => '', 'level' => 'متوسط']];
+          }
+        @endphp
+        <div id="languages_list" style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+          @foreach($langList as $lIdx => $lang)
+            <div class="lang-item" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <select name="languages[{{ $lIdx }}][name]" style="flex:1;min-width:160px">
+                <option value="">انتخاب زبان...</option>
+                @foreach(['انگلیسی', 'ترکی استانبولی', 'عربی', 'چینی', 'آلمانی', 'روسی', 'سایر'] as $ln)
+                  <option value="{{ $ln }}" @selected(($lang['name'] ?? '') === $ln)>{{ $ln }}</option>
+                @endforeach
+              </select>
+              <select name="languages[{{ $lIdx }}][level]" style="flex:1;min-width:160px">
+                @foreach(['مبتدی / آشنا', 'متوسط', 'مسلط / پیشرفته', 'زبان مادری'] as $lv)
+                  <option value="{{ $lv }}" @selected(($lang['level'] ?? 'متوسط') === $lv)>{{ $lv }}</option>
+                @endforeach
+              </select>
+              <button type="button" class="btn ghost small" style="color:#dc2626;border-color:#fecaca;font-size:12px" onclick="this.closest('.lang-item').remove()">حذف</button>
+            </div>
+          @endforeach
+        </div>
+        <button type="button" class="btn ghost small" style="margin-top:8px" onclick="addLanguageItem()">+ افزودن زبان</button>
+      </div>
+
+      <div class="field" style="margin-top:14px">
         <label>توضیحات تکمیلی و شرح مهارت‌ها</label>
         <textarea name="bio" rows="4" placeholder="درباره توانایی‌ها، دستگاه‌هایی که با آن‌ها کار کرده‌اید و سوابق خود بنویسید...">{{ old('bio', $resume->bio) }}</textarea>
       </div>
@@ -429,6 +481,35 @@ function toggleMilitaryField() {
   const isFemale = document.querySelector('input[name="gender"][value="female"]')?.checked;
   const milField = document.getElementById('military_status_field');
   if (milField) milField.style.display = isFemale ? 'none' : '';
+}
+
+let langIndex = {{ count($langList ?? []) }};
+function addLanguageItem() {
+  const list = document.getElementById('languages_list');
+  const idx = langIndex++;
+  const div = document.createElement('div');
+  div.className = 'lang-item';
+  div.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+  div.innerHTML = `
+    <select name="languages[${idx}][name]" style="flex:1;min-width:160px">
+      <option value="">انتخاب زبان...</option>
+      <option value="انگلیسی">انگلیسی</option>
+      <option value="ترکی استانبولی">ترکی استانبولی</option>
+      <option value="عربی">عربی</option>
+      <option value="چینی">چینی</option>
+      <option value="آلمانی">آلمانی</option>
+      <option value="روسی">روسی</option>
+      <option value="سایر">سایر</option>
+    </select>
+    <select name="languages[${idx}][level]" style="flex:1;min-width:160px">
+      <option value="مبتدی / آشنا">مبتدی / آشنا</option>
+      <option value="متوسط" selected>متوسط</option>
+      <option value="مسلط / پیشرفته">مسلط / پیشرفته</option>
+      <option value="زبان مادری">زبان مادری</option>
+    </select>
+    <button type="button" class="btn ghost small" style="color:#dc2626;border-color:#fecaca;font-size:12px" onclick="this.closest('.lang-item').remove()">حذف</button>
+  `;
+  list.appendChild(div);
 }
 
 document.addEventListener('DOMContentLoaded', function() {
