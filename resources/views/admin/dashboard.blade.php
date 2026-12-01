@@ -21,7 +21,7 @@
   <!-- کارت‌های آمار کلیدی -->
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px">
     
-    <div class="stat-card" style="border-right:4px solid #f59e0b">
+    <div class="stat-card" style="border-right:4px solid #f59e0b;padding:12px 14px">
       <div class="stat-icon" style="background:#fef3c7;color:#b45309">{!! svg_icon('clock', 15) !!}</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
         <span style="font-size:13px;color:#475569;white-space:nowrap">در انتظار بررسی</span>
@@ -29,7 +29,7 @@
       </div>
     </div>
 
-    <div class="stat-card" style="border-right:4px solid #0284c7">
+    <div class="stat-card" style="border-right:4px solid #0284c7;padding:12px 14px">
       <div class="stat-icon" style="background:#e0f2fe;color:#0284c7">{!! svg_icon('building', 15) !!}</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
         <span style="font-size:13px;color:#475569;white-space:nowrap">کل شرکت‌ها</span>
@@ -39,7 +39,7 @@
       </div>
     </div>
 
-    <div class="stat-card" style="border-right:4px solid #eab308">
+    <div class="stat-card" style="border-right:4px solid #eab308;padding:12px 14px">
       <div class="stat-icon" style="background:#fef9c3;color:#854d0e">{!! svg_icon('star-filled', 15) !!}</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
         <span style="font-size:13px;color:#475569;white-space:nowrap">شرکت‌های ویژه</span>
@@ -49,7 +49,7 @@
       </div>
     </div>
 
-    <div class="stat-card" style="border-right:4px solid #10b981">
+    <div class="stat-card" style="border-right:4px solid #10b981;padding:12px 14px">
       <div class="stat-icon" style="background:#d1fae5;color:#047857">{!! svg_icon('briefcase', 15) !!}</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
         <span style="font-size:13px;color:#475569;white-space:nowrap">آگهی‌های استخدامی</span>
@@ -59,7 +59,7 @@
       </div>
     </div>
 
-    <div class="stat-card" style="border-right:4px solid #6366f1">
+    <div class="stat-card" style="border-right:4px solid #6366f1;padding:12px 14px">
       <div class="stat-icon" style="background:#e0e7ff;color:#4338ca">{!! svg_icon('users', 15) !!}</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
         <span style="font-size:13px;color:#475569;white-space:nowrap">رزومه‌ها و متقاضیان</span>
@@ -69,7 +69,7 @@
       </div>
     </div>
 
-    <div class="stat-card" style="border-right:4px solid #8b5cf6">
+    <div class="stat-card" style="border-right:4px solid #8b5cf6;padding:12px 14px">
       <div class="stat-icon" style="background:#ede9fe;color:#6d28d9">{!! svg_icon('user', 15) !!}</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
         <span style="font-size:13px;color:#475569;white-space:nowrap">کاربران عضو سامانه</span>
