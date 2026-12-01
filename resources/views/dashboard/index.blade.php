@@ -829,17 +829,29 @@
 
       @if($ownerAnalytics)
         <div class="dash-table-card" style="padding:18px 20px;margin-bottom:20px">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
-            <h3 style="margin:0;font-size:15.5px;font-weight:700;color:var(--text)">آمار بازدید صفحات شرکت</h3>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px">
-              <span style="padding:5px 10px;border-radius:8px;background:#eff6ff;color:#0369a1;font-weight:700">امروز: {{ number_format($ownerAnalytics['views_today']) }}</span>
-              <span style="padding:5px 10px;border-radius:8px;background:#f0fdf4;color:#15803d;font-weight:700">۷ روز: {{ number_format($ownerAnalytics['views_7d']) }}</span>
-              <span style="padding:5px 10px;border-radius:8px;background:#fef3c7;color:#92400e;font-weight:700">۳۰ روز: {{ number_format($ownerAnalytics['views_30d']) }}</span>
-              <span style="padding:5px 10px;border-radius:8px;background:#f1f5f9;color:#334155;font-weight:700">کل بازدید: {{ number_format($companies->sum('views_count')) }}</span>
+          <h3 style="margin:0 0 14px;font-size:15.5px;font-weight:700;color:var(--text)">آمار بازدید صفحات شرکت</h3>
+
+          <!-- کارت‌های بزرگ بازه‌های زمانی -->
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px" class="dash-lead-grid">
+            <div style="padding:14px 16px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe">
+              <span style="font-size:12.5px;color:#0369a1;display:block;margin-bottom:4px">بازدید امروز</span>
+              <b style="font-size:24px;color:#0c4a6e">{{ number_format($ownerAnalytics['views_today']) }}</b>
+            </div>
+            <div style="padding:14px 16px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0">
+              <span style="font-size:12.5px;color:#15803d;display:block;margin-bottom:4px">۷ روز گذشته</span>
+              <b style="font-size:24px;color:#14532d">{{ number_format($ownerAnalytics['views_7d']) }}</b>
+            </div>
+            <div style="padding:14px 16px;border-radius:12px;background:#fefce8;border:1px solid #fde68a">
+              <span style="font-size:12.5px;color:#92400e;display:block;margin-bottom:4px">۳۰ روز گذشته</span>
+              <b style="font-size:24px;color:#78350f">{{ number_format($ownerAnalytics['views_30d']) }}</b>
+            </div>
+            <div style="padding:14px 16px;border-radius:12px;background:#f8fafc;border:1px solid var(--border)">
+              <span style="font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px">کل بازدیدها</span>
+              <b style="font-size:24px;color:var(--text)">{{ number_format($companies->sum('views_count')) }}</b>
             </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px" class="dash-lead-grid">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px" class="dash-lead-grid">
             <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
               <span style="font-size:12px;color:var(--muted);display:block">کلیک شماره تماس</span>
               <b style="font-size:20px;color:#0284c7">{{ number_format($ownerAnalytics['phone_clicks']) }}</b>
@@ -856,6 +868,15 @@
               <span style="font-size:12px;color:var(--muted);display:block">ذخیره توسط کاربران</span>
               <b style="font-size:20px;color:#d97706">{{ number_format($ownerAnalytics['bookmark_clicks']) }}</b>
             </div>
+          </div>
+
+          <div style="position:relative;height:240px">
+            <canvas id="ownerAnalyticsTabChart"></canvas>
+          </div>
+
+          <div style="margin-top:14px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);font-size:12.5px;color:#475569;line-height:1.8">
+            <div><b style="color:#0284c7">• بازدید کل:</b> مجموع دفعاتی که صفحه شرکت شما باز شده است (حتی اگر یک نفر چند بار مراجعه کند).</div>
+            <div><b style="color:#16a34a">• بازدید یکتا:</b> تعداد افراد/بازدیدکنندگان منحصربه‌فردی که صفحه شرکت شما را مشاهده کرده‌اند.</div>
           </div>
         </div>
       @else
@@ -1107,13 +1128,15 @@ document.addEventListener('click', function () {
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  const canvas = document.getElementById('ownerAnalyticsChart');
-  if (!canvas || typeof Chart === 'undefined') return;
+  if (typeof Chart === 'undefined') return;
   const isDark = document.documentElement.classList.contains('dark');
   const gridColor = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.06)';
   const tickColor = isDark ? '#94a3b8' : '#64748b';
 
-  new Chart(canvas, {
+  ['ownerAnalyticsChart', 'ownerAnalyticsTabChart'].forEach(function (id) {
+    const canvas = document.getElementById(id);
+    if (!canvas) return;
+    new Chart(canvas, {
     type: 'line',
     data: {
       labels: @json($ownerAnalytics['series']['labels'] ?? []),
@@ -1152,6 +1175,7 @@ document.addEventListener('DOMContentLoaded', function () {
         y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, precision: 0 } }
       }
     }
+  });
   });
 });
 </script>
