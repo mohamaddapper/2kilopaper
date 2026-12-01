@@ -41,7 +41,11 @@
  }
 
  // بررسی وضعیت استخدام
- $isHiring = $company->relationLoaded('jobPostings') ? ($company->jobPostings->where('status', 'active')->count() > 0) : false;
+ $isHiring = $company->relationLoaded('jobPostings')
+     ? ($company->jobPostings->where('status', 'active')->count() > 0)
+     : (($company->active_jobs_count ?? null) !== null
+         ? $company->active_jobs_count > 0
+         : $company->jobPostings()->where('status', 'active')->exists());
 
  // آمار بازدید و علاقه‌مندی
  $likesCount = $company->relationLoaded('bookmarks') ? $company->bookmarks->count() : ($company->bookmarks_count ?? 0);
