@@ -77,33 +77,24 @@
     <!-- تب ۱: داشبورد اصلی (دقیقاً مطابق طرح ارسالی) -->
     <div id="tab-dashboard" class="dashboard-tab-content">
       
-      <!-- بنرهای اعلان و هشدار -->
-      <div class="dash-alert dash-alert-warn" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-        <span>اشتراک ۶ ماهه شما ۶ روز دیگر منقضی می‌شود.</span>
-        <a href="javascript:void(0)" onclick="switchTab('subscription')" style="color:#2563eb;font-weight:600;text-decoration:none">تمدید</a>
-      </div>
+      <!-- بنرهای اعلان و هشدار واقعی -->
+      @php
+        $expiringCompany = $companies->first(fn($c) => $c->subscription_expires_at && $c->subscription_expires_at->isFuture() && now()->diffInDays($c->subscription_expires_at, false) <= 7);
+        $rejectedCompany = $companies->where('status', 'rejected')->first();
+      @endphp
 
-      <div class="dash-alert dash-alert-success">
-        @php
- $approvedCompany = $companies->where('status', 'approved')->first();
- @endphp
-        @if($approvedCompany)
-          شرکت «{{ $approvedCompany->name }}» تأیید و منتشر شد.
-        @else
-          شرکت «کاغذسازی آریا» تأیید و منتشر شد.
-        @endif
-      </div>
+      @if($expiringCompany)
+        <div class="dash-alert dash-alert-warn" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <span>اشتراک شرکت «{{ $expiringCompany->name }}» {{ max(1, (int) now()->diffInDays($expiringCompany->subscription_expires_at, false)) }} روز دیگر منقضی می‌شود.</span>
+          <a href="javascript:void(0)" onclick="switchTab('subscription')" style="color:#2563eb;font-weight:600;text-decoration:none">تمدید</a>
+        </div>
+      @endif
 
-      <div class="dash-alert dash-alert-danger">
-        @php
- $rejectedCompany = $companies->where('status', 'rejected')->first();
- @endphp
-        @if($rejectedCompany)
+      @if($rejectedCompany)
+        <div class="dash-alert dash-alert-danger">
           شرکت «{{ $rejectedCompany->name }}» نیاز به اصلاح دارد: {{ ($rejectedCompany->admin_note && !str_starts_with($rejectedCompany->admin_note, 'تغییرات کاربر:')) ? $rejectedCompany->admin_note : 'لطفاً اطلاعات را بررسی و ویرایش کنید.' }}
-        @else
-          شرکت «بسته‌بندی پارس»: لوگو نامناسب است، لطفاً ویرایش کنید.
-        @endif
-      </div>
+        </div>
+      @endif
 
       <!-- کارت‌های آمار ۴ تایی -->
       <div class="dash-stat-grid">
