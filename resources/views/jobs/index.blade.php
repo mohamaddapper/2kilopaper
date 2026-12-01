@@ -70,12 +70,27 @@
         <span style="font-size:12.5px;font-weight:{{ request('has_accommodation') ? '700' : '500' }};color:{{ request('has_accommodation') ? '#7e22ce' : '#475569' }};white-space:nowrap">{!! svg_icon('bed', 15) !!} دارای خوابگاه</span>
       </label>
 
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border-radius:20px;background:{{ request('has_insurance') ? '#eff6ff' : '#f8fafc' }};border:1px solid {{ request('has_insurance') ? '#3b82f6' : '#e2e8f0' }};transition:all .15s;white-space:nowrap;user-select:none">
+        <input type="checkbox" name="has_insurance" value="1" @checked(request('has_insurance')) onchange="this.form.submit()" style="accent-color:#0284c7;width:16px;height:16px;margin:0;cursor:pointer">
+        <span style="font-size:12.5px;font-weight:{{ request('has_insurance') ? '700' : '500' }};color:{{ request('has_insurance') ? '#0369a1' : '#475569' }};white-space:nowrap">بیمه تأمین اجتماعی</span>
+      </label>
+
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border-radius:20px;background:{{ request('has_supplementary_insurance') ? '#f0fdf4' : '#f8fafc' }};border:1px solid {{ request('has_supplementary_insurance') ? '#22c55e' : '#e2e8f0' }};transition:all .15s;white-space:nowrap;user-select:none">
+        <input type="checkbox" name="has_supplementary_insurance" value="1" @checked(request('has_supplementary_insurance')) onchange="this.form.submit()" style="accent-color:#16a34a;width:16px;height:16px;margin:0;cursor:pointer">
+        <span style="font-size:12.5px;font-weight:{{ request('has_supplementary_insurance') ? '700' : '500' }};color:{{ request('has_supplementary_insurance') ? '#15803d' : '#475569' }};white-space:nowrap">بیمه تکمیلی</span>
+      </label>
+
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border-radius:20px;background:{{ request('has_bonus') ? '#fefce8' : '#f8fafc' }};border:1px solid {{ request('has_bonus') ? '#eab308' : '#e2e8f0' }};transition:all .15s;white-space:nowrap;user-select:none">
+        <input type="checkbox" name="has_bonus" value="1" @checked(request('has_bonus')) onchange="this.form.submit()" style="accent-color:#ca8a04;width:16px;height:16px;margin:0;cursor:pointer">
+        <span style="font-size:12.5px;font-weight:{{ request('has_bonus') ? '700' : '500' }};color:{{ request('has_bonus') ? '#a16207' : '#475569' }};white-space:nowrap">پاداش تولید</span>
+      </label>
+
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border-radius:20px;background:{{ request('has_bonus') ? '#fffbeb' : '#f8fafc' }};border:1px solid {{ request('has_bonus') ? '#f59e0b' : '#e2e8f0' }};transition:all .15s;white-space:nowrap;user-select:none">
         <input type="checkbox" name="has_bonus" value="1" @checked(request('has_bonus')) onchange="this.form.submit()" style="accent-color:#d97706;width:16px;height:16px;margin:0;cursor:pointer">
         <span style="font-size:12.5px;font-weight:{{ request('has_bonus') ? '700' : '500' }};color:{{ request('has_bonus') ? '#b45309' : '#475569' }};white-space:nowrap">{!! svg_icon('wallet', 15) !!} پاداش تولید</span>
       </label>
 
-      @if(request()->hasAny(['q', 'cat', 'province', 'immediate', 'has_service', 'has_meal', 'has_accommodation', 'has_bonus']))
+      @if(request()->hasAny(['q', 'cat', 'province', 'immediate', 'has_service', 'has_meal', 'has_accommodation', 'has_insurance', 'has_supplementary_insurance', 'has_bonus']))
         <a href="{{ route('jobs.index') }}" style="color:#ef4444;font-size:12px;margin-right:auto;text-decoration:none;font-weight:600;padding:4px 10px;border-radius:6px;background:#fef2f2;white-space:nowrap">{!! svg_icon('x', 15) !!} حذف همه فیلترها</a>
       @endif
     </div>

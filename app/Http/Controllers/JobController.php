@@ -71,6 +71,15 @@ class JobController extends Controller
         if ($request->boolean('has_accommodation')) {
             $query->where('benefits->has_accommodation', true);
         }
+        if ($request->boolean('has_insurance')) {
+            $query->where('benefits->has_insurance', true);
+        }
+        if ($request->boolean('has_supplementary_insurance')) {
+            $query->where('benefits->has_supplementary_insurance', true);
+        }
+        if ($request->boolean('has_bonus')) {
+            $query->where('benefits->has_bonus', true);
+        }
         if ($request->boolean('has_bonus')) {
             $query->where('benefits->has_bonus', true);
         }
