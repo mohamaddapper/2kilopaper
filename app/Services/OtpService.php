@@ -59,10 +59,11 @@ class OtpService
             Log::info("OTP for $phone: $code");
             return true;
         }
-        if (empty($c['username']) || empty($c['password']) || empty($c['otp_body_id'])) {
-            Log::warning('Melipayamak credentials or otp_body_id missing in .env');
+        if (empty($c['username']) || empty($c['password']) || empty($c['from'])) {
+            Log::warning('Melipayamak credentials or from number missing in .env');
             return false;
         }
+        $text = "کد تأیید ورود به ۲کیلوکاغذ: {$code}\n\n@bestory.ir #{$code}";
         try {
             $res = Http::asForm()
                 ->connectTimeout(10)
@@ -72,12 +73,13 @@ class OtpService
                         CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
                     ],
                 ])
-                ->post('https://rest.payamak-panel.com/api/SendSMS/BaseServiceNumber', [
+                ->post('https://rest.payamak-panel.com/api/SendSMS/SendSMS', [
                     'username' => $c['username'],
                     'password' => $c['password'],
-                    'text' => $code,
                     'to' => $phone,
-                    'bodyId' => $c['otp_body_id'],
+                    'from' => $c['from'],
+                    'text' => $text,
+                    'isFlash' => false,
                 ]);
             $ok = $res->successful() && ((int) $res->json('RetStatus') === 1);
             if (!$ok) Log::warning('Melipayamak failed', ['status' => $res->status(), 'body' => $res->body()]);
