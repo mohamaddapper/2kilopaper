@@ -1167,6 +1167,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const isDark = document.documentElement.classList.contains('dark');
   const gridColor = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.06)';
   const tickColor = isDark ? '#94a3b8' : '#64748b';
+  Chart.defaults.font.family = 'Vazirmatn, Tahoma, sans-serif';
 
   ['ownerAnalyticsChart', 'ownerAnalyticsTabChart'].forEach(function (id) {
     const canvas = document.getElementById(id);
@@ -1203,11 +1204,22 @@ document.addEventListener('DOMContentLoaded', function () {
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { labels: { color: tickColor, font: { family: 'Vazirmatn, sans-serif' } } }
+        legend: { labels: { color: tickColor, font: { family: 'Vazirmatn, sans-serif' } } },
+        tooltip: {
+          rtl: true,
+          textDirection: 'rtl',
+          titleFont: { family: 'Vazirmatn, sans-serif' },
+          bodyFont: { family: 'Vazirmatn, sans-serif' },
+          callbacks: {
+            label: function(ctx) {
+              return ' ' + ctx.dataset.label + ': ' + Number(ctx.parsed.y ?? 0).toLocaleString('fa-IR');
+            }
+          }
+        }
       },
       scales: {
-        x: { grid: { display: false }, ticks: { color: tickColor, maxTicksLimit: 10 } },
-        y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, precision: 0 } }
+        x: { grid: { display: false }, ticks: { color: tickColor, maxTicksLimit: 10, font: { family: 'Vazirmatn, sans-serif' } } },
+        y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, precision: 0, font: { family: 'Vazirmatn, sans-serif' }, callback: function(v) { return Number(v).toLocaleString('fa-IR'); } } }
       }
     }
   });
