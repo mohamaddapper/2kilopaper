@@ -59,6 +59,14 @@
   </form>
 </div>
 
+<!-- فیلتر کپسولی جایگاه -->
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+  <a href="{{ route('admin.banners.index') }}" class="badge" style="padding:7px 14px;border-radius:999px;text-decoration:none;font-size:12.5px;font-weight:600;{{ empty($position) ? 'background:var(--admin-primary);color:#fff' : 'background:#fff;color:var(--text);border:1px solid var(--border)' }}">همه جایگاه‌ها</a>
+  @foreach(\App\Models\Banner::POSITIONS as $key => $label)
+    <a href="{{ route('admin.banners.index', ['position' => $key]) }}" class="badge" style="padding:7px 14px;border-radius:999px;text-decoration:none;font-size:12.5px;font-weight:600;{{ ($position ?? '') === $key ? 'background:var(--admin-primary);color:#fff' : 'background:#fff;color:var(--text);border:1px solid var(--border)' }}">{{ $label }}</a>
+  @endforeach
+</div>
+
 <!-- لیست بنرها -->
 <div class="card" style="overflow:visible;border-radius:12px">
   <table class="admin-table">
@@ -68,6 +76,7 @@
         <th>عنوان</th>
         <th>جایگاه</th>
         <th>شرکت متصل</th>
+        <th style="text-align:center">ترتیب</th>
         <th style="text-align:center">نمایش</th>
         <th style="text-align:center">کلیک</th>
         <th style="text-align:center">نرخ کلیک</th>
@@ -90,6 +99,7 @@
           </td>
           <td><span class="badge" style="background:#eff6ff;color:#0369a1">{{ \App\Models\Banner::POSITIONS[$b->position] ?? $b->position }}</span></td>
           <td>{{ $b->company?->name ?? '—' }}</td>
+          <td style="text-align:center;font-weight:700;color:var(--muted)">{{ $b->sort_order }}</td>
           <td style="text-align:center;font-weight:700">{{ number_format($b->views_count) }}</td>
           <td style="text-align:center;font-weight:700;color:#0284c7">{{ number_format($b->clicks_count) }}</td>
           <td style="text-align:center;font-weight:700;color:#16a34a">{{ $ctr }}٪</td>
@@ -117,7 +127,7 @@
         </tr>
       @empty
         <tr>
-          <td colspan="9" style="text-align:center;padding:32px;color:var(--muted)">هنوز بنری ثبت نشده است.</td>
+          <td colspan="10" style="text-align:center;padding:32px;color:var(--muted)">هنوز بنری ثبت نشده است.</td>
         </tr>
       @endforelse
     </tbody>

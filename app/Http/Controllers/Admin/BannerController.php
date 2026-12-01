@@ -10,12 +10,17 @@ use Illuminate\Support\Str;
 
 class BannerController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $banners = Banner::with('company')->orderBy('position')->orderBy('sort_order')->latest('id')->get();
+        $position = $request->query('position');
+        $query = Banner::with('company')->orderBy('position')->orderBy('sort_order')->latest('id');
+        if ($position && array_key_exists($position, Banner::POSITIONS)) {
+            $query->where('position', $position);
+        }
+        $banners = $query->get();
         $companies = Company::orderBy('name')->get();
 
-        return view('admin.banners', compact('banners', 'companies'));
+        return view('admin.banners', compact('banners', 'companies', 'position'));
     }
 
     public function store(Request $request)
