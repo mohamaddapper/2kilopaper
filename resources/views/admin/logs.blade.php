@@ -4,7 +4,7 @@
 <div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
     <div>
-      <h1 style="margin:0 0 6px;font-size:22px;color:#0f172a">{!! svg_icon('clock', 18) !!} گزارش فعالیت همکاران (Audit Log)</h1>
+      <h1 style="margin:0 0 6px;font-size:22px;color:#0f172a">{!! svg_icon('clock', 18) !!} گزارش فعالیت همکاران</h1>
       <p style="margin:0;color:#64748b;font-size:13.5px">ثبت دقیق تمام تغییرات، تأییدها، ردها و ویرایش‌های تیم مدیریت</p>
     </div>
     <form method="get" action="{{ route('admin.logs') }}" style="display:flex;gap:8px;flex-wrap:wrap">
@@ -48,7 +48,28 @@
               @endif
             </td>
             <td>
-              <span class="badge" style="background:#eff6ff;color:#0369a1;font-size:11.5px;direction:ltr">{{ $log->action }}</span>
+              @php
+                $actionLabels = [
+                  'company.approve' => 'تایید شرکت',
+                  'company.reject' => 'رد / تعلیق شرکت',
+                  'company.update' => 'ویرایش شرکت',
+                  'company.delete' => 'حذف شرکت',
+                  'company.note' => 'یادداشت شرکت',
+                  'company.tier' => 'تغییر سطح اشتراک',
+                  'job.approve' => 'تایید آگهی',
+                  'job.reject' => 'رد آگهی',
+                  'job.delete' => 'حذف آگهی',
+                  'resume.approve' => 'تایید رزومه',
+                  'resume.reject' => 'رد رزومه',
+                  'resume.delete' => 'حذف رزومه',
+                  'user.update' => 'ویرایش کاربر',
+                  'user.delete' => 'حذف کاربر',
+                  'category.create' => 'ایجاد دسته‌بندی',
+                  'category.update' => 'ویرایش دسته‌بندی',
+                  'category.delete' => 'حذف دسته‌بندی',
+                ];
+              @endphp
+              <span class="badge" style="background:#eff6ff;color:#0369a1;font-size:11.5px">{{ $actionLabels[$log->action] ?? $log->action }}</span>
             </td>
             <td style="color:#334155">{{ $log->description }}</td>
             <td style="font-size:12px;color:#64748b;direction:ltr;text-align:right">{{ $log->ip_address ?: '—' }}</td>
