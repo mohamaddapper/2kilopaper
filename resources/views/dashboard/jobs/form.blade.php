@@ -219,7 +219,7 @@
       </div>
 
       <div id="service_routes_row" style="margin-top:12px;display:{{ !empty($benefits['has_service']) ? 'block' : 'none' }}">
-        <label style="display:block;margin-bottom:6px;font-size:13px">مسیرهای سرویس ایاب و ذهاب:</label>
+        <label style="display:block;margin-bottom:6px;font-size:13px">مسیرهای سرویس رفت‌وآمد:</label>
         <input name="benefits[service_routes]" value="{{ $benefits['service_routes'] ?? '' }}" placeholder="مثال: آزادی، اسلامشهر، نسیم‌شهر، رباط کریم، جاده ساوه..." style="width:100%;border:1px solid var(--border)">
       </div>
     </div>
