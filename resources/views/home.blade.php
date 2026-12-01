@@ -2060,9 +2060,9 @@ document.addEventListener('DOMContentLoaded', function () {
  }
 
  if (idx < items.length - 1) {
- item.style.marginRight = gap + 'px';
+ item.style.marginLeft = gap + 'px';
  } else {
- item.style.marginRight = '0px';
+ item.style.marginLeft = '0px';
  }
  });
  }
@@ -2071,7 +2071,7 @@ document.addEventListener('DOMContentLoaded', function () {
  const { wrapperW, slideW, gap } = getSlideDimensions();
  const centerOffset = (wrapperW - slideW) / 2;
  const itemLeft = currentTrackIndex * (slideW + gap);
- const translateX = centerOffset - itemLeft;
+ const translateX = itemLeft - centerOffset;
 
  if (animate) {
  track.style.transition = 'transform 0.45s cubic-bezier(0.25, 1, 0.5, 1)';
