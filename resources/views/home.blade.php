@@ -2155,7 +2155,7 @@ document.addEventListener('DOMContentLoaded', function () {
  function startAutoPlay() {
  stopAutoPlay();
  autoPlayTimer = setInterval(function () {
- moveTo(currentTrackIndex + 1);
+ moveTo(currentTrackIndex - 1);
  }, 4500);
  }
 
