@@ -176,7 +176,27 @@ class EmployerJobController extends Controller
         }
         $validated['skills'] = array_values(array_filter(is_array($skillsInput) ? $skillsInput : []));
 
-        $job->update($validated);
+        $job->fill($validated);
+        if (!auth()->user()->isAdmin()) {
+            $diff = \App\Support\ChangeSummary::build($job, [
+                'title' => 'عنوان شغل',
+                'job_type' => 'نوع همکاری',
+                'salary_type' => 'نوع حقوق',
+                'salary_min' => 'حداقل حقوق',
+                'salary_max' => 'حداکثر حقوق',
+                'address' => 'آدرس',
+                'description' => 'شرح شغل',
+                'requirements' => 'شرایط احراز',
+                'contact_phone' => 'تلفن تماس',
+                'contact_whatsapp' => 'شماره پیام‌رسان',
+                'contact_email' => 'ایمیل',
+            ]);
+            $job->status = 'pending';
+            if ($diff) {
+                $job->admin_note = $diff;
+            }
+        }
+        $job->save();
 
         $returnTo = (string) $request->input('return_to', '');
         if ($returnTo !== '') {

@@ -40,6 +40,9 @@
             <td>
               <a href="{{ route('resumes.show', $r) }}" target="_blank" style="font-weight:700;color:#0f172a;text-decoration:none">{{ $r->job_title }}</a>
               <span style="display:block;font-size:12px;color:#64748b">{{ $r->full_name }} · <span style="direction:ltr;display:inline-block">{{ $r->phone }}</span></span>
+              @if($r->admin_note)
+                <div style="font-size:11.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:4px 8px;margin-top:4px">{{ $r->admin_note }}</div>
+              @endif
             </td>
             <td style="font-size:12.5px;color:#475569">
               {{ $r->specialty ?: '—' }}

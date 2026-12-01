@@ -121,7 +121,26 @@ class ResumeController extends Controller
             $data['photo'] = $this->uploadPhotoFile($r->file('photo'));
         }
 
-        $resume->update($data);
+        $resume->fill($data);
+        if (!auth()->user()->isAdmin()) {
+            $diff = \App\Support\ChangeSummary::build($resume, [
+                'full_name' => 'نام و نام خانوادگی',
+                'job_title' => 'عنوان شغلی',
+                'phone' => 'شماره تماس',
+                'whatsapp' => 'شماره پیام‌رسان',
+                'email' => 'ایمیل',
+                'address' => 'آدرس',
+                'expected_salary' => 'حقوق درخواستی',
+                'experience_years' => 'سابقه کار',
+                'work_type' => 'نوع همکاری',
+                'bio' => 'توضیحات',
+            ]);
+            $resume->status = 'pending';
+            if ($diff) {
+                $resume->admin_note = $diff;
+            }
+        }
+        $resume->save();
 
         if ($r->filled('return_to')) {
             return redirect()->to($r->input('return_to'))->with('ok', 'رزومه با موفقیت ویرایش و ذخیره شد.');

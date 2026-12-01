@@ -61,6 +61,9 @@
               <a href="{{ route('jobs.show', $j) }}" target="_blank" style="color:#0f172a;font-weight:700;text-decoration:none;font-size:14px">
                 {{ $j->title }}
               </a>
+              @if($j->admin_note)
+                <div style="font-size:11.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:4px 8px;margin-top:4px">{{ $j->admin_note }}</div>
+              @endif
               <span style="display:block;font-size:11.5px;color:#64748b;margin-top:2px">
                 ثبت: {{ $j->created_at->diffForHumans() }} · کاربر: {{ $j->user->phone ?? '—' }}
               </span>
