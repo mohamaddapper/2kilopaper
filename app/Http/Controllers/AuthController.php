@@ -25,19 +25,37 @@ class AuthController extends Controller
 
     public function codeForm()
     {
-        abort_unless(session('otp_phone'), 404);
-        return view('auth.code', ['phone' => session('otp_phone')]);
+        $phone = session('otp_phone');
+        abort_unless($phone, 404);
+        $existing = User::where('phone', $phone)->first();
+        $needsName = !$existing || empty(trim((string) $existing->name));
+        return view('auth.code', ['phone' => $phone, 'needsName' => $needsName]);
     }
 
     public function verify(Request $r, OtpService $otp)
     {
         $phone = session('otp_phone');
         abort_unless($phone, 404);
+
+        $existing = User::where('phone', $phone)->first();
+        $needsName = !$existing || empty(trim((string) $existing->name));
+        if ($needsName) {
+            $r->validate([
+                'name' => 'required|string|max:120',
+            ], [
+                'name.required' => 'وارد کردن نام و نام خانوادگی برای ثبت‌نام الزامی است.',
+            ]);
+        }
+
         $code = normalize_phone((string) $r->input('code'));
         if (!$otp->verify($phone, $code)) {
-            return back()->withErrors(['code' => 'کد نادرست یا منقضی شده است.']);
+            return back()->withErrors(['code' => 'کد نادرست یا منقضی شده است.'])->withInput();
         }
         $user = User::firstOrCreate(['phone' => $phone]);
+        if ($needsName && $r->filled('name')) {
+            $user->name = trim((string) $r->input('name'));
+            $user->save();
+        }
         try {
             $user->forceFill(['last_login_at' => now()])->saveQuietly();
         } catch (\Throwable $e) {}
