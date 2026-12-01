@@ -358,6 +358,10 @@ class DashboardController extends Controller
             $company->syncAffiliates((array) $r->input('affiliate_ids', []), $r->boolean('affiliate_group_sync', true));
         }
 
+        if (!$r->user()->isAdmin() && $company->status === 'pending') {
+            return redirect()->route('dashboard')->with('ok', "اطلاعات شرکت «{$company->name}» ثبت شد و پس از بررسی و تایید منتشر خواهد شد.");
+        }
+
         $returnTo = (string) ($r->input('return_to') ?: $r->input('redirect_to', ''));
         if ($returnTo !== '') {
             $appHost = parse_url(url('/'), PHP_URL_HOST);
