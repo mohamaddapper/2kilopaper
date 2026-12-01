@@ -35,7 +35,6 @@
         <span style="font-size:13px;color:#475569;white-space:nowrap">کل شرکت‌ها</span>
         <span style="display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap">
           <b style="font-size:20px;color:#0f172a">{{ number_format($stats['companies_total']) }}</b>
-          <span style="font-size:11px;color:#16a34a">({{ $stats['companies_approved'] }} فعال)</span>
         </span>
       </div>
     </div>
@@ -46,7 +45,6 @@
         <span style="font-size:13px;color:#475569;white-space:nowrap">شرکت‌های ویژه</span>
         <span style="display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap">
           <b style="font-size:20px;color:#854d0e">{{ number_format($stats['companies_gold'] + $stats['companies_silver'] + $stats['companies_bronze']) }}</b>
-          <span style="font-size:11px;color:#64748b">({{ $stats['companies_gold'] }} طلایی · {{ $stats['companies_silver'] }} نقره‌ای)</span>
         </span>
       </div>
     </div>
@@ -57,7 +55,6 @@
         <span style="font-size:13px;color:#475569;white-space:nowrap">آگهی‌های استخدامی</span>
         <span style="display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap">
           <b style="font-size:20px;color:#047857">{{ number_format($stats['jobs_active']) }}</b>
-          <span style="font-size:11px;color:#dc2626">({{ $stats['jobs_immediate'] }} فوری)</span>
         </span>
       </div>
     </div>
@@ -68,7 +65,6 @@
         <span style="font-size:13px;color:#475569;white-space:nowrap">رزومه‌ها و متقاضیان</span>
         <span style="display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap">
           <b style="font-size:20px;color:#4338ca">{{ number_format($stats['applications_total']) }}</b>
-          <span style="font-size:11px;color:#64748b">({{ $stats['applications_new'] }} جدید)</span>
         </span>
       </div>
     </div>
