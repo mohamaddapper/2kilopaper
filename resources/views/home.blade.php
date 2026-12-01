@@ -1313,6 +1313,10 @@
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
 .jobs-col {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -1320,6 +1324,8 @@
   padding: 22px;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
 }
 .jobs-col-head {
   display: flex;
