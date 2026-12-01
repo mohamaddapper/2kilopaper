@@ -161,6 +161,30 @@ class JobController extends Controller
 
         JobApplication::create($validated);
 
-        return back()->with('ok', 'درخواست همکاری و رزومه شما با موفقیت برای کارفرما ارسال گردید.');
+        $msg = 'درخواست همکاری و رزومه شما با موفقیت برای کارفرما ارسال گردید.';
+        if ($request->boolean('save_to_resumes')) {
+            $expNum = (int) preg_replace('/[^0-9]/', '', (string) ($validated['experience_years'] ?? '0'));
+            $birthNum = (int) preg_replace('/[^0-9]/', '', (string) ($validated['birth_year'] ?? '0'));
+            \App\Models\Resume::create([
+                'user_id' => auth()->id(),
+                'full_name' => $validated['full_name'],
+                'phone' => $validated['phone'],
+                'job_title' => $job->title,
+                'province_id' => $job->province_id,
+                'city_id' => $job->city_id,
+                'birth_year' => $birthNum > 1300 ? $birthNum : null,
+                'military_status' => $validated['military_status'] ?? null,
+                'experience_years' => $expNum,
+                'expected_salary' => $validated['expected_salary'] ?? null,
+                'bio' => $validated['cover_letter'] ?? null,
+                'resume_file' => $validated['resume_file'] ?? null,
+                'work_type' => $job->job_type ?: 'full_time',
+                'availability' => 'available',
+                'status' => 'pending',
+            ]);
+            $msg .= ' همچنین رزومه شما برای ثبت در بانک کارجویان در صف بررسی قرار گرفت.';
+        }
+
+        return back()->with('ok', $msg);
     }
 }

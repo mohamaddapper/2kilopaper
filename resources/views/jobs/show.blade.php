@@ -241,53 +241,46 @@
           <div class="grid-2" style="margin-bottom:14px">
             <div>
               <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">نام و نام خانوادگی <span style="color:red">*</span></label>
-              <input name="full_name" required placeholder="مثال: علی احمدی" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              <input name="full_name" value="{{ old('full_name', auth()->user()?->name) }}" required placeholder="مثال: علی احمدی" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
 
             <div>
               <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">شماره موبایل تماس <span style="color:red">*</span></label>
-              <input name="phone" required placeholder="مثال: ۰۹۱۲۱۲۳۴۵۶۷" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              <input name="phone" value="{{ old('phone', auth()->user()?->phone) }}" required placeholder="مثال: ۰۹۱۲۱۲۳۴۵۶۷" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
           </div>
 
           <div class="grid-3" style="margin-bottom:14px">
             <div>
               <label style="display:block;margin-bottom:6px;font-size:13px">سال تولد</label>
-              <input name="birth_year" placeholder="مثال: 1370" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              <input name="birth_year" value="{{ old('birth_year') }}" placeholder="مثال: ۱۳۷۰" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
 
             <div>
-              <label style="display:block;margin-bottom:6px;font-size:13px">وضعیت خدمت</label>
+              <label style="display:block;margin-bottom:6px;font-size:13px">وضعیت نظام وظیفه</label>
               <select name="military_status" style="width:100%">
                 <option value="">انتخاب...</option>
                 <option value="پایان خدمت">پایان خدمت</option>
-                <option value="معافیت دائم">معافیت دائم</option>
-                <option value="معافیت تحصیلی">معافیت تحصیلی</option>
-                <option value="مشمول">مشمول / در حال خدمت</option>
+                <option value="معاف">معاف</option>
+                <option value="مشمول">مشمول</option>
               </select>
             </div>
 
             <div>
-              <label style="display:block;margin-bottom:6px;font-size:13px">میزان سابقه کار</label>
-              <select name="experience_years" style="width:100%">
-                <option value="">انتخاب...</option>
-                <option value="بدون سابقه">بدون سابقه</option>
-                <option value="کمتر از ۲ سال">کمتر از ۲ سال</option>
-                <option value="۲ تا ۵ سال">۲ تا ۵ سال</option>
-                <option value="بیش از ۵ سال">بیش از ۵ سال</option>
-              </select>
+              <label style="display:block;margin-bottom:6px;font-size:13px">سابقه کار (به سال)</label>
+              <input type="text" inputmode="numeric" name="experience_years" value="{{ old('experience_years') }}" placeholder="مثال: ۵" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
           </div>
 
           <div class="grid-2" style="margin-bottom:14px">
             <div>
               <label style="display:block;margin-bottom:6px;font-size:13px">آخرین شرکت یا کارخانه محل کار</label>
-              <input name="last_company" placeholder="مثال: کارتن میهن، چاپ افست آریا..." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              <input name="last_company" value="{{ old('last_company') }}" placeholder="مثال: کارتن میهن، چاپ افست آریا..." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
 
             <div>
-              <label style="display:block;margin-bottom:6px;font-size:13px">حقوق پیشنهادی درخواستی</label>
-              <input name="expected_salary" placeholder="مثال: توافقی یا ۱۸ میلیون تومان" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              <label style="display:block;margin-bottom:6px;font-size:13px">حقوق پیشنهادی درخواستی (تومان)</label>
+              <input name="expected_salary" class="price-format" value="{{ old('expected_salary') }}" placeholder="مثال: 20,000,000 یا توافقی" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
           </div>
 
@@ -295,6 +288,13 @@
             <label style="display:block;margin-bottom:6px;font-size:13px">فایل رزومه PDF (اختیاری - در صورت داشتن فایل رزومه)</label>
             <input type="file" name="resume_file" accept=".pdf,.doc,.docx" style="width:100%;padding:8px;border:1px dashed var(--border);border-radius:8px;background:#fafafa">
             <span style="font-size:12px;color:var(--muted);display:block;margin-top:4px">فرمت‌های مجاز: PDF, DOC - حداکثر ۵ مگابایت</span>
+          </div>
+
+          <div style="margin-bottom:14px">
+            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text)">
+              <input type="checkbox" name="save_to_resumes" value="1" @checked(old('save_to_resumes')) style="width:17px;height:17px;accent-color:var(--primary)">
+              <span>مایل هستم رزومه من در بانک کارجویان سایت هم ثبت شود</span>
+            </label>
           </div>
 
           <div style="margin-bottom:20px">
