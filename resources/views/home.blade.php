@@ -24,6 +24,7 @@
           ->get();
         if ($homeSliderBanners->isNotEmpty()) {
           \App\Models\Banner::whereIn('id', $homeSliderBanners->pluck('id'))->increment('views_count');
+          $homeSliderBanners = $homeSliderBanners->reverse()->values();
         }
       @endphp
       @if($homeSliderBanners->isNotEmpty())
@@ -2005,7 +2006,7 @@ document.addEventListener('DOMContentLoaded', function () {
  
  if (!wrapper || !track || items.length === 0) return;
 
- let currentTrackIndex = 1;
+ let currentTrackIndex = totalRealSlides;
  let isAnimating = false;
  let autoPlayTimer = null;
 
