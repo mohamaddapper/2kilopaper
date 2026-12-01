@@ -80,14 +80,9 @@
         <span style="font-size:12.5px;font-weight:{{ request('has_supplementary_insurance') ? '700' : '500' }};color:{{ request('has_supplementary_insurance') ? '#15803d' : '#475569' }};white-space:nowrap">بیمه تکمیلی</span>
       </label>
 
-      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border-radius:20px;background:{{ request('has_bonus') ? '#fefce8' : '#f8fafc' }};border:1px solid {{ request('has_bonus') ? '#eab308' : '#e2e8f0' }};transition:all .15s;white-space:nowrap;user-select:none">
-        <input type="checkbox" name="has_bonus" value="1" @checked(request('has_bonus')) onchange="this.form.submit()" style="accent-color:#ca8a04;width:16px;height:16px;margin:0;cursor:pointer">
-        <span style="font-size:12.5px;font-weight:{{ request('has_bonus') ? '700' : '500' }};color:{{ request('has_bonus') ? '#a16207' : '#475569' }};white-space:nowrap">پاداش تولید</span>
-      </label>
-
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border-radius:20px;background:{{ request('has_bonus') ? '#fffbeb' : '#f8fafc' }};border:1px solid {{ request('has_bonus') ? '#f59e0b' : '#e2e8f0' }};transition:all .15s;white-space:nowrap;user-select:none">
         <input type="checkbox" name="has_bonus" value="1" @checked(request('has_bonus')) onchange="this.form.submit()" style="accent-color:#d97706;width:16px;height:16px;margin:0;cursor:pointer">
-        <span style="font-size:12.5px;font-weight:{{ request('has_bonus') ? '700' : '500' }};color:{{ request('has_bonus') ? '#b45309' : '#475569' }};white-space:nowrap">{!! svg_icon('wallet', 15) !!} پاداش تولید</span>
+        <span style="font-size:12.5px;font-weight:{{ request('has_bonus') ? '700' : '500' }};color:{{ request('has_bonus') ? '#b45309' : '#475569' }};white-space:nowrap">{!! svg_icon('wallet', 15) !!} پاداش</span>
       </label>
 
       @if(request()->hasAny(['q', 'cat', 'province', 'immediate', 'has_service', 'has_meal', 'has_accommodation', 'has_insurance', 'has_supplementary_insurance', 'has_bonus']))
@@ -156,6 +151,15 @@
                   @endif
                   @if(!empty($job->benefits['has_accommodation']))
                     <span class="badge" style="background:#fef3c7;color:#92400e;font-size:12px">{!! svg_icon('bed', 15) !!} خوابگاه</span>
+                  @endif
+                  @if(!empty($job->benefits['has_insurance']))
+                    <span class="badge" style="background:#eff6ff;color:#0369a1;font-size:12px">بیمه تأمین اجتماعی</span>
+                  @endif
+                  @if(!empty($job->benefits['has_supplementary_insurance']))
+                    <span class="badge" style="background:#f0fdf4;color:#15803d;font-size:12px">بیمه تکمیلی</span>
+                  @endif
+                  @if(!empty($job->benefits['has_bonus']))
+                    <span class="badge" style="background:#fffbeb;color:#b45309;font-size:12px">{!! svg_icon('wallet', 15) !!} پاداش</span>
                   @endif
                 </div>
               </div>
