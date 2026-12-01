@@ -36,6 +36,11 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(function (\Illuminate\Session\TokenMismatchException $e, $request) {
+            if ($request->is('login*')) {
+                return redirect()->route('login')->withErrors(['phone' => 'نشست شما منقضی شده است، لطفاً دوباره شماره را وارد کنید.']);
+            }
+            return back()->with('error', 'نشست شما منقضی شده است، لطفاً دوباره تلاش کنید.');
+        });
     })->create();
 }
