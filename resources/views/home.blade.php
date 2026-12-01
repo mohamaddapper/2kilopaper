@@ -316,7 +316,7 @@
     <div class="triple-banners-grid">
       @foreach($homeBelowBanners as $banner)
         <a href="{{ route('banners.click', $banner) }}" target="_blank" rel="noopener" title="{{ $banner->title }}" style="display:block;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 12px rgba(15,23,42,0.06)">
-          <img src="{{ asset($banner->image) }}" alt="{{ $banner->title }}" style="width:100%;height:190px;object-fit:cover;display:block">
+          <img src="{{ asset($banner->image) }}" alt="{{ $banner->title }}" style="width:100%;height:auto;aspect-ratio:417/500;object-fit:cover;display:block">
         </a>
       @endforeach
     </div>
