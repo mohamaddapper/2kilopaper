@@ -441,6 +441,7 @@
   @endforeach
 
   <script>
+    const initialCarouselTracks = {};
     function filterCarouselRow(carouselId, term, btn) {
       const wrap = btn.closest('div').parentElement;
       wrap.querySelectorAll('.home-pill-btn').forEach(b => {
@@ -451,12 +452,34 @@
       btn.classList.remove('ghost');
 
       const viewport = document.getElementById('carousel-' + carouselId);
-      if (!viewport) return;
-      viewport.querySelectorAll('.company-carousel-slide').forEach(slide => {
-        const cats = slide.getAttribute('data-cats') || '';
-        slide.style.display = (!term || cats.includes(term)) ? '' : 'none';
-      });
-      viewport.scrollTo({ left: 0, behavior: 'smooth' });
+      const track = viewport ? viewport.querySelector('.company-carousel-track') : null;
+      if (!viewport || !track) return;
+
+      if (!initialCarouselTracks[carouselId]) {
+        initialCarouselTracks[carouselId] = track.innerHTML;
+      }
+
+      if (!term) {
+        track.innerHTML = initialCarouselTracks[carouselId];
+        viewport.scrollTo({ left: 0, behavior: 'smooth' });
+        return;
+      }
+
+      track.style.opacity = '0.5';
+      fetch('{{ route('home.carousel_filter') }}?term=' + encodeURIComponent(term))
+        .then(r => r.json())
+        .then(data => {
+          track.style.opacity = '1';
+          if (data.html) {
+            track.innerHTML = data.html;
+          } else {
+            track.innerHTML = '<div style="padding:24px;color:var(--muted);font-size:13.5px">شرکتی در این زیرشاخه یافت نشد.</div>';
+          }
+          viewport.scrollTo({ left: 0, behavior: 'smooth' });
+        })
+        .catch(() => {
+          track.style.opacity = '1';
+        });
     }
   </script>
 

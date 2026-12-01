@@ -54,7 +54,7 @@ class SiteController extends Controller
             $featured = Company::approved()
                 ->ranked()
                 ->with(['city', 'category', 'province', 'categories', 'bookmarks'])
-                ->limit(18)
+                ->limit(12)
                 ->get();
         }
 
@@ -123,7 +123,7 @@ class SiteController extends Controller
                 })
                 ->ranked()
                 ->with(['city', 'category', 'province', 'categories', 'bookmarks'])
-                ->limit(18)
+                ->limit(12)
                 ->get();
             return $cfg;
         })->filter(fn($cfg) => $cfg['companies']->count() > 0)->values();
@@ -185,6 +185,29 @@ class SiteController extends Controller
             'recentResumes',
             'searchProvinces'
         ));
+    }
+
+    public function carouselFilter(Request $r)
+    {
+        $term = trim((string) $r->query('term', ''));
+        if ($term === '') {
+            return response()->json(['html' => '']);
+        }
+        $companies = Company::approved()
+            ->where(function ($q) use ($term) {
+                $q->whereHas('category', fn($cq) => $cq->where('name', 'like', "%{$term}%"))
+                  ->orWhereHas('categories', fn($cq) => $cq->where('name', 'like', "%{$term}%"));
+            })
+            ->ranked()
+            ->with(['city', 'category', 'province', 'categories', 'bookmarks'])
+            ->limit(12)
+            ->get();
+
+        $html = '';
+        foreach ($companies as $c) {
+            $html .= '<div class="company-carousel-slide">' . view('partials.card', ['company' => $c])->render() . '</div>';
+        }
+        return response()->json(['html' => $html, 'count' => $companies->count()]);
     }
 
     public function directory(Request $r)
