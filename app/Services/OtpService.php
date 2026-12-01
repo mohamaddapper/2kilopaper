@@ -63,7 +63,7 @@ class OtpService
             Log::warning('Melipayamak credentials or from number missing in .env');
             return false;
         }
-        $text = "کد تأیید ورود به ۲کیلوکاغذ: {$code}\n\n@bestory.ir #{$code}";
+        $text = "کد تأیید ورود به ۲کیلوکاغذ: {$code}\nلغو11\n@bestory.ir #{$code}";
         try {
             $res = Http::asForm()
                 ->connectTimeout(10)
