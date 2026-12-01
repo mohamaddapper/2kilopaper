@@ -238,49 +238,52 @@
         <form method="post" action="{{ route('jobs.apply', $job) }}" enctype="multipart/form-data">
           @csrf
 
+          @php
+            $userResume = auth()->check() ? \App\Models\Resume::where('user_id', auth()->id())->latest('id')->first() : null;
+          @endphp
           <div class="grid-2" style="margin-bottom:14px">
             <div>
               <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">نام و نام خانوادگی <span style="color:red">*</span></label>
-              <input name="full_name" value="{{ old('full_name', auth()->user()?->name) }}" required placeholder="مثال: علی احمدی" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              <input name="full_name" value="{{ old('full_name', $userResume?->full_name ?? auth()->user()?->name) }}" required placeholder="مثال: علی احمدی" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
 
             <div>
               <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">شماره موبایل تماس <span style="color:red">*</span></label>
-              <input name="phone" value="{{ old('phone', auth()->user()?->phone) }}" required placeholder="مثال: ۰۹۱۲۱۲۳۴۵۶۷" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              <input name="phone" value="{{ old('phone', $userResume?->phone ?? auth()->user()?->phone) }}" required placeholder="مثال: ۰۹۱۲۱۲۳۴۵۶۷" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
           </div>
 
           <div class="grid-3" style="margin-bottom:14px">
             <div>
               <label style="display:block;margin-bottom:6px;font-size:13px">سال تولد</label>
-              <input name="birth_year" value="{{ old('birth_year') }}" placeholder="مثال: ۱۳۷۰" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              <input name="birth_year" value="{{ old('birth_year', $userResume?->birth_year) }}" placeholder="مثال: ۱۳۷۰" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
 
             <div>
               <label style="display:block;margin-bottom:6px;font-size:13px">وضعیت نظام وظیفه</label>
               <select name="military_status" style="width:100%">
                 <option value="">انتخاب...</option>
-                <option value="پایان خدمت">پایان خدمت</option>
-                <option value="معاف">معاف</option>
-                <option value="مشمول">مشمول</option>
+                @foreach(['پایان خدمت', 'معاف', 'مشمول'] as $ms)
+                  <option value="{{ $ms }}" @selected(old('military_status', $userResume?->military_status) === $ms)>{{ $ms }}</option>
+                @endforeach
               </select>
             </div>
 
             <div>
               <label style="display:block;margin-bottom:6px;font-size:13px">سابقه کار (به سال)</label>
-              <input type="text" inputmode="numeric" name="experience_years" value="{{ old('experience_years') }}" placeholder="مثال: ۵" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              <input type="text" inputmode="numeric" name="experience_years" value="{{ old('experience_years', $userResume?->experience_years) }}" placeholder="مثال: ۵" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
           </div>
 
           <div class="grid-2" style="margin-bottom:14px">
             <div>
               <label style="display:block;margin-bottom:6px;font-size:13px">آخرین شرکت یا کارخانه محل کار</label>
-              <input name="last_company" value="{{ old('last_company') }}" placeholder="مثال: کارتن میهن، چاپ افست آریا..." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              <input name="last_company" value="{{ old('last_company', $userResume?->career_history[0]['company'] ?? '') }}" placeholder="مثال: کارتن میهن، چاپ افست آریا..." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
 
             <div>
               <label style="display:block;margin-bottom:6px;font-size:13px">حقوق پیشنهادی درخواستی (تومان)</label>
-              <input name="expected_salary" class="price-format" value="{{ old('expected_salary') }}" placeholder="مثال: 20,000,000 یا توافقی" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              <input name="expected_salary" class="price-format" value="{{ old('expected_salary', $userResume?->expected_salary) }}" placeholder="مثال: 20,000,000 یا توافقی" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
             </div>
           </div>
 
@@ -290,12 +293,18 @@
             <span style="font-size:12px;color:var(--muted);display:block;margin-top:4px">فرمت‌های مجاز: PDF, DOC - حداکثر ۵ مگابایت</span>
           </div>
 
-          <div style="margin-bottom:14px">
-            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text)">
-              <input type="checkbox" name="save_to_resumes" value="1" @checked(old('save_to_resumes')) style="width:17px;height:17px;accent-color:var(--primary)">
-              <span>مایل هستم رزومه من در بانک کارجویان سایت هم ثبت شود</span>
-            </label>
-          </div>
+          @if($userResume)
+            <div style="margin-bottom:14px;font-size:12.5px;color:#0369a1;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px 12px">
+              اطلاعات از رزومه ثبت‌شده شما در بانک کارجویان به‌صورت خودکار پر شد.
+            </div>
+          @else
+            <div style="margin-bottom:14px">
+              <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text)">
+                <input type="checkbox" name="save_to_resumes" value="1" @checked(old('save_to_resumes')) style="width:17px;height:17px;accent-color:var(--primary)">
+                <span>مایل هستم رزومه من در بانک کارجویان سایت هم ثبت شود</span>
+              </label>
+            </div>
+          @endif
 
           <div style="margin-bottom:20px">
             <label style="display:block;margin-bottom:6px;font-size:13px">توضیحات یا پیام شما برای کارفرما (اختیاری)</label>
