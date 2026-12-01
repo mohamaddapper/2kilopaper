@@ -48,21 +48,22 @@
   </div>
 
   <!-- کپسول‌های فیلتر سریع سطح اشتراک -->
+  @php $curSub = request('subscription', 'all'); @endphp
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
-    @foreach([
-      'all' => 'همه سطوح',
-      'gold' => 'طلایی',
-      'silver' => 'نقره‌ای',
-      'bronze' => 'برنزی',
-      'subscribed' => 'اشتراک فعال',
-      '12m' => 'اشتراک ۱ ساله',
-      '6m' => 'اشتراک ۶ ماهه',
-      '3m' => 'اشتراک ۳ ماهه',
-      'free' => 'بدون اشتراک',
-    ] as $tKey => $tLabel)
-      <a href="{{ route('admin.companies', array_filter(['status' => $curStatus !== 'all' ? $curStatus : null, 'tier' => $tKey !== 'all' ? $tKey : null])) }}"
+    <a href="{{ route('admin.companies', array_filter(['status' => $curStatus !== 'all' ? $curStatus : null])) }}"
+       style="text-decoration:none;padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid {{ ($curTier === 'all' && $curSub === 'all') ? '#0284c7' : '#cbd5e1' }};background:{{ ($curTier === 'all' && $curSub === 'all') ? '#eff6ff' : '#fff' }};color:{{ ($curTier === 'all' && $curSub === 'all') ? '#0369a1' : '#475569' }}">
+      همه سطوح
+    </a>
+    @foreach(['gold' => 'طلایی', 'silver' => 'نقره‌ای', 'bronze' => 'برنزی'] as $tKey => $tLabel)
+      <a href="{{ route('admin.companies', array_filter(['status' => $curStatus !== 'all' ? $curStatus : null, 'tier' => $tKey, 'subscription' => $curSub !== 'all' ? $curSub : null])) }}"
          style="text-decoration:none;padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid {{ $curTier === $tKey ? '#0284c7' : '#cbd5e1' }};background:{{ $curTier === $tKey ? '#eff6ff' : '#fff' }};color:{{ $curTier === $tKey ? '#0369a1' : '#475569' }}">
         {{ $tLabel }}
+      </a>
+    @endforeach
+    @foreach(['active' => 'اشتراک فعال', '12m' => 'اشتراک ۱ ساله', '6m' => 'اشتراک ۶ ماهه', '3m' => 'اشتراک ۳ ماهه', 'none' => 'بدون اشتراک'] as $sKey => $sLabel)
+      <a href="{{ route('admin.companies', array_filter(['status' => $curStatus !== 'all' ? $curStatus : null, 'tier' => $curTier !== 'all' ? $curTier : null, 'subscription' => $sKey])) }}"
+         style="text-decoration:none;padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid {{ $curSub === $sKey ? '#0284c7' : '#cbd5e1' }};background:{{ $curSub === $sKey ? '#eff6ff' : '#fff' }};color:{{ $curSub === $sKey ? '#0369a1' : '#475569' }}">
+        {{ $sLabel }}
       </a>
     @endforeach
   </div>
