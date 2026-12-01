@@ -418,7 +418,7 @@
         <div class="company-carousel-track">
           @foreach($packagingPaperCompanies as $c)
             <div class="company-carousel-slide">
-              @include('partials.company-card', ['c' => $c])
+              @include('partials.card', ['company' => $c])
             </div>
           @endforeach
         </div>
@@ -442,7 +442,7 @@
         <div class="company-carousel-track">
           @foreach($sheetCartonCompanies as $c)
             <div class="company-carousel-slide">
-              @include('partials.company-card', ['c' => $c])
+              @include('partials.card', ['company' => $c])
             </div>
           @endforeach
         </div>
