@@ -15,46 +15,46 @@
   <h3 style="margin:0 0 14px;font-size:15.5px;font-weight:700">+ افزودن بنر جدید</h3>
   <form method="post" action="{{ route('admin.banners.store') }}" enctype="multipart/form-data">
     @csrf
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end">
       <div>
         <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">عنوان بنر <span style="color:red">*</span></label>
-        <input type="text" name="title" required placeholder="مثال: بنر صفحه اصلی شرکت حریر پیران" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+        <input type="text" name="title" required placeholder="مثال: بنر صفحه اصلی شرکت حریر پیران" style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;box-sizing:border-box">
       </div>
       <div>
         <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">جایگاه نمایش <span style="color:red">*</span></label>
-        <select name="position" required style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+        <select name="position" required style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;box-sizing:border-box">
           @foreach(\App\Models\Banner::POSITIONS as $key => $label)
             <option value="{{ $key }}">{{ $label }}</option>
           @endforeach
         </select>
       </div>
       <div>
-        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">اتصال به شرکت (برای نمایش آمار در پنل شرکت)</label>
-        <select name="company_id" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
-          <option value="">— بدون اتصال به شرکت —</option>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">اتصال به شرکت (اختیاری)</label>
+        <select name="company_id" id="add_company_id" onchange="syncCompanyUrl(this, 'add_target_url')" style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;box-sizing:border-box">
+          <option value="" data-url="">— بدون اتصال به شرکت —</option>
           @foreach($companies as $c)
-            <option value="{{ $c->id }}">{{ $c->name }}</option>
+            <option value="{{ $c->id }}" data-url="{{ route('companies.show', $c) }}">{{ $c->name }}</option>
           @endforeach
         </select>
       </div>
       <div>
-        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">لینک مقصد (اختیاری)</label>
-        <input type="url" name="target_url" placeholder="https://..." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">لینک مقصد</label>
+        <input type="url" name="target_url" id="add_target_url" placeholder="https://..." style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;box-sizing:border-box;direction:ltr;text-align:left">
       </div>
       <div>
         <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">تصویر بنر <span style="color:red">*</span></label>
-        <input type="file" name="image" accept="image/*" required style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+        <input type="file" name="image" accept="image/*" required style="width:100%;height:42px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;box-sizing:border-box">
       </div>
       <div>
         <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">ترتیب نمایش</label>
-        <input type="number" name="sort_order" value="0" min="0" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+        <input type="number" name="sort_order" value="0" min="0" style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;box-sizing:border-box">
       </div>
     </div>
-    <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+    <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
       <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
         <input type="checkbox" name="is_active" value="1" checked> فعال باشد
       </label>
-      <button type="submit" class="btn" style="background:var(--admin-primary);padding:9px 22px;font-family:inherit">ثبت بنر</button>
+      <button type="submit" class="btn" style="background:var(--admin-primary);padding:9px 24px;font-family:inherit">ثبت بنر</button>
     </div>
   </form>
 </div>
@@ -144,10 +144,10 @@
         </div>
         <div>
           <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">اتصال به شرکت</label>
-          <select name="company_id" id="eb_company_id" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
-            <option value="">— بدون اتصال به شرکت —</option>
+          <select name="company_id" id="eb_company_id" onchange="syncCompanyUrl(this, 'eb_target_url')" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+            <option value="" data-url="">— بدون اتصال به شرکت —</option>
             @foreach($companies as $c)
-              <option value="{{ $c->id }}">{{ $c->name }}</option>
+              <option value="{{ $c->id }}" data-url="{{ route('companies.show', $c) }}">{{ $c->name }}</option>
             @endforeach
           </select>
         </div>
@@ -178,12 +178,28 @@
 </div>
 
 <script>
+function syncCompanyUrl(selectEl, inputId) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const opt = selectEl.options[selectEl.selectedIndex];
+  const url = opt ? (opt.getAttribute('data-url') || '') : '';
+  if (url) {
+    input.value = url;
+    input.readOnly = true;
+    input.style.background = '#f8fafc';
+  } else {
+    input.readOnly = false;
+    input.style.background = '#fff';
+  }
+}
 function openEditBanner(b) {
   document.getElementById('editBannerForm').action = '/admin/banners/' + b.id;
   document.getElementById('eb_title').value = b.title || '';
   document.getElementById('eb_position').value = b.position || 'home_slider';
-  document.getElementById('eb_company_id').value = b.company_id || '';
+  const companySel = document.getElementById('eb_company_id');
+  companySel.value = b.company_id || '';
   document.getElementById('eb_target_url').value = b.target_url || '';
+  syncCompanyUrl(companySel, 'eb_target_url');
   document.getElementById('eb_sort_order').value = b.sort_order ?? 0;
   document.getElementById('eb_is_active').checked = !!b.is_active;
   document.getElementById('editBannerModal').style.display = 'flex';
