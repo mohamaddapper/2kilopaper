@@ -97,6 +97,9 @@
                 </div>
                 <div>
                   <a href="{{ $c->url }}" target="_blank" style="font-size:14px;font-weight:700;color:#0f172a;text-decoration:none">{{ $c->name }}</a>
+                  @if($c->admin_note)
+                    <div style="font-size:11.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:4px 8px;margin-top:4px">{{ $c->admin_note }}</div>
+                  @endif
                   @if($c->slogan)
                     <span style="display:block;font-size:11.5px;color:#64748b">{{ $c->slogan }}</span>
                   @endif

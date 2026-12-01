@@ -319,7 +319,24 @@ class DashboardController extends Controller
             $data['category_id'] = $uniqueIds[0];
         }
 
-        $company->update($data);
+        $company->fill($data);
+        if (!$r->user()->isAdmin()) {
+            $diff = \App\Support\ChangeSummary::build($company, [
+                'name' => 'نام شرکت',
+                'phone' => 'تلفن',
+                'whatsapp' => 'واتساپ',
+                'email' => 'ایمیل',
+                'website' => 'وب‌سایت',
+                'address' => 'آدرس',
+                'description' => 'توضیحات',
+                'logo' => 'لوگو',
+            ]);
+            $company->status = 'pending';
+            if ($diff) {
+                $company->admin_note = $diff;
+            }
+        }
+        $company->save();
 
         $syncData = [];
         foreach ($uniqueIds as $idx => $catId) {
