@@ -64,6 +64,8 @@
                   'resume.delete' => 'حذف رزومه',
                   'user.update' => 'ویرایش کاربر',
                   'user.delete' => 'حذف کاربر',
+                  'user.toggle_admin' => 'تغییر وضعیت ادمین',
+                  'user.permissions' => 'تغییر دسترسی همکار',
                   'category.create' => 'ایجاد دسته‌بندی',
                   'category.update' => 'ویرایش دسته‌بندی',
                   'category.delete' => 'حذف دسته‌بندی',
