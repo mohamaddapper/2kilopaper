@@ -939,7 +939,7 @@
 
       <!-- اطلاعات صفحه (تاریخ ایجاد و به‌روزرسانی در یک خط) -->
       @php
-        $shortCopyUrl = rtrim(url('/'), '/') . '/?p=' . $company->id;
+        $shortCopyUrl = route('company.short', $company);
         $shortDisplayUrl = preg_replace('~^https?://~', '', $shortCopyUrl);
       @endphp
       <div class="card" style="margin-bottom:20px;padding:16px">

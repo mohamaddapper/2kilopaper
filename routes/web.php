@@ -102,6 +102,9 @@ Route::middleware('auth')->group(function () {
 Route::post('/track/company-click/{company}', [SiteController::class, 'trackCompanyClick'])->name('track.company.click');
 
 // پنل مدیریت ارشد سیستم
+Route::get('/c/{company:id}', fn(\App\Models\Company $company) => redirect()->route('company', $company, 301))->name('company.short');
+Route::get('/j/{job:id}', fn(\App\Models\JobPosting $job) => redirect()->route('jobs.show', $job, 301))->name('jobs.short');
+Route::get('/r/{resume:id}', fn(\App\Models\Resume $resume) => redirect()->route('resumes.show', $resume, 301))->name('resumes.short');
 Route::get('/banner/click/{banner}', [\App\Http\Controllers\BannerController::class, 'click'])->name('banners.click');
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
