@@ -157,7 +157,7 @@
       @endif
 
       <!-- مدیریت شرکت‌ها (دسترسی سریع و ثبت شرکت جدید) -->
-      <div class="dash-table-card">
+      <div class="dash-table-card" style="overflow:visible">
         <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);background:#fff">
           <h3 style="margin:0;font-size:15.5px;color:var(--text);font-weight:700">شرکت‌های من</h3>
           <a class="btn small" href="{{ route('companies.create') }}" style="font-size:13px;padding:6px 14px">+ ثبت شرکت جدید</a>
@@ -228,7 +228,7 @@
 
       <!-- گوش‌به‌زنگ‌های من -->
       <h3 style="font-size:16px;font-weight:700;margin:28px 0 12px;color:#1e293b">گوش‌به‌زنگ‌های من</h3>
-      <div class="dash-table-card">
+      <div class="dash-table-card" style="overflow:visible">
         <table class="dash-table">
           <thead>
             <tr>
@@ -265,7 +265,7 @@
 
       <!-- تاریخچه پرداخت -->
       <h3 style="font-size:16px;font-weight:700;margin:28px 0 12px;color:#1e293b">تاریخچه پرداخت</h3>
-      <div class="dash-table-card">
+      <div class="dash-table-card" style="overflow:visible">
         <table class="dash-table">
           <thead>
             <tr>
@@ -298,7 +298,7 @@
           <a class="btn" href="{{ route('companies.create') }}">+ ثبت شرکت جدید</a>
         </div>
       </div>
-      <div class="dash-table-card">
+      <div class="dash-table-card" style="overflow:visible">
         @if($companies->count() > 0)
           <table class="dash-table">
             <thead>
@@ -371,7 +371,7 @@
         <a href="{{ route('employer.jobs.create') }}" class="btn">+ درج آگهی استخدام جدید</a>
       </div>
 
-      <div class="dash-table-card">
+      <div class="dash-table-card" style="overflow:visible">
         @if($jobs->count() > 0)
           <table class="dash-table">
             <thead>
@@ -415,13 +415,17 @@
                       <summary class="btn ghost small" style="list-style:none;cursor:pointer;padding:5px 9px;display:inline-flex;align-items:center" title="عملیات">
                         {!! svg_icon('settings', 16) !!}
                       </summary>
-                      <div style="position:absolute;left:0;top:100%;margin-top:4px;min-width:140px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.12);padding:6px;z-index:20;display:flex;flex-direction:column;gap:4px;text-align:right">
-                        <a href="{{ route('employer.jobs.edit', $job) }}" class="btn ghost small" style="font-size:12.5px;padding:6px 10px;border:none;justify-content:flex-start;width:100%">ویرایش</a>
-                        <a href="{{ route('employer.jobs.create', ['copy_from' => $job->id]) }}" class="btn ghost small" style="font-size:12.5px;padding:6px 10px;border:none;justify-content:flex-start;width:100%">کپی آگهی</a>
+                      <div style="position:absolute;left:0;top:100%;margin-top:4px;min-width:155px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.12);padding:6px;z-index:50;display:flex;flex-direction:column;gap:2px;text-align:right">
+                        <a href="{{ route('employer.jobs.edit', $job) }}" style="display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border-radius:6px;font-size:12.5px;color:#334155;text-decoration:none;box-sizing:border-box">
+                          {!! svg_icon('edit', 14) !!} <span>ویرایش</span>
+                        </a>
+                        <a href="{{ route('employer.jobs.create', ['copy_from' => $job->id]) }}" style="display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border-radius:6px;font-size:12.5px;color:#334155;text-decoration:none;box-sizing:border-box">
+                          {!! svg_icon('file-text', 14) !!} <span>کپی آگهی</span>
+                        </a>
                         <form method="post" action="{{ route('employer.jobs.toggle', $job) }}" style="margin:0">
                           @csrf
-                          <button type="submit" class="btn ghost small" style="font-size:12.5px;padding:6px 10px;border:none;justify-content:flex-start;width:100%">
-                            {{ $job->status === 'active' ? 'توقف انتشار' : 'فعال‌سازی' }}
+                          <button type="submit" style="display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border-radius:6px;font-size:12.5px;color:#334155;background:transparent;border:none;cursor:pointer;font-family:inherit;text-align:right;box-sizing:border-box">
+                            {!! svg_icon($job->status === 'active' ? 'clock' : 'check', 14) !!} <span>{{ $job->status === 'active' ? 'توقف انتشار' : 'فعال‌سازی' }}</span>
                           </button>
                         </form>
                       </div>
@@ -448,7 +452,7 @@
         <span style="font-size:13px;color:var(--muted)">مجموع رزومه‌ها: <b>{{ $totalApplications }}</b></span>
       </div>
 
-      <div class="dash-table-card">
+      <div class="dash-table-card" style="overflow:visible">
         @if($recentApplications->count() > 0)
           <table class="dash-table">
             <thead>
@@ -515,7 +519,7 @@
         <h3 style="margin:0;font-size:16.5px;color:var(--text)">رزومه‌های کارجویی من (بانک کارجویان)</h3>
         <a href="{{ route('resumes.create') }}" class="btn small">+ ثبت رزومه جدید</a>
       </div>
-      <div class="dash-table-card">
+      <div class="dash-table-card" style="overflow:visible">
         @if(isset($myResumes) && $myResumes->count() > 0)
           <table class="dash-table">
             <thead>
@@ -589,7 +593,7 @@
         <h2 style="margin:0;font-size:18px">گوش‌به‌زنگ‌های من</h2>
         <button type="button" class="btn small" onclick="alert('ایجاد گوش‌به‌زنگ جدید به زودی فعال خواهد شد.')">+ ایجاد گوش‌به‌زنگ جدید</button>
       </div>
-      <div class="dash-table-card">
+      <div class="dash-table-card" style="overflow:visible">
         <table class="dash-table">
           <thead>
             <tr>
@@ -785,7 +789,7 @@
       </div>
 
       <!-- تاریخچه پرداخت -->
-      <div class="dash-table-card">
+      <div class="dash-table-card" style="overflow:visible">
         <div style="padding:14px 18px;border-bottom:1px solid var(--border)">
           <h3 style="margin:0;font-size:15px;color:var(--text)">تاریخچه تراکنش‌ها و پرداخت‌ها</h3>
         </div>
@@ -835,7 +839,7 @@
         </a>
       </div>
 
-      <div class="dash-table-card">
+      <div class="dash-table-card" style="overflow:visible">
         @if($savedCompanies->count() > 0)
           <div id="saved-companies-grid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:16px;padding:18px">
             @foreach($savedCompanies as $savedC)
