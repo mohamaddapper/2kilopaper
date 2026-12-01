@@ -2,7 +2,7 @@
 
 @section('content')
 <div>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px">
     <div>
       <h1 style="margin:0 0 6px;font-size:22px;color:#0f172a;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <span>{!! svg_icon('users', 18) !!} مدیریت رزومه‌ها و کارجویان</span>
@@ -10,17 +10,54 @@
       </h1>
       <p style="margin:0;color:#64748b;font-size:13.5px">تأیید، رد یا حذف رزومه‌های ثبت‌شده در بانک کارجویان صنعت</p>
     </div>
-    <form method="get" action="{{ route('admin.resumes') }}" style="display:flex;gap:8px;flex-wrap:wrap">
-      <input name="q" value="{{ request('q') }}" placeholder="نام، عنوان شغلی یا موبایل..." style="width:220px">
-      <select name="status">
+    <div style="display:flex;gap:8px">
+      <a href="{{ route('resumes.create') }}" target="_blank" class="btn small" style="background:var(--admin-primary);color:#fff;font-weight:700">
+        + ثبت رزومه جدید
+      </a>
+    </div>
+  </div>
+
+  @php
+    $rTotal = \App\Models\Resume::count();
+    $rPending = \App\Models\Resume::where('status', 'pending')->count();
+    $rApproved = \App\Models\Resume::where('status', 'approved')->count();
+    $rRejected = \App\Models\Resume::where('status', 'rejected')->count();
+    $curRStatus = request('status', 'all');
+  @endphp
+
+  <!-- کارت‌های فیلتر سریع وضعیت رزومه‌ها -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px">
+    <a href="{{ route('admin.resumes') }}" style="text-decoration:none;background:#fff;border:1.5px solid {{ $curRStatus === 'all' ? '#0284c7' : '#e2e8f0' }};border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,0.03)">
+      <span style="font-size:13px;font-weight:700;color:#334155">کل رزومه‌ها</span>
+      <b style="font-size:19px;color:#0284c7">{{ number_format($rTotal) }}</b>
+    </a>
+    <a href="{{ route('admin.resumes', ['status' => 'pending']) }}" style="text-decoration:none;background:{{ $curRStatus === 'pending' ? '#fffbeb' : '#fff' }};border:1.5px solid {{ $curRStatus === 'pending' ? '#f59e0b' : '#e2e8f0' }};border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,0.03)">
+      <span style="font-size:13px;font-weight:700;color:#92400e">در انتظار تأیید</span>
+      <b style="font-size:19px;color:#d97706">{{ number_format($rPending) }}</b>
+    </a>
+    <a href="{{ route('admin.resumes', ['status' => 'approved']) }}" style="text-decoration:none;background:{{ $curRStatus === 'approved' ? '#f0fdf4' : '#fff' }};border:1.5px solid {{ $curRStatus === 'approved' ? '#10b981' : '#e2e8f0' }};border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,0.03)">
+      <span style="font-size:13px;font-weight:700;color:#065f46">تأییدشده</span>
+      <b style="font-size:19px;color:#10b981">{{ number_format($rApproved) }}</b>
+    </a>
+    <a href="{{ route('admin.resumes', ['status' => 'rejected']) }}" style="text-decoration:none;background:{{ $curRStatus === 'rejected' ? '#fef2f2' : '#fff' }};border:1.5px solid {{ $curRStatus === 'rejected' ? '#ef4444' : '#e2e8f0' }};border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,0.03)">
+      <span style="font-size:13px;font-weight:700;color:#991b1b">ردشده</span>
+      <b style="font-size:19px;color:#ef4444">{{ number_format($rRejected) }}</b>
+    </a>
+  </div>
+
+  <!-- نوار فیلتر و جستجو -->
+  <form method="get" action="{{ route('admin.resumes') }}" style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:18px">
+    <div class="admin-filter-grid">
+      <input name="q" value="{{ request('q') }}" placeholder="جستجو بر اساس نام، عنوان شغلی یا موبایل..." style="border:1px solid #cbd5e1">
+      <select name="status" style="border:1px solid #cbd5e1">
         <option value="all">همه وضعیت‌ها</option>
         <option value="pending" @selected(request('status') === 'pending')>در انتظار تأیید</option>
         <option value="approved" @selected(request('status') === 'approved')>تأییدشده</option>
         <option value="rejected" @selected(request('status') === 'rejected')>ردشده</option>
       </select>
       <button type="submit" class="btn small">فیلتر</button>
-    </form>
-  </div>
+    </div>
+  </form>
 
   <div class="admin-table-card">
     <table class="admin-table">
