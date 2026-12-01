@@ -312,7 +312,7 @@
       <div class="form-row" style="margin-top:12px">
         <div class="field">
           <label>سابقه کار (به سال)</label>
-          <input type="number" name="experience_years" min="0" max="60" value="{{ old('experience_years', $resume->experience_years ?? 0) }}">
+          <input type="text" inputmode="numeric" name="experience_years" value="{{ old('experience_years', $resume->experience_years ?? 0) }}" placeholder="مثال: ۵">
         </div>
         <div class="field">
           <label>حداقل حقوق درخواستی (تومان)</label>
