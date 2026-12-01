@@ -107,6 +107,9 @@ class AdminController extends Controller
     public function approveCompany(Company $company)
     {
         $company->status = 'approved';
+        if (str_starts_with((string) $company->admin_note, 'تغییرات کاربر:')) {
+            $company->admin_note = null;
+        }
         $company->save();
 
         AdminLog::record('company.approve', "تأیید و انتشار شرکت «{$company->name}»", 'company', $company->id);
@@ -116,6 +119,9 @@ class AdminController extends Controller
     public function rejectCompany(Request $request, Company $company)
     {
         $company->status = 'rejected';
+        if ($request->filled('admin_note')) {
+            $company->admin_note = trim((string) $request->input('admin_note'));
+        }
         $company->save();
 
         AdminLog::record('company.reject', "رد / تعلیق شرکت «{$company->name}»", 'company', $company->id);
