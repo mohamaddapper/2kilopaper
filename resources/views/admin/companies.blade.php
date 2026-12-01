@@ -178,8 +178,9 @@
                   @endif
 
                   @if($c->status !== 'rejected')
-                    <form method="post" action="{{ route('admin.companies.reject', $c) }}" style="margin:0">
+                    <form method="post" action="{{ route('admin.companies.reject', $c) }}" style="margin:0" onsubmit="var n = prompt('علت رد / موارد نیازمند اصلاح (اختیاری):'); if (n === null) return false; this.querySelector('input[name=admin_note]').value = n;">
                       @csrf
+                      <input type="hidden" name="admin_note" value="">
                       <button type="submit" class="gear-dropdown-item" style="color:#d97706">
                         {!! svg_icon('x', 14) !!} رد / تعلیق
                       </button>
