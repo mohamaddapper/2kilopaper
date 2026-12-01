@@ -50,7 +50,12 @@
             </td>
             <td style="font-size:12.5px">
               <b>{{ $r->experience_years }} سال</b>
-              <span style="display:block;font-size:11.5px;color:#16a34a">{{ $r->expected_salary ?: 'توافقی' }}</span>
+              @php
+                $salRaw = trim((string)($r->expected_salary ?? ''));
+                $salClean = preg_replace('/[^0-9]/', '', strtr($salRaw, ['۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9']));
+                $salFormatted = ($salClean !== '' && preg_match('/^[0-9,\s\/۰-۹]+$/u', $salRaw)) ? strtr(number_format((int)$salClean), ['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']) . ' تومان' : ($salRaw ?: 'توافقی');
+              @endphp
+              <span style="display:block;font-size:11.5px;color:#16a34a">{{ $salFormatted }}</span>
             </td>
             <td style="text-align:center">
               <span class="badge {{ $r->availability === 'available' ? 'ok' : '' }}" style="font-size:11.5px">
