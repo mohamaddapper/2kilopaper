@@ -27,6 +27,9 @@
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span title="تعداد بازدید" style="display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);padding:4px 8px">
+          {!! svg_icon('eye', 15) !!} {{ number_format($resume->views_count ?? 0) }}
+        </span>
         @if(auth()->check() && ($resume->user_id === auth()->id() || auth()->user()->isAdmin()))
           <a href="{{ route('resumes.edit', ['resume' => $resume, 'return_to' => route('resumes.show', $resume)]) }}" class="btn small ghost" style="font-size:12.5px;padding:4px 12px">
             {!! svg_icon('edit', 14) !!} ویرایش رزومه
