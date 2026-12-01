@@ -63,6 +63,13 @@ class ResumeController extends Controller
 
     public function create()
     {
+        if (!auth()->user()->isAdmin()) {
+            $existing = Resume::where('user_id', auth()->id())->latest('id')->first();
+            if ($existing) {
+                return redirect()->route('resumes.edit', $existing)
+                    ->with('ok', 'شما قبلاً یک رزومه ثبت کرده‌اید؛ می‌توانید همین رزومه را ویرایش کنید.');
+            }
+        }
         $provinces = Province::with('cities')->orderBy('name')->get();
         $resume = new Resume([
             'full_name' => auth()->user()?->name ?? '',
@@ -76,6 +83,13 @@ class ResumeController extends Controller
 
     public function store(Request $r)
     {
+        if (!auth()->user()->isAdmin()) {
+            $existing = Resume::where('user_id', auth()->id())->latest('id')->first();
+            if ($existing) {
+                return redirect()->route('resumes.edit', $existing)
+                    ->with('ok', 'هر کاربر مجاز به ثبت یک رزومه است؛ می‌توانید رزومه فعلی خود را ویرایش کنید.');
+            }
+        }
         $data = $this->validated($r);
         $data['user_id'] = $r->user()->id;
         $data['status'] = $r->user()->isAdmin() ? 'approved' : 'pending';
