@@ -76,8 +76,20 @@ class AdminController extends Controller
         }
 
         if ($tier = $request->input('tier')) {
-            if ($tier === 'normal') {
-                $query->whereNull('tier');
+            if (in_array($tier, ['normal', 'free'], true)) {
+                $query->whereNull('tier')->whereNull('subscription_plan');
+            } elseif ($tier === 'subscribed') {
+                $query->where(function ($q) {
+                    $q->where(function ($sq) {
+                        $sq->whereNotNull('subscription_plan')
+                           ->where(fn($eq) => $eq->whereNull('subscription_expires_at')->orWhere('subscription_expires_at', '>', now()));
+                    })->orWhere(function ($tq) {
+                        $tq->whereNotNull('tier')
+                           ->where(fn($eq) => $eq->whereNull('tier_expires_at')->orWhere('tier_expires_at', '>', now()));
+                    });
+                });
+            } elseif (in_array($tier, ['12m', '6m', '3m'], true)) {
+                $query->where('subscription_plan', $tier);
             } elseif ($tier !== 'all') {
                 $query->where('tier', $tier);
             }

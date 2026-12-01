@@ -55,7 +55,10 @@
       'silver' => 'نقره‌ای',
       'bronze' => 'برنزی',
       'subscribed' => 'اشتراک فعال',
-      'free' => 'رایگان',
+      '12m' => 'اشتراک ۱ ساله',
+      '6m' => 'اشتراک ۶ ماهه',
+      '3m' => 'اشتراک ۳ ماهه',
+      'free' => 'بدون اشتراک',
     ] as $tKey => $tLabel)
       <a href="{{ route('admin.companies', array_filter(['status' => $curStatus !== 'all' ? $curStatus : null, 'tier' => $tKey !== 'all' ? $tKey : null])) }}"
          style="text-decoration:none;padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid {{ $curTier === $tKey ? '#0284c7' : '#cbd5e1' }};background:{{ $curTier === $tKey ? '#eff6ff' : '#fff' }};color:{{ $curTier === $tKey ? '#0369a1' : '#475569' }}">
