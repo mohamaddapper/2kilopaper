@@ -374,12 +374,12 @@
   <div class="home-section-header">
     <div class="header-right">
       <h2 class="home-section-title">
-        <span style="color:#f59e0b;margin-left:4px">{!! svg_icon('star-filled', 15) !!}</span>
+        <span style="color:#f59e0b;margin-left:4px">{!! svg_icon('star-filled', 20) !!}</span>
         شرکت‌های ویژه
       </h2>
     </div>
     <a href="{{ route('directory', ['featured' => 1]) }}" class="home-section-link">
-      <span>مشاهده همه شرکت‌های ویژه</span>
+      <span>مشاهده همه</span>
       <span style="font-size:16px">←</span>
     </a>
   </div>
@@ -408,8 +408,8 @@
   @foreach(($homeCarousels ?? []) as $hc)
     <div style="margin:32px 0 12px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
-        <h2 class="section-title" style="margin:0">{!! svg_icon($hc['icon'], 16) !!} {{ $hc['title'] }}</h2>
-        <a href="{{ $hc['link'] }}" class="btn ghost small">مشاهده همه ←</a>
+        <h2 class="home-section-title" style="margin:0">{{ $hc['title'] }}</h2>
+        <a href="{{ $hc['link'] }}" class="home-section-link"><span>مشاهده همه</span> <span style="font-size:16px">←</span></a>
       </div>
       <div class="home-pill-filters" style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn small home-pill-btn active" onclick="filterCarouselRow('{{ $hc['id'] }}', '', this)" style="border-radius:999px;padding:5px 14px;font-size:12.5px">همه</button>
@@ -615,136 +615,6 @@
       </div>
     </div>
 
-  </div>
-</section>
-
-<!-- ۷. نمایشگاه تفکیکی صنعت با تب‌های زنده (Vanilla JS) -->
-<section class="home-section">
-  <div class="home-section-header">
-    <div class="header-right">
-      <h2 class="home-section-title">نمایشگاه تفکیکی شرکت‌ها</h2>
-      <span class="home-section-tag">بر اساس رسته فعالیت</span>
-    </div>
-  </div>
-
-  <!-- تب‌های انتخاب رسته -->
-  <div class="showcase-tabs">
-    <button type="button" class="showcase-tab active" onclick="switchShowcaseTab('carton', this)">
-      <span>{!! svg_icon('box', 15) !!}</span>
-      <span>ورق و کارتن‌سازی</span>
-    </button>
-    <button type="button" class="showcase-tab" onclick="switchShowcaseTab('paper', this)">
-      <span>{!! svg_icon('file-text', 15) !!}</span>
-      <span>کاغذ و مقوا</span>
-    </button>
-    <button type="button" class="showcase-tab" onclick="switchShowcaseTab('print', this)">
-      <span>{!! svg_icon('printer', 15) !!}</span>
-      <span>چاپ و بسته‌بندی</span>
-    </button>
-    <button type="button" class="showcase-tab" onclick="switchShowcaseTab('machinery', this)">
-      <span>{!! svg_icon('settings', 15) !!}</span>
-      <span>ماشین‌آلات و تجهیزات</span>
-    </button>
-  </div>
-
-  <!-- محتوای تب ۱: کارتن -->
-  <div class="showcase-content active" id="tab-carton">
-    <div class="company-carousel-wrap" data-carousel="carton">
-      <button type="button" class="company-carousel-nav-btn prev-btn" aria-label="قبلی" onclick="slideCompanyRow('carton', -1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-
-      <div class="company-carousel-viewport" id="carousel-carton">
-        <div class="company-carousel-track">
-          @forelse($cartonCompanies as $company)
-            <div class="company-carousel-slide">
-              @include('partials.card', ['company' => $company])
-            </div>
-          @empty
-            <p style="color:var(--muted);width:100%;text-align:center;padding:20px">شرکتی در این دسته یافت نشد.</p>
-          @endforelse
-        </div>
-      </div>
-
-      <button type="button" class="company-carousel-nav-btn next-btn" aria-label="بعدی" onclick="slideCompanyRow('carton', 1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- محتوای تب ۲: کاغذ -->
-  <div class="showcase-content" id="tab-paper">
-    <div class="company-carousel-wrap" data-carousel="paper">
-      <button type="button" class="company-carousel-nav-btn prev-btn" aria-label="قبلی" onclick="slideCompanyRow('paper', -1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-
-      <div class="company-carousel-viewport" id="carousel-paper">
-        <div class="company-carousel-track">
-          @forelse($paperCompanies as $company)
-            <div class="company-carousel-slide">
-              @include('partials.card', ['company' => $company])
-            </div>
-          @empty
-            <p style="color:var(--muted);width:100%;text-align:center;padding:20px">شرکتی در این دسته یافت نشد.</p>
-          @endforelse
-        </div>
-      </div>
-
-      <button type="button" class="company-carousel-nav-btn next-btn" aria-label="بعدی" onclick="slideCompanyRow('paper', 1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- محتوای تب ۳: چاپ -->
-  <div class="showcase-content" id="tab-print">
-    <div class="company-carousel-wrap" data-carousel="print">
-      <button type="button" class="company-carousel-nav-btn prev-btn" aria-label="قبلی" onclick="slideCompanyRow('print', -1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-
-      <div class="company-carousel-viewport" id="carousel-print">
-        <div class="company-carousel-track">
-          @forelse($printCompanies as $company)
-            <div class="company-carousel-slide">
-              @include('partials.card', ['company' => $company])
-            </div>
-          @empty
-            <p style="color:var(--muted);width:100%;text-align:center;padding:20px">شرکتی در این دسته یافت نشد.</p>
-          @endforelse
-        </div>
-      </div>
-
-      <button type="button" class="company-carousel-nav-btn next-btn" aria-label="بعدی" onclick="slideCompanyRow('print', 1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- محتوای تب ۴: ماشین آلات -->
-  <div class="showcase-content" id="tab-machinery">
-    <div class="company-carousel-wrap" data-carousel="machinery">
-      <button type="button" class="company-carousel-nav-btn prev-btn" aria-label="قبلی" onclick="slideCompanyRow('machinery', -1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-
-      <div class="company-carousel-viewport" id="carousel-machinery">
-        <div class="company-carousel-track">
-          @forelse($machineryCompanies as $company)
-            <div class="company-carousel-slide">
-              @include('partials.card', ['company' => $company])
-            </div>
-          @empty
-            <p style="color:var(--muted);width:100%;text-align:center;padding:20px">شرکتی در این دسته یافت نشد.</p>
-          @endforelse
-        </div>
-      </div>
-
-      <button type="button" class="company-carousel-nav-btn next-btn" aria-label="بعدی" onclick="slideCompanyRow('machinery', 1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </button>
-    </div>
   </div>
 </section>
 
