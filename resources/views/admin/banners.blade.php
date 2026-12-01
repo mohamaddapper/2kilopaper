@@ -102,14 +102,14 @@
             </form>
           </td>
           <td style="text-align:left">
-            <div class="action-dropdown" style="display:inline-block;position:relative">
-              <button type="button" class="action-gear-btn" onclick="toggleActionMenu(this)" title="عملیات">{!! svg_icon('settings', 16) !!}</button>
-              <div class="action-dropdown-menu">
-                <button type="button" class="action-menu-item" onclick='closeAllActionMenus();openEditBanner(@json($b))'>{!! svg_icon('edit', 14) !!} ویرایش بنر</button>
+            <div class="gear-dropdown">
+              <button type="button" class="gear-btn" onclick="toggleGearMenu(this, event)" title="عملیات">{!! svg_icon('settings', 16) !!}</button>
+              <div class="gear-dropdown-menu">
+                <button type="button" class="gear-dropdown-item" onclick='openEditBanner(@json($b))'>{!! svg_icon('edit', 14) !!} ویرایش بنر</button>
                 <form method="post" action="{{ route('admin.banners.destroy', $b) }}" onsubmit="return confirm('این بنر حذف شود؟')">
                   @csrf
                   @method('DELETE')
-                  <button type="submit" class="action-menu-item danger">{!! svg_icon('trash', 14) !!} حذف بنر</button>
+                  <button type="submit" class="gear-dropdown-item danger">{!! svg_icon('trash', 14) !!} حذف بنر</button>
                 </form>
               </div>
             </div>
