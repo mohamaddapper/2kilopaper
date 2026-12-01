@@ -127,7 +127,7 @@
       </div>
 
       <div>
-        <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">آدرس دقیق یا نام شهرک صنعتی</label>
+        <label style="display:block;margin-bottom:6px;font-size:13px;font-weight:600">آدرس دقیق</label>
         <input name="address" value="{{ old('address', $job->address) }}" placeholder="مثال: شهرک صنعتی شمس‌آباد، فاز ۲، بلوار تلاش، پلاک ۱۲" style="width:100%;border:1px solid var(--border)">
       </div>
     </div>
