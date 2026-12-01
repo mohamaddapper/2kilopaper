@@ -2016,7 +2016,7 @@ document.addEventListener('DOMContentLoaded', function () {
  const isSmallMobile = window.innerWidth <= 480;
 
  // فاصله افقی (گپ) بین بنرها دقیقاً ۱۰ پیکسل
- const gap = 10;
+ const gap = 4;
 
  let slideW;
  let slideH;
