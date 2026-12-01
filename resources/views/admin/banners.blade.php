@@ -33,7 +33,7 @@
         <select name="company_id" id="add_company_id" onchange="syncCompanyUrl(this, 'add_target_url')" style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;box-sizing:border-box">
           <option value="" data-url="">— بدون اتصال به شرکت —</option>
           @foreach($companies as $c)
-            <option value="{{ $c->id }}" data-url="{{ route('company', $c) }}">{{ $c->name }}</option>
+            <option value="{{ $c->id }}" data-url="{{ url('/?p=' . $c->id) }}">{{ $c->name }}</option>
           @endforeach
         </select>
       </div>
@@ -152,7 +152,7 @@
           <select name="company_id" id="eb_company_id" onchange="syncCompanyUrl(this, 'eb_target_url')" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
             <option value="" data-url="">— بدون اتصال به شرکت —</option>
             @foreach($companies as $c)
-              <option value="{{ $c->id }}" data-url="{{ route('company', $c) }}">{{ $c->name }}</option>
+              <option value="{{ $c->id }}" data-url="{{ url('/?p=' . $c->id) }}">{{ $c->name }}</option>
             @endforeach
           </select>
         </div>
