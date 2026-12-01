@@ -61,7 +61,7 @@
       <div class="company-ad-banners" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:14px;margin-bottom:20px">
         @foreach($companyTopBanners as $banner)
           <a href="{{ route('banners.click', $banner) }}" target="_blank" rel="noopener" title="{{ $banner->title }}" style="display:block;border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,0.05)">
-            <img src="{{ asset($banner->image) }}" alt="{{ $banner->title }}" style="width:100%;height:96px;object-fit:cover;display:block">
+            <img src="{{ asset($banner->image) }}" alt="{{ $banner->title }}" style="width:100%;height:auto;aspect-ratio:800/267;object-fit:cover;display:block">
           </a>
         @endforeach
       </div>
