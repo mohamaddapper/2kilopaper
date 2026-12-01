@@ -79,6 +79,10 @@
         </div>
       @endif
       <div>
+        <span style="color:var(--muted);display:block;font-size:11.5px">سابقه کار مرتبط</span>
+        <b style="color:var(--text)">{{ $resume->experience_years > 0 ? $faDigits($resume->experience_years) . ' سال' : 'تازه‌کار / زیر ۱ سال' }}</b>
+      </div>
+      <div>
         <span style="color:var(--muted);display:block;font-size:11.5px">نوع همکاری</span>
         <b style="color:var(--text)">{{ $resume->workTypeLabel() }}{{ $resume->attendance_type ? ' (' . $resume->attendance_type . ')' : '' }}</b>
       </div>
