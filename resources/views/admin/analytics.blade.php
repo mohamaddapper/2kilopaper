@@ -12,41 +12,49 @@
 
   <!-- کارت‌های خلاصه بازدید -->
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px">
-    <div class="stat-card" style="border-right:4px solid #0284c7">
+    <div class="stat-card" style="border-right:4px solid #0284c7;padding:12px 14px">
       <div class="stat-icon" style="background:#e0f2fe;color:#0284c7">{!! svg_icon('eye', 16) !!}</div>
-      <div>
-        <span style="font-size:12px;color:#64748b;display:block">بازدید امروز</span>
-        <b style="font-size:22px;color:#0f172a">{{ number_format($kpi['today_total']) }}</b>
-        <span style="font-size:11.5px;color:#0284c7;display:block">{{ number_format($kpi['today_unique']) }} بازدید یکتا</span>
+      <div style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div>
+          <span style="font-size:12.5px;color:#0f172a;font-weight:700;display:block">بازدید امروز</span>
+          <span style="font-size:11.5px;color:#0284c7;display:block">{{ number_format($kpi['today_unique']) }} بازدید یکتا</span>
+        </div>
+        <b style="font-size:21px;color:#0f172a">{{ number_format($kpi['today_total']) }}</b>
       </div>
     </div>
 
-    <div class="stat-card" style="border-right:4px solid #6366f1">
+    <div class="stat-card" style="border-right:4px solid #6366f1;padding:12px 14px">
       <div class="stat-icon" style="background:#e0e7ff;color:#4338ca">{!! svg_icon('clock', 16) !!}</div>
-      <div>
-        <span style="font-size:12px;color:#64748b;display:block">بازدید دیروز</span>
-        <b style="font-size:22px;color:#0f172a">{{ number_format($kpi['yesterday_total']) }}</b>
-        <span style="font-size:11.5px;color:#64748b;display:block">{{ number_format($kpi['yesterday_unique']) }} بازدید یکتا</span>
+      <div style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div>
+          <span style="font-size:12.5px;color:#0f172a;font-weight:700;display:block">بازدید دیروز</span>
+          <span style="font-size:11.5px;color:#64748b;display:block">{{ number_format($kpi['yesterday_unique']) }} بازدید یکتا</span>
+        </div>
+        <b style="font-size:21px;color:#0f172a">{{ number_format($kpi['yesterday_total']) }}</b>
       </div>
     </div>
 
-    <div class="stat-card" style="border-right:4px solid #10b981">
+    <div class="stat-card" style="border-right:4px solid #10b981;padding:12px 14px">
       <div class="stat-icon" style="background:#d1fae5;color:#047857">{!! svg_icon('bar-chart', 16) !!}</div>
-      <div>
-        <span style="font-size:12px;color:#64748b;display:block">۷ روز اخیر</span>
-        <b style="font-size:22px;color:#047857">{{ number_format($kpi['week_total']) }}</b>
-        <span style="font-size:11.5px;color:{{ $kpi['week_growth'] >= 0 ? '#16a34a' : '#dc2626' }};display:block;font-weight:700">
-          {{ $kpi['week_growth'] >= 0 ? '+' : '' }}{{ $kpi['week_growth'] }}٪ نسبت به هفته قبل
-        </span>
+      <div style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div>
+          <span style="font-size:12.5px;color:#0f172a;font-weight:700;display:block">۷ روز اخیر</span>
+          <span style="font-size:11.5px;color:{{ $kpi['week_growth'] >= 0 ? '#16a34a' : '#dc2626' }};display:block;font-weight:700">
+            {{ $kpi['week_growth'] >= 0 ? '+' : '' }}{{ $kpi['week_growth'] }}٪ نسبت به هفته قبل
+          </span>
+        </div>
+        <b style="font-size:21px;color:#047857">{{ number_format($kpi['week_total']) }}</b>
       </div>
     </div>
 
-    <div class="stat-card" style="border-right:4px solid #f59e0b">
+    <div class="stat-card" style="border-right:4px solid #f59e0b;padding:12px 14px">
       <div class="stat-icon" style="background:#fef3c7;color:#b45309">{!! svg_icon('star-filled', 16) !!}</div>
-      <div>
-        <span style="font-size:12px;color:#64748b;display:block">۳۰ روز اخیر</span>
-        <b style="font-size:22px;color:#b45309">{{ number_format($kpi['month_total']) }}</b>
-        <span style="font-size:11.5px;color:#64748b;display:block">{{ number_format($kpi['month_unique']) }} بازدید یکتا</span>
+      <div style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div>
+          <span style="font-size:12.5px;color:#0f172a;font-weight:700;display:block">۳۰ روز اخیر</span>
+          <span style="font-size:11.5px;color:#64748b;display:block">{{ number_format($kpi['month_unique']) }} بازدید یکتا</span>
+        </div>
+        <b style="font-size:21px;color:#b45309">{{ number_format($kpi['month_total']) }}</b>
       </div>
     </div>
   </div>
