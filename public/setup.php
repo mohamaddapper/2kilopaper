@@ -143,6 +143,10 @@ try {
         @set_time_limit(300);
         $kernel->call('resumes:import-csv', ['--only-career' => true]);
         echo '<pre>' . htmlspecialchars($kernel->output()) . '</pre>';
+    } elseif ($action === 'import_resume_views') {
+        echo '<p><b>۴. ورود آمار بازدید رزومه‌ها (بدون تغییر سایر فیلدها):</b></p>';
+        $kernel->call('resumes:import-views');
+        echo '<pre>' . htmlspecialchars($kernel->output()) . '</pre>';
     } elseif ($action === 'seed') {
         echo '<p><b>۴. ورود اطلاعات دسته‌ها و استان/شهرها:</b></p>';
         $kernel->call('db:seed', ['--class' => 'CategorySeeder', '--force' => true]);
