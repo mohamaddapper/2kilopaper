@@ -99,7 +99,7 @@
  $rejectedCompany = $companies->where('status', 'rejected')->first();
  @endphp
         @if($rejectedCompany)
-          شرکت «{{ $rejectedCompany->name }}»: لوگو نامناسب است، لطفاً ویرایش کنید.
+          شرکت «{{ $rejectedCompany->name }}» نیاز به اصلاح دارد: {{ ($rejectedCompany->admin_note && !str_starts_with($rejectedCompany->admin_note, 'تغییرات کاربر:')) ? $rejectedCompany->admin_note : 'لطفاً اطلاعات را بررسی و ویرایش کنید.' }}
         @else
           شرکت «بسته‌بندی پارس»: لوگو نامناسب است، لطفاً ویرایش کنید.
         @endif
