@@ -928,13 +928,48 @@
 
       <!-- آمار بنرهای تبلیغاتی -->
       <div class="dash-table-card" style="padding:18px 20px">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
           <h3 style="margin:0;font-size:15.5px;font-weight:700;color:var(--text)">آمار بنرهای تبلیغاتی</h3>
-          <span style="padding:4px 10px;border-radius:999px;font-size:11.5px;background:#f1f5f9;color:#475569;font-weight:600">آماده اتصال به بنر</span>
+          @if($companyBanners->count() > 0)
+            <span style="padding:4px 10px;border-radius:999px;font-size:11.5px;background:#dcfce7;color:#166534;font-weight:600">{{ $companyBanners->count() }} بنر متصل</span>
+          @else
+            <span style="padding:4px 10px;border-radius:999px;font-size:11.5px;background:#f1f5f9;color:#475569;font-weight:600">بدون بنر فعال</span>
+          @endif
         </div>
-        <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.8">
-          در حال حاضر بنر تبلیغاتی فعالی برای شرکت شما ثبت نشده است. پس از ثبت بنر تبلیغاتی در سایت و اتصال به شرکت شما، آمار تعداد نمایش (Impression)، تعداد کلیک و نرخ کلیک (CTR) به‌صورت خودکار در این بخش نمایش داده خواهد شد.
-        </p>
+        @if($companyBanners->count() > 0)
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>بنر</th>
+                <th>جایگاه</th>
+                <th style="text-align:center">تعداد نمایش</th>
+                <th style="text-align:center">تعداد کلیک</th>
+                <th style="text-align:center">نرخ کلیک (CTR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach($companyBanners as $banner)
+                @php $ctr = $banner->views_count > 0 ? round(($banner->clicks_count / $banner->views_count) * 100, 2) : 0; @endphp
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:10px">
+                      <img src="{{ asset($banner->image) }}" alt="{{ $banner->title }}" style="width:68px;height:34px;object-fit:cover;border-radius:6px;border:1px solid var(--border)">
+                      <b>{{ $banner->title }}</b>
+                    </div>
+                  </td>
+                  <td>{{ \App\Models\Banner::POSITIONS[$banner->position] ?? $banner->position }}</td>
+                  <td style="text-align:center;font-weight:700">{{ number_format($banner->views_count) }}</td>
+                  <td style="text-align:center;font-weight:700;color:#0284c7">{{ number_format($banner->clicks_count) }}</td>
+                  <td style="text-align:center;font-weight:700;color:#16a34a">{{ $ctr }}٪</td>
+                </tr>
+              @endforeach
+            </tbody>
+          </table>
+        @else
+          <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.8">
+            در حال حاضر بنر تبلیغاتی فعالی برای شرکت شما ثبت نشده است. پس از ثبت بنر تبلیغاتی در سایت و اتصال به شرکت شما، آمار تعداد نمایش (Impression)، تعداد کلیک و نرخ کلیک (CTR) به‌صورت خودکار در این بخش نمایش داده خواهد شد.
+          </p>
+        @endif
       </div>
     </div>
 

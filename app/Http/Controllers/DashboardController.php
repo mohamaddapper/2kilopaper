@@ -132,7 +132,11 @@ class DashboardController extends Controller
             } catch (\Throwable $e) {}
         }
 
-        return view('dashboard.index', compact('companies', 'jobs', 'totalApplications', 'recentApplications', 'savedCompanies', 'ownerAnalytics', 'myResumes'));
+        $companyBanners = \App\Models\Banner::whereIn('company_id', $companies->pluck('id'))
+            ->latest('id')
+            ->get();
+
+        return view('dashboard.index', compact('companies', 'jobs', 'totalApplications', 'recentApplications', 'savedCompanies', 'ownerAnalytics', 'myResumes', 'companyBanners'));
     }
 
     public function toggleBookmark(Request $r, Company $company)

@@ -14,6 +14,7 @@
 @extends('layouts.app', ['title' => $pageTitle])
 
 @section('content')
+@include('partials.banner_slot', ['position' => 'companies_top', 'limit' => 2, 'cols' => 2, 'height' => '140px', 'margin' => '0 0 20px'])
 <!-- هدر بالای صفحه دایرکتوری -->
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:14px">
   <div>

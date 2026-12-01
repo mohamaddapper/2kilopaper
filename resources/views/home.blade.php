@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('hero')
+@include('partials.banner_slot', ['position' => 'home_slider', 'limit' => 5, 'cols' => 5, 'height' => '160px', 'margin' => '0 auto 16px'])
 <!-- اسلایدر بنرهای بالای صفحه اصلی (ارتفاع ۵۰۰ پیکسل با استایل ورق‌خور و نمایش بنرهای قبل و بعد) -->
 <section class="home-slider-section">
   
@@ -250,6 +251,8 @@
       <span>جستجو</span>
     </button>
   </form>
+
+  @include('partials.banner_slot', ['position' => 'home_below_search', 'limit' => 4, 'cols' => 4, 'height' => '120px', 'margin' => '18px 0'])
 
   <!-- برچسب‌ها و چیپ‌های جستجوی پرطرفدار صنعت -->
   <div class="search-chips-wrap">

@@ -1,0 +1,120 @@
+@extends('admin.layout')
+
+@section('title', 'مدیریت بنرهای تبلیغاتی')
+
+@section('content')
+<div class="admin-header">
+  <div>
+    <h1>{!! svg_icon('image', 22) !!} مدیریت بنرهای تبلیغاتی</h1>
+    <p>ثبت، مدیریت و اتصال بنرهای تبلیغاتی به شرکت‌ها و مشاهده آمار نمایش و کلیک</p>
+  </div>
+</div>
+
+<!-- فرم ثبت بنر جدید -->
+<div class="card" style="padding:20px;margin-bottom:24px;border-radius:12px">
+  <h3 style="margin:0 0 14px;font-size:15.5px;font-weight:700">+ افزودن بنر جدید</h3>
+  <form method="post" action="{{ route('admin.banners.store') }}" enctype="multipart/form-data">
+    @csrf
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">عنوان بنر <span style="color:red">*</span></label>
+        <input type="text" name="title" required placeholder="مثال: بنر صفحه اصلی شرکت حریر پیران" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+      </div>
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">جایگاه نمایش <span style="color:red">*</span></label>
+        <select name="position" required style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+          @foreach(\App\Models\Banner::POSITIONS as $key => $label)
+            <option value="{{ $key }}">{{ $label }}</option>
+          @endforeach
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">اتصال به شرکت (برای نمایش آمار در پنل شرکت)</label>
+        <select name="company_id" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+          <option value="">— بدون اتصال به شرکت —</option>
+          @foreach($companies as $c)
+            <option value="{{ $c->id }}">{{ $c->name }}</option>
+          @endforeach
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">لینک مقصد (اختیاری)</label>
+        <input type="url" name="target_url" placeholder="https://..." style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+      </div>
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">تصویر بنر <span style="color:red">*</span></label>
+        <input type="file" name="image" accept="image/*" required style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+      </div>
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">ترتیب نمایش</label>
+        <input type="number" name="sort_order" value="0" min="0" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+      </div>
+    </div>
+    <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
+        <input type="checkbox" name="is_active" value="1" checked> فعال باشد
+      </label>
+      <button type="submit" class="btn" style="background:var(--admin-primary);padding:9px 22px;font-family:inherit">ثبت بنر</button>
+    </div>
+  </form>
+</div>
+
+<!-- لیست بنرها -->
+<div class="card" style="overflow:hidden;border-radius:12px">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>تصویر</th>
+        <th>عنوان</th>
+        <th>جایگاه</th>
+        <th>شرکت متصل</th>
+        <th style="text-align:center">نمایش</th>
+        <th style="text-align:center">کلیک</th>
+        <th style="text-align:center">نرخ کلیک</th>
+        <th style="text-align:center">وضعیت</th>
+        <th style="text-align:left">عملیات</th>
+      </tr>
+    </thead>
+    <tbody>
+      @forelse($banners as $b)
+        @php $ctr = $b->views_count > 0 ? round(($b->clicks_count / $b->views_count) * 100, 2) : 0; @endphp
+        <tr>
+          <td>
+            <img src="{{ asset($b->image) }}" alt="{{ $b->title }}" style="width:90px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--border)">
+          </td>
+          <td>
+            <b>{{ $b->title }}</b>
+            @if($b->target_url)
+              <div style="font-size:11.5px;color:var(--muted);direction:ltr;text-align:right">{{ \Illuminate\Support\Str::limit($b->target_url, 38) }}</div>
+            @endif
+          </td>
+          <td><span class="badge" style="background:#eff6ff;color:#0369a1">{{ \App\Models\Banner::POSITIONS[$b->position] ?? $b->position }}</span></td>
+          <td>{{ $b->company?->name ?? '—' }}</td>
+          <td style="text-align:center;font-weight:700">{{ number_format($b->views_count) }}</td>
+          <td style="text-align:center;font-weight:700;color:#0284c7">{{ number_format($b->clicks_count) }}</td>
+          <td style="text-align:center;font-weight:700;color:#16a34a">{{ $ctr }}٪</td>
+          <td style="text-align:center">
+            <form method="post" action="{{ route('admin.banners.toggle', $b) }}" style="display:inline">
+              @csrf
+              <button type="submit" class="badge" style="border:none;cursor:pointer;background:{{ $b->is_active ? '#dcfce7' : '#fee2e2' }};color:{{ $b->is_active ? '#166534' : '#991b1b' }}">
+                {{ $b->is_active ? 'فعال' : 'غیرفعال' }}
+              </button>
+            </form>
+          </td>
+          <td style="text-align:left">
+            <form method="post" action="{{ route('admin.banners.destroy', $b) }}" onsubmit="return confirm('این بنر حذف شود؟')" style="display:inline">
+              @csrf
+              @method('DELETE')
+              <button type="submit" class="btn small" style="background:#ef4444;color:#fff">حذف</button>
+            </form>
+          </td>
+        </tr>
+      @empty
+        <tr>
+          <td colspan="9" style="text-align:center;padding:32px;color:var(--muted)">هنوز بنری ثبت نشده است.</td>
+        </tr>
+      @endforelse
+    </tbody>
+  </table>
+</div>
+@endsection

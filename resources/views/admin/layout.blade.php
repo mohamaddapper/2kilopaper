@@ -434,6 +434,9 @@
             @endif
           </a>
         @endif
+        <a href="{{ route('admin.banners.index') }}" class="{{ request()->routeIs('admin.banners.*') ? 'active' : '' }}">
+          <span class="nav-label">{!! svg_icon('image', 16) !!} بنرهای تبلیغاتی</span>
+        </a>
         @if($u->hasPermission('applications'))
           <a href="{{ route('admin.applications') }}" class="{{ request()->routeIs('admin.applications') ? 'active' : '' }}">
             <span class="nav-label">{!! svg_icon('users', 16) !!} رزومه‌های ارسالی</span>
