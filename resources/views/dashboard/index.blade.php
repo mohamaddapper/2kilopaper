@@ -411,19 +411,21 @@
                     @endif
                   </td>
                   <td style="text-align:left">
-                    <div style="display:inline-flex;gap:6px;align-items:center">
-                      <a href="{{ route('employer.jobs.applications', $job) }}" class="btn small" style="background:#0284c7;font-size:12px;padding:3px 10px">
-                        رزومه‌ها ({{ $job->applications->count() }})
-                      </a>
-                      <a href="{{ route('employer.jobs.edit', $job) }}" class="btn ghost small" style="font-size:12px;padding:3px 10px">ویرایش</a>
-                      <a href="{{ route('employer.jobs.create', ['copy_from' => $job->id]) }}" class="btn ghost small" style="font-size:12px;padding:3px 10px" title="ایجاد آگهی جدید با مشخصات این آگهی">کپی</a>
-                      <form method="post" action="{{ route('employer.jobs.toggle', $job) }}" style="display:inline">
-                        @csrf
-                        <button type="submit" class="btn ghost small" style="font-size:12px;padding:3px 8px" title="تغییر وضعیت فعال/متوقف">
-                          {{ $job->status === 'active' ? 'توقف' : 'فعال‌سازی' }}
-                        </button>
-                      </form>
-                    </div>
+                    <details style="position:relative;display:inline-block">
+                      <summary class="btn ghost small" style="list-style:none;cursor:pointer;padding:5px 9px;display:inline-flex;align-items:center" title="عملیات">
+                        {!! svg_icon('settings', 16) !!}
+                      </summary>
+                      <div style="position:absolute;left:0;top:100%;margin-top:4px;min-width:140px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.12);padding:6px;z-index:20;display:flex;flex-direction:column;gap:4px;text-align:right">
+                        <a href="{{ route('employer.jobs.edit', $job) }}" class="btn ghost small" style="font-size:12.5px;padding:6px 10px;border:none;justify-content:flex-start;width:100%">ویرایش</a>
+                        <a href="{{ route('employer.jobs.create', ['copy_from' => $job->id]) }}" class="btn ghost small" style="font-size:12.5px;padding:6px 10px;border:none;justify-content:flex-start;width:100%">کپی آگهی</a>
+                        <form method="post" action="{{ route('employer.jobs.toggle', $job) }}" style="margin:0">
+                          @csrf
+                          <button type="submit" class="btn ghost small" style="font-size:12.5px;padding:6px 10px;border:none;justify-content:flex-start;width:100%">
+                            {{ $job->status === 'active' ? 'توقف انتشار' : 'فعال‌سازی' }}
+                          </button>
+                        </form>
+                      </div>
+                    </details>
                   </td>
                 </tr>
               @endforeach
