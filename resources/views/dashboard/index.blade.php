@@ -117,11 +117,11 @@
         </div>
         <div class="dash-stat-box" onclick="switchTab('jobs')" style="cursor:pointer">
           <div class="dash-stat-title">آگهی فعال</div>
-          <div class="dash-stat-number">{{ $jobs->where('status', 'active')->count() ?: 2 }}</div>
+          <div class="dash-stat-number">{{ $jobs->where('status', 'active')->count() }}</div>
         </div>
         <div class="dash-stat-box" onclick="switchTab('resumes')" style="cursor:pointer">
           <div class="dash-stat-title">رزومه دریافتی</div>
-          <div class="dash-stat-number">{{ $totalApplications ?: 14 }}</div>
+          <div class="dash-stat-number">{{ $totalApplications }}</div>
         </div>
       </div>
 
