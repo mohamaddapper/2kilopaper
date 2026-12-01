@@ -196,7 +196,7 @@
 
         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;user-select:none">
           <input type="checkbox" name="benefits[has_insurance]" value="1" @checked(!empty($benefits['has_insurance']) || !$job->exists) style="width:18px;height:18px;accent-color:var(--primary);flex-shrink:0;cursor:pointer">
-          <span style="font-size:13.5px;font-weight:600;white-space:nowrap;color:#1e293b">{!! svg_icon('shield', 15) !!} بیمه تأمین اجتماعی</span>
+          <span style="font-size:13.5px;font-weight:600;white-space:nowrap;color:#1e293b">{!! svg_icon('shield', 15) !!} بیمه تامین اجتماعی</span>
         </label>
 
         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;user-select:none">

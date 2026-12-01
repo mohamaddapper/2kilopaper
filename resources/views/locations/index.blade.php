@@ -28,7 +28,7 @@
   <div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fff;border-radius:18px;padding:28px 30px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px">
     <div>
       <h1 style="margin:0 0 8px;font-size:24px;font-weight:900;color:#fff">
-        {!! svg_icon('map-pin', 15) !!} دسته‌بندی تأمین‌کنندگان و کارخانجات بر اساس استان
+        {!! svg_icon('map-pin', 15) !!} دسته‌بندی تامین‌کنندگان و کارخانجات بر اساس استان
       </h1>
       <p style="margin:0;font-size:14px;color:#cbd5e1;line-height:1.7;max-width:740px">
         انتخاب استان مورد نظر برای دسترسی سریع به <strong>{{ number_format($totalCompanies) }}</strong> کارخانه، فروشنده، واردکننده و چاپخانه فعال در سراسر ایران.

@@ -72,7 +72,7 @@
 
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border-radius:20px;background:{{ request('has_insurance') ? '#eff6ff' : '#f8fafc' }};border:1px solid {{ request('has_insurance') ? '#3b82f6' : '#e2e8f0' }};transition:all .15s;white-space:nowrap;user-select:none">
         <input type="checkbox" name="has_insurance" value="1" @checked(request('has_insurance')) onchange="this.form.submit()" style="accent-color:#0284c7;width:16px;height:16px;margin:0;cursor:pointer">
-        <span style="font-size:12.5px;font-weight:{{ request('has_insurance') ? '700' : '500' }};color:{{ request('has_insurance') ? '#0369a1' : '#475569' }};white-space:nowrap">بیمه تأمین اجتماعی</span>
+        <span style="font-size:12.5px;font-weight:{{ request('has_insurance') ? '700' : '500' }};color:{{ request('has_insurance') ? '#0369a1' : '#475569' }};white-space:nowrap">بیمه تامین اجتماعی</span>
       </label>
 
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border-radius:20px;background:{{ request('has_supplementary_insurance') ? '#f0fdf4' : '#f8fafc' }};border:1px solid {{ request('has_supplementary_insurance') ? '#22c55e' : '#e2e8f0' }};transition:all .15s;white-space:nowrap;user-select:none">
@@ -153,7 +153,7 @@
                     <span class="badge" style="background:#fef3c7;color:#92400e;font-size:12px">{!! svg_icon('bed', 15) !!} خوابگاه</span>
                   @endif
                   @if(!empty($job->benefits['has_insurance']))
-                    <span class="badge" style="background:#eff6ff;color:#0369a1;font-size:12px">بیمه تأمین اجتماعی</span>
+                    <span class="badge" style="background:#eff6ff;color:#0369a1;font-size:12px">بیمه تامین اجتماعی</span>
                   @endif
                   @if(!empty($job->benefits['has_supplementary_insurance']))
                     <span class="badge" style="background:#f0fdf4;color:#15803d;font-size:12px">بیمه تکمیلی</span>

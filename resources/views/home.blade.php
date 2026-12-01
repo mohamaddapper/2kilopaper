@@ -215,7 +215,7 @@
     <h2 class="search-title-text">دنبال چی می‌گردی؟</h2>
     <div class="search-title-line"></div>
   </div>
-  <p class="search-subtitle">جستجو در میان بیش از ۹۰۰ کارخانه، تولیدکننده و تأمین‌کننده فعال صنعت کارتن، چاپ و بسته‌بندی ایران</p>
+  <p class="search-subtitle">جستجو در میان بیش از ۹۰۰ کارخانه، تولیدکننده و تامین‌کننده فعال صنعت کارتن، چاپ و بسته‌بندی ایران</p>
 
   <form class="home-search-bar" action="{{ route('directory') }}" method="get">
     <div class="search-input-field">

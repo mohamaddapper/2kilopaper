@@ -133,7 +133,7 @@
           <a href="{{ route('locations.index') }}">{!! svg_icon('map-pin', 15) !!} دسته‌بندی بر اساس استان</a>
           <a href="{{ route('categories.role', ['role' => 'تولیدکننده']) }}">{!! svg_icon('factory', 15) !!} تولیدکنندگان</a>
           <a href="{{ route('categories.role', ['role' => 'واردکننده']) }}">{!! svg_icon('ship', 15) !!} واردکنندگان</a>
-          <a href="{{ route('categories.role', ['role' => 'فروشنده']) }}">{!! svg_icon('store', 15) !!} فروشندگان و تأمین‌کنندگان</a>
+          <a href="{{ route('categories.role', ['role' => 'فروشنده']) }}">{!! svg_icon('store', 15) !!} فروشندگان و تامین‌کنندگان</a>
           <a href="{{ route('categories.role', ['role' => 'چاپخانه']) }}">{!! svg_icon('printer', 15) !!} چاپخانه‌ها</a>
           <a href="{{ route('categories.role', ['role' => 'خدمات‌دهنده']) }}">{!! svg_icon('settings', 15) !!} خدمات‌دهندگان فنی</a>
         </div>

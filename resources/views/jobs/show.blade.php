@@ -153,7 +153,7 @@
             @if(!empty($job->benefits['has_insurance']))
               <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f8fafc;border-radius:8px;color:#334155;font-size:13.5px">
                 <span style="font-size:18px">{!! svg_icon('shield', 15) !!}</span>
-                <b>بیمه تأمین اجتماعی از روز اول</b>
+                <b>بیمه تامین اجتماعی</b>
               </div>
             @endif
 

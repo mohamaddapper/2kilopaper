@@ -750,7 +750,7 @@
  $serviceItems = [
  'نصب و راه‌اندازی خط ورق کارتن', 'نصب و راه‌اندازی خطوط کارتن‌سازی', 'نصب و راه‌اندازی ماشین چاپ و تبدیل',
  'تعمیرات اساسی مکانیک و هیدرولیک', 'اتوماسیون صنعتی و برق PLC', 'سنگ‌زنی سیلندر کروگیت و پرس',
- 'تأمین و تراش تیغه‌های اسلیتر و برش', 'قالب‌سازی لیزری و تخت'
+ 'تامین و تراش تیغه‌های اسلیتر و برش', 'قالب‌سازی لیزری و تخت'
  ];
  @endphp
           @foreach($serviceItems as $item)
@@ -1616,7 +1616,7 @@ function toggleTechSpecs() {
  titleEl.textContent = '۵. توانمندی‌های فنی و تولیدی';
  badgeEl.textContent = 'صنعتی';
  } else if (hasTrade) {
- titleEl.textContent = '۵. مشخصات بازرگانی و تأمین';
+ titleEl.textContent = '۵. مشخصات بازرگانی و تامین';
  badgeEl.textContent = 'بازرگانی';
  } else {
  titleEl.textContent = '۵. استانداردها و توانمندی‌های فنی';
@@ -1628,7 +1628,7 @@ function toggleTechSpecs() {
  labelCapacity.textContent = (hasPrint && !hasFactory) ? 'ظرفیت چاپ / تولید ماهانه' : 'ظرفیت تولید ماهانه';
  }
  if (labelGsm) {
- labelGsm.textContent = (!isSheetPaperFactory && isSheetPaperTrade) ? 'محدوده گراماژ قابل تأمین' : 'محدوده گراماژ تولید';
+ labelGsm.textContent = (!isSheetPaperFactory && isSheetPaperTrade) ? 'محدوده گراماژ قابل تامین' : 'محدوده گراماژ تولید';
  }
  if (labelCustom) {
  labelCustom.textContent = (isCustomService && !hasFactory && !hasPrint) ? 'امکان انجام سفارش اختصاصی' : 'امکان تولید اختصاصی / سفارشی';

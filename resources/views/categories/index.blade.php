@@ -1,5 +1,5 @@
 @extends('layouts.app', [
- 'title' => 'دسته‌بندی تأمین‌کنندگان و فعالان صنایع سلولزی، کارتن و چاپ',
+ 'title' => 'دسته‌بندی تامین‌کنندگان و فعالان صنایع سلولزی، کارتن و چاپ',
  'description' => 'مرجع دسته‌بندی تولیدکنندگان، واردکنندگان، فروشندگان، چاپخانه‌ها و خدمات‌دهندگان صنعت کاغذ، مقوا، کارتن و بسته‌بندی ایران.',
  'canonical' => route('categories.index'),
 ])
@@ -28,7 +28,7 @@
   <div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fff;border-radius:18px;padding:28px 30px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px">
     <div>
       <h1 style="margin:0 0 8px;font-size:24px;font-weight:900;color:#fff">
-        {!! svg_icon('folder', 15) !!} دسته‌بندی تأمین‌کنندگان بر اساس زمینه فعالیت
+        {!! svg_icon('folder', 15) !!} دسته‌بندی تامین‌کنندگان بر اساس زمینه فعالیت
       </h1>
       <p style="margin:0;font-size:14px;color:#cbd5e1;line-height:1.7;max-width:740px">
         دسترسی سریع به فهرست تخصصی <strong>{{ number_format($totalCompanies) }}</strong> کارخانه، واردکننده، فروشنده، چاپخانه و واحد خدماتی در صنعت کاغذ، مقوا و کارتن ایران.
