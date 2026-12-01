@@ -57,6 +57,9 @@
       <a href="javascript:void(0)" onclick="switchTab('alerts')" id="nav-alerts" class="dashboard-menu-link">
         <span>گوش‌به‌زنگ</span>
       </a>
+      <a href="javascript:void(0)" onclick="switchTab('analytics')" id="nav-analytics" class="dashboard-menu-link">
+        <span>آمار بازدید</span>
+      </a>
       <a href="javascript:void(0)" onclick="switchTab('subscription')" id="nav-subscription" class="dashboard-menu-link">
         <span>اشتراک و پرداخت</span>
       </a>
@@ -815,6 +818,105 @@
     </div>
 
     <!-- تب ۷: پیام‌ها و اعلان‌ها -->
+    <!-- تب آمار بازدید -->
+    <div id="tab-analytics" class="dashboard-tab-content" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px">{!! svg_icon('bar-chart', 18) !!} آمار بازدید و تعامل مشتریان</h2>
+          <span style="font-size:13px;color:var(--muted)">گزارش جامع بازدید صفحات شرکت، تعامل کاربران، آگهی‌های استخدام و بنرهای تبلیغاتی</span>
+        </div>
+      </div>
+
+      @if($ownerAnalytics)
+        <div class="dash-table-card" style="padding:18px 20px;margin-bottom:20px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+            <h3 style="margin:0;font-size:15.5px;font-weight:700;color:var(--text)">آمار بازدید صفحات شرکت</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px">
+              <span style="padding:5px 10px;border-radius:8px;background:#eff6ff;color:#0369a1;font-weight:700">امروز: {{ number_format($ownerAnalytics['views_today']) }}</span>
+              <span style="padding:5px 10px;border-radius:8px;background:#f0fdf4;color:#15803d;font-weight:700">۷ روز: {{ number_format($ownerAnalytics['views_7d']) }}</span>
+              <span style="padding:5px 10px;border-radius:8px;background:#fef3c7;color:#92400e;font-weight:700">۳۰ روز: {{ number_format($ownerAnalytics['views_30d']) }}</span>
+              <span style="padding:5px 10px;border-radius:8px;background:#f1f5f9;color:#334155;font-weight:700">کل بازدید: {{ number_format($companies->sum('views_count')) }}</span>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px" class="dash-lead-grid">
+            <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
+              <span style="font-size:12px;color:var(--muted);display:block">کلیک شماره تماس</span>
+              <b style="font-size:20px;color:#0284c7">{{ number_format($ownerAnalytics['phone_clicks']) }}</b>
+            </div>
+            <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
+              <span style="font-size:12px;color:var(--muted);display:block">کلیک واتساپ</span>
+              <b style="font-size:20px;color:#16a34a">{{ number_format($ownerAnalytics['whatsapp_clicks']) }}</b>
+            </div>
+            <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
+              <span style="font-size:12px;color:var(--muted);display:block">کلیک وب‌سایت</span>
+              <b style="font-size:20px;color:#6366f1">{{ number_format($ownerAnalytics['website_clicks']) }}</b>
+            </div>
+            <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
+              <span style="font-size:12px;color:var(--muted);display:block">ذخیره توسط کاربران</span>
+              <b style="font-size:20px;color:#d97706">{{ number_format($ownerAnalytics['bookmark_clicks']) }}</b>
+            </div>
+          </div>
+        </div>
+      @else
+        <div class="dash-table-card" style="padding:24px;text-align:center;color:var(--muted);margin-bottom:20px">
+          هنوز شرکتی برای نمایش آمار بازدید ثبت نکرده‌اید.
+        </div>
+      @endif
+
+      <!-- عملکرد آگهی‌های استخدام -->
+      @php
+        $totalJobViews = (int) $jobs->sum('views_count');
+        $conversionRate = $totalJobViews > 0 ? round(($totalApplications / $totalJobViews) * 100, 1) : 0;
+      @endphp
+      <div class="dash-table-card" style="padding:18px 20px;margin-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <h3 style="margin:0;font-size:15.5px;font-weight:700;color:var(--text)">عملکرد آگهی‌های استخدام</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px">
+            <span style="padding:5px 10px;border-radius:8px;background:#eff6ff;color:#0369a1;font-weight:700">بازدید کل آگهی‌ها: {{ number_format($totalJobViews) }}</span>
+            <span style="padding:5px 10px;border-radius:8px;background:#f0fdf4;color:#15803d;font-weight:700">رزومه دریافتی: {{ number_format($totalApplications) }}</span>
+            <span style="padding:5px 10px;border-radius:8px;background:#faf5ff;color:#7e22ce;font-weight:700">نرخ تبدیل: {{ $conversionRate }}٪</span>
+          </div>
+        </div>
+
+        @if($jobs->count() > 0)
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>عنوان آگهی</th>
+                <th style="text-align:center">بازدید</th>
+                <th style="text-align:center">رزومه دریافتی</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach($jobs as $job)
+                <tr>
+                  <td>
+                    <a href="{{ route('jobs.show', $job) }}" target="_blank" style="font-weight:600;color:var(--text);text-decoration:none">{{ $job->title }}</a>
+                  </td>
+                  <td style="text-align:center;font-weight:700;color:#0284c7">{{ number_format((int) $job->views_count) }}</td>
+                  <td style="text-align:center;font-weight:700;color:#16a34a">{{ number_format((int) ($job->applications_count ?? $job->applications()->count())) }}</td>
+                </tr>
+              @endforeach
+            </tbody>
+          </table>
+        @else
+          <p style="margin:0;font-size:13px;color:var(--muted)">هنوز آگهی استخدامی ثبت نکرده‌اید.</p>
+        @endif
+      </div>
+
+      <!-- آمار بنرهای تبلیغاتی -->
+      <div class="dash-table-card" style="padding:18px 20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+          <h3 style="margin:0;font-size:15.5px;font-weight:700;color:var(--text)">آمار بنرهای تبلیغاتی</h3>
+          <span style="padding:4px 10px;border-radius:999px;font-size:11.5px;background:#f1f5f9;color:#475569;font-weight:600">آماده اتصال به بنر</span>
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.8">
+          در حال حاضر بنر تبلیغاتی فعالی برای شرکت شما ثبت نشده است. پس از ثبت بنر تبلیغاتی در سایت و اتصال به شرکت شما، آمار تعداد نمایش (Impression)، تعداد کلیک و نرخ کلیک (CTR) به‌صورت خودکار در این بخش نمایش داده خواهد شد.
+        </p>
+      </div>
+    </div>
+
     <div id="tab-messages" class="dashboard-tab-content" style="display:none">
       <h2 style="margin:0 0 16px;font-size:18px">پیام‌ها و اعلان‌ها</h2>
       <div class="dash-table-card" style="padding:20px">
