@@ -52,12 +52,13 @@
             </div>
           </div>
 
+          @php($isJobOwner = auth()->check() && auth()->id() === $job->user_id)
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             @if($job->contact_type === 'phone')
               <a href="#direct_contact_section" class="btn" style="height:40px;padding:0 18px;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">
                 اطلاعات تماس کارفرما
               </a>
-            @else
+            @elseif(!$isJobOwner)
               <a href="#apply_section" class="btn" style="height:40px;padding:0 18px;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">
                 ارسال رزومه و درخواست
               </a>

@@ -58,7 +58,7 @@
             <!-- تغییر وضعیت رزومه -->
             <div style="display:flex;align-items:center;gap:8px">
               <span style="font-size:12.5px;color:var(--muted)">تغییر وضعیت:</span>
-              <select onchange="updateAppStatus({{ $app->id }}, this.value)" style="padding:6px 12px;font-size:12.5px;border-radius:6px">
+              <select onchange="updateAppStatus({{ $app->id }}, this.value)" style="padding:6px 12px;font-size:12.5px;font-family:inherit;border-radius:6px">
                 <option value="new" @selected($app->status == 'new')>جدید (بررسی‌نشده)</option>
                 <option value="reviewed" @selected($app->status == 'reviewed')>در حال بررسی</option>
                 <option value="interview" @selected($app->status == 'interview')>دعوت به مصاحبه</option>
@@ -103,9 +103,9 @@
           @endif
 
           <!-- یادداشت محرمانه کارفرما -->
-          <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
-            <input type="text" id="note_input_{{ $app->id }}" value="{{ $app->employer_note }}" placeholder="یادداشت محرمانه کارفرما (مثال: پنجشنبه ساعت ۱۰ صبح مصاحبه حضوری)..." style="flex:1;padding:7px 12px;font-size:12.5px;border:1px solid var(--border);border-radius:6px">
-            <button type="button" onclick="saveAppNote({{ $app->id }})" class="btn ghost small" style="padding:6px 14px;font-size:12px">ذخیره یادداشت</button>
+          <div style="display:flex;gap:8px;align-items:stretch;margin-top:12px">
+            <input type="text" id="note_input_{{ $app->id }}" value="{{ $app->employer_note }}" placeholder="یادداشت محرمانه کارفرما (مثال: پنجشنبه ساعت ۱۰ صبح مصاحبه حضوری)..." style="flex:1;height:42px;padding:0 14px;font-size:13.5px;font-family:inherit;border:1px solid var(--border);border-radius:8px;box-sizing:border-box">
+            <button type="button" onclick="saveAppNote({{ $app->id }})" class="btn ghost small" style="height:42px;padding:0 18px;font-size:13px;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box">ذخیره یادداشت</button>
           </div>
         </div>
       @endforeach
