@@ -273,15 +273,6 @@
           <label>عنوان شغلی / تخصص اصلی <span style="color:red">*</span></label>
           <input name="job_title" value="{{ old('job_title', $resume->job_title) }}" required placeholder="مثال: اپراتور خط ورق‌سازی ۵ لایه / کارشناس فروش کارتن">
         </div>
-        <div class="field">
-          <label>دسته‌بندی تخصصی</label>
-          <select name="specialty">
-            <option value="">انتخاب کنید...</option>
-            @foreach(\App\Models\Resume::SPECIALTIES as $sp)
-              <option value="{{ $sp }}" @selected(old('specialty', $resume->specialty) == $sp)>{{ $sp }}</option>
-            @endforeach
-          </select>
-        </div>
       </div>
 
       <div class="form-row" style="margin-top:12px">
