@@ -335,11 +335,15 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px">
           <div>
             <label style="font-weight:700;font-size:13px;display:block;margin-bottom:6px;color:#0f172a">وضعیت انتشار در دایرکتوری</label>
-            <select name="status" style="width:100%;padding:9px;border:1px solid #94a3b8;border-radius:8px;background:#fff;font-family:inherit">
+            <select name="status" id="admin_company_status" onchange="document.getElementById('admin_note_reject_box').style.display = this.value === 'rejected' ? 'block' : 'none';" style="width:100%;padding:9px;border:1px solid #94a3b8;border-radius:8px;background:#fff;font-family:inherit">
               <option value="approved" @selected(old('status', $company->status) === 'approved')> تأیید و منتشرشده</option>
               <option value="pending" @selected(old('status', $company->status) === 'pending')> در انتظار بررسی</option>
               <option value="rejected" @selected(old('status', $company->status) === 'rejected')> معلق / رد شده</option>
             </select>
+            <div id="admin_note_reject_box" style="margin-top:10px;{{ old('status', $company->status) === 'rejected' ? '' : 'display:none;' }}">
+              <label style="display:block;margin-bottom:5px;font-size:12.5px;color:#b91c1c;font-weight:700">علت رد / موارد نیازمند اصلاح (نمایش در میز کار کاربر)</label>
+              <input name="admin_note" value="{{ old('admin_note', (!str_starts_with((string)$company->admin_note, 'تغییرات کاربر:') ? $company->admin_note : '')) }}" placeholder="مثال: لطفاً لوگو را با کیفیت بالاتر آپلود کنید" style="width:100%;padding:8px 10px;border:1px solid #fca5a5;border-radius:8px;background:#fff">
+            </div>
           </div>
 
           <div>

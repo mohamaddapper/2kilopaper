@@ -320,7 +320,14 @@ class DashboardController extends Controller
         }
 
         $company->fill($data);
-        if (!$r->user()->isAdmin()) {
+        if ($r->user()->isAdmin()) {
+            if ($r->has('admin_note')) {
+                $company->admin_note = trim((string) $r->input('admin_note')) ?: null;
+            }
+            if ($company->status === 'approved' && str_starts_with((string) $company->admin_note, 'تغییرات کاربر:')) {
+                $company->admin_note = null;
+            }
+        } else {
             $diff = \App\Support\ChangeSummary::build($company, [
                 'name' => 'نام شرکت',
                 'phone' => 'تلفن',
