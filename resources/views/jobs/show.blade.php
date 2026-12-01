@@ -231,7 +231,7 @@
       @endif
 
       <!-- فرم ارسال رزومه و درخواست همکاری -->
-      @if($job->contact_type !== 'phone')
+      @if($job->contact_type !== 'phone' && !$isJobOwner)
       <div id="apply_section" class="card" style="padding:24px;border-radius:12px;background:#fff;border:2px solid var(--primary)">
         <h3 style="margin:0 0 8px;font-size:18px;color:var(--text)">{!! svg_icon('mail', 15) !!} فرم ارسال رزومه و درخواست همکاری</h3>
         <p style="margin:0 0 20px;color:var(--muted);font-size:13.5px">رزومه و اطلاعات شما مستقیماً در پنل مدیریت این شرکت قرار خواهد گرفت.</p>
