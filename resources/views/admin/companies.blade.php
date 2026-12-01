@@ -60,7 +60,7 @@
         {{ $tLabel }}
       </a>
     @endforeach
-    @foreach(['active' => 'اشتراک فعال', '12m' => 'اشتراک ۱ ساله', '6m' => 'اشتراک ۶ ماهه', '3m' => 'اشتراک ۳ ماهه', 'none' => 'بدون اشتراک'] as $sKey => $sLabel)
+    @foreach(['any' => 'اشتراک فعال', '12m' => 'اشتراک ۱ ساله', '6m' => 'اشتراک ۶ ماهه', '3m' => 'اشتراک ۳ ماهه', 'none' => 'بدون اشتراک'] as $sKey => $sLabel)
       <a href="{{ route('admin.companies', array_filter(['status' => $curStatus !== 'all' ? $curStatus : null, 'tier' => $curTier !== 'all' ? $curTier : null, 'subscription' => $sKey])) }}"
          style="text-decoration:none;padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid {{ $curSub === $sKey ? '#0284c7' : '#cbd5e1' }};background:{{ $curSub === $sKey ? '#eff6ff' : '#fff' }};color:{{ $curSub === $sKey ? '#0369a1' : '#475569' }}">
         {{ $sLabel }}
