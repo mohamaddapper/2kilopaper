@@ -78,10 +78,12 @@
           <b style="color:var(--text)">{{ $resume->education_level }}{{ $resume->field_of_study ? ' · ' . $resume->field_of_study : '' }}</b>
         </div>
       @endif
-      <div>
-        <span style="color:var(--muted);display:block;font-size:11.5px">سابقه کار مرتبط</span>
-        <b style="color:var(--text)">{{ $resume->experience_years > 0 ? $faDigits($resume->experience_years) . ' سال' : 'تازه‌کار / زیر ۱ سال' }}</b>
-      </div>
+      @if($resume->experience_years > 0)
+        <div>
+          <span style="color:var(--muted);display:block;font-size:11.5px">سابقه کار مرتبط</span>
+          <b style="color:var(--text)">{{ $faDigits($resume->experience_years) }} سال</b>
+        </div>
+      @endif
       <div>
         <span style="color:var(--muted);display:block;font-size:11.5px">نوع همکاری</span>
         <b style="color:var(--text)">{{ $resume->workTypeLabel() }}{{ $resume->attendance_type ? ' (' . $resume->attendance_type . ')' : '' }}</b>
