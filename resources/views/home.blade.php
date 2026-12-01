@@ -15,6 +15,37 @@
   <!-- کادر تمام‌عرض اسلایدر -->
   <div class="home-slider-wrapper" id="homeSliderWrapper">
     <div class="home-slider-track" id="homeSliderTrack">
+      @php
+        $homeSliderBanners = \App\Models\Banner::active()
+          ->where('position', 'home_slider')
+          ->orderBy('sort_order')
+          ->latest('id')
+          ->limit(5)
+          ->get();
+        if ($homeSliderBanners->isNotEmpty()) {
+          \App\Models\Banner::whereIn('id', $homeSliderBanners->pluck('id'))->increment('views_count');
+        }
+      @endphp
+      @if($homeSliderBanners->isNotEmpty())
+        @php $lastSlide = $homeSliderBanners->last(); $firstSlide = $homeSliderBanners->first(); @endphp
+        <div class="home-slider-item" data-clone="{{ $homeSliderBanners->count() }}">
+          <a href="{{ route('banners.click', $lastSlide) }}" target="_blank" rel="noopener" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
+            <img src="{{ asset($lastSlide->image) }}" alt="{{ $lastSlide->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+          </a>
+        </div>
+        @foreach($homeSliderBanners as $banner)
+          <div class="home-slider-item">
+            <a href="{{ route('banners.click', $banner) }}" target="_blank" rel="noopener" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
+              <img src="{{ asset($banner->image) }}" alt="{{ $banner->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            </a>
+          </div>
+        @endforeach
+        <div class="home-slider-item" data-clone="1">
+          <a href="{{ route('banners.click', $firstSlide) }}" target="_blank" rel="noopener" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
+            <img src="{{ asset($firstSlide->image) }}" alt="{{ $firstSlide->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+          </a>
+        </div>
+      @else
 
       <!-- آیتم ۰: کلون اسلاید ۵ (جهت چرخش بی‌نهایت بدون پرش) -->
       <div class="home-slider-item" data-clone="5">
@@ -190,6 +221,7 @@
           </div>
         </div>
       </div>
+      @endif
 
     </div>
   </div>

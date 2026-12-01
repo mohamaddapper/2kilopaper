@@ -101,7 +101,8 @@
               </button>
             </form>
           </td>
-          <td style="text-align:left">
+          <td style="text-align:left;white-space:nowrap">
+            <button type="button" class="btn small" style="background:#0284c7;color:#fff;margin-left:4px" onclick='openEditBanner(@json($b))'>ویرایش</button>
             <form method="post" action="{{ route('admin.banners.destroy', $b) }}" onsubmit="return confirm('این بنر حذف شود؟')" style="display:inline">
               @csrf
               @method('DELETE')
@@ -117,4 +118,78 @@
     </tbody>
   </table>
 </div>
+
+<!-- مودال ویرایش بنر -->
+<div id="editBannerModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:9999;align-items:center;justify-content:center;padding:16px">
+  <div class="card" style="width:100%;max-width:560px;padding:22px;border-radius:14px;background:#fff;position:relative">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="margin:0;font-size:16px;font-weight:700">ویرایش بنر</h3>
+      <button type="button" onclick="closeEditBanner()" style="border:none;background:none;font-size:20px;cursor:pointer;color:var(--muted)">×</button>
+    </div>
+    <form id="editBannerForm" method="post" enctype="multipart/form-data">
+      @csrf
+      @method('PUT')
+      <div style="display:grid;gap:12px">
+        <div>
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">عنوان بنر</label>
+          <input type="text" name="title" id="eb_title" required style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">جایگاه نمایش</label>
+          <select name="position" id="eb_position" required style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+            @foreach(\App\Models\Banner::POSITIONS as $key => $label)
+              <option value="{{ $key }}">{{ $label }}</option>
+            @endforeach
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">اتصال به شرکت</label>
+          <select name="company_id" id="eb_company_id" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+            <option value="">— بدون اتصال به شرکت —</option>
+            @foreach($companies as $c)
+              <option value="{{ $c->id }}">{{ $c->name }}</option>
+            @endforeach
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">لینک مقصد</label>
+          <input type="url" name="target_url" id="eb_target_url" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">ترتیب نمایش</label>
+            <input type="number" name="sort_order" id="eb_sort_order" min="0" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+          </div>
+          <div>
+            <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">تصویر جدید (اختیاری)</label>
+            <input type="file" name="image" accept="image/*" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+          </div>
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
+          <input type="checkbox" name="is_active" id="eb_is_active" value="1"> فعال باشد
+        </label>
+      </div>
+      <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" onclick="closeEditBanner()" class="btn ghost small" style="font-family:inherit">انصراف</button>
+        <button type="submit" class="btn" style="background:var(--admin-primary);padding:8px 20px;font-family:inherit">ذخیره تغییرات</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function openEditBanner(b) {
+  document.getElementById('editBannerForm').action = '/admin/banners/' + b.id;
+  document.getElementById('eb_title').value = b.title || '';
+  document.getElementById('eb_position').value = b.position || 'home_slider';
+  document.getElementById('eb_company_id').value = b.company_id || '';
+  document.getElementById('eb_target_url').value = b.target_url || '';
+  document.getElementById('eb_sort_order').value = b.sort_order ?? 0;
+  document.getElementById('eb_is_active').checked = !!b.is_active;
+  document.getElementById('editBannerModal').style.display = 'flex';
+}
+function closeEditBanner() {
+  document.getElementById('editBannerModal').style.display = 'none';
+}
+</script>
 @endsection

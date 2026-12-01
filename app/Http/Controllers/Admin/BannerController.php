@@ -51,6 +51,46 @@ class BannerController extends Controller
         return back()->with('success', 'بنر تبلیغاتی با موفقیت ثبت شد.');
     }
 
+    public function update(Request $request, Banner $banner)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:191',
+            'position' => 'required|in:' . implode(',', array_keys(Banner::POSITIONS)),
+            'company_id' => 'nullable|exists:companies,id',
+            'target_url' => 'nullable|url|max:500',
+            'sort_order' => 'nullable|integer|min:0',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:4096',
+            'is_active' => 'nullable|boolean',
+        ]);
+
+        $data = [
+            'title' => $validated['title'],
+            'position' => $validated['position'],
+            'company_id' => $validated['company_id'] ?? null,
+            'target_url' => $validated['target_url'] ?? null,
+            'sort_order' => (int) ($validated['sort_order'] ?? 0),
+            'is_active' => $request->boolean('is_active'),
+        ];
+
+        if ($request->hasFile('image')) {
+            if ($banner->image && file_exists(public_path($banner->image))) {
+                @unlink(public_path($banner->image));
+            }
+            $file = $request->file('image');
+            $fileName = time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
+            $dest = public_path('uploads/banners');
+            if (!file_exists($dest)) {
+                mkdir($dest, 0755, true);
+            }
+            $file->move($dest, $fileName);
+            $data['image'] = 'uploads/banners/' . $fileName;
+        }
+
+        $banner->update($data);
+
+        return back()->with('success', 'بنر با موفقیت ویرایش شد.');
+    }
+
     public function toggle(Banner $banner)
     {
         $banner->update(['is_active' => !$banner->is_active]);
