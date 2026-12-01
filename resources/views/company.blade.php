@@ -46,6 +46,26 @@
 
   <!-- بنرهای تبلیغاتی بالای صفحه (تنها برای شرکت‌های عادی / بدون اشتراک فعال نمایش داده می‌شود) -->
   @if(!$company->hasActiveBenefits())
+    @php
+      $companyTopBanners = \App\Models\Banner::active()
+        ->where('position', 'companies_top')
+        ->orderBy('sort_order')
+        ->latest('id')
+        ->limit(2)
+        ->get();
+      if ($companyTopBanners->isNotEmpty()) {
+        \App\Models\Banner::whereIn('id', $companyTopBanners->pluck('id'))->increment('views_count');
+      }
+    @endphp
+    @if($companyTopBanners->isNotEmpty())
+      <div class="company-ad-banners" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:14px;margin-bottom:20px">
+        @foreach($companyTopBanners as $banner)
+          <a href="{{ route('banners.click', $banner) }}" target="_blank" rel="noopener" title="{{ $banner->title }}" style="display:block;border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,0.05)">
+            <img src="{{ asset($banner->image) }}" alt="{{ $banner->title }}" style="width:100%;height:96px;object-fit:cover;display:block">
+          </a>
+        @endforeach
+      </div>
+    @else
     <div class="company-ad-banners" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:14px;margin-bottom:20px">
       <!-- بنر راست: ارتقای صفحه و حذف تبلیغات -->
       <a href="{{ route('subscription.fee') }}" class="ad-banner-box" style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;background:linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);border:1.5px dashed #f59e0b;border-radius:12px;text-decoration:none;transition:all 0.2s ease;box-shadow:0 1px 3px rgba(0,0,0,0.03)">
@@ -75,6 +95,7 @@
         <span class="btn small" style="background:#0284c7;color:#fff;font-size:11.5px;padding:6px 12px;border-radius:6px;font-weight:700;white-space:nowrap;margin-right:8px">سفارش تبلیغات</span>
       </a>
     </div>
+    @endif
   @endif
 
   <style>

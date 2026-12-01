@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('hero')
-@include('partials.banner_slot', ['position' => 'home_slider', 'limit' => 5, 'cols' => 5, 'height' => '160px', 'margin' => '0 auto 16px'])
 <!-- اسلایدر بنرهای بالای صفحه اصلی (ارتفاع ۵۰۰ پیکسل با استایل ورق‌خور و نمایش بنرهای قبل و بعد) -->
 <section class="home-slider-section">
   
@@ -252,8 +251,6 @@
     </button>
   </form>
 
-  @include('partials.banner_slot', ['position' => 'home_below_search', 'limit' => 4, 'cols' => 4, 'height' => '120px', 'margin' => '18px 0'])
-
   <!-- برچسب‌ها و چیپ‌های جستجوی پرطرفدار صنعت -->
   <div class="search-chips-wrap">
     <span class="search-chips-label">جستجوهای پرطرفدار:</span>
@@ -271,6 +268,26 @@
 
 <!-- ۳. بخش ۴ بنر تبلیغاتی هم‌سطح (مشابه بنرهای ۴ گانه صفحه اصلی ۲ کیلو کاغذ) -->
 <section class="home-section">
+  @php
+    $homeBelowBanners = \App\Models\Banner::active()
+      ->where('position', 'home_below_search')
+      ->orderBy('sort_order')
+      ->latest('id')
+      ->limit(4)
+      ->get();
+    if ($homeBelowBanners->isNotEmpty()) {
+      \App\Models\Banner::whereIn('id', $homeBelowBanners->pluck('id'))->increment('views_count');
+    }
+  @endphp
+  @if($homeBelowBanners->isNotEmpty())
+    <div class="triple-banners-grid">
+      @foreach($homeBelowBanners as $banner)
+        <a href="{{ route('banners.click', $banner) }}" target="_blank" rel="noopener" title="{{ $banner->title }}" style="display:block;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 12px rgba(15,23,42,0.06)">
+          <img src="{{ asset($banner->image) }}" alt="{{ $banner->title }}" style="width:100%;height:190px;object-fit:cover;display:block">
+        </a>
+      @endforeach
+    </div>
+  @else
   <div class="triple-banners-grid">
     
     <!-- بنر ۱: نگین کوثر پارس -->
@@ -326,6 +343,7 @@
     </div>
 
   </div>
+  @endif
 </section>
 
 <!-- ۴. بخش شرکت‌های ویژه -->
@@ -494,6 +512,7 @@
     </div>
 
   </div>
+  @endif
 </section>
 
   @foreach(($homeCarousels ?? []) as $hc)
@@ -619,6 +638,7 @@
     </div>
 
   </div>
+  @endif
 </section>
 
 <!-- ۸. بخش ۱۲ قطب صنعتی برتر کشور (تفکیک جغرافیایی کارخانجات) -->
@@ -686,6 +706,7 @@
     </div>
 
   </div>
+  @endif
 </section>
 
 <!-- ۱۰. کادر فراخوان نصب اپلیکیشن و کانال تلگرام ۲ کیلو کاغذ -->
