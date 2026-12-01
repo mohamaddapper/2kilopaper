@@ -2026,7 +2026,7 @@ document.addEventListener('DOMContentLoaded', function () {
  const mobileRatio = isSmallMobile ? 0.88 : 0.86;
  slideW = Math.floor(wrapperW * mobileRatio);
  // نسبت ۱:۱ مربعی ۱۰۸۰ در ۱۰۸۰ در گوشی متناسب با عرض
- slideH = slideW;
+ slideH = Math.round(slideW * (500 / 1320));
  } else {
  // در دسکتاپ: اندازه بنر اسلایدی از عرض باکس اصلی سایت بیشتر نشود و دقیقاً با آن یکی باشد
  const mainContainer = document.querySelector('main.container');
@@ -2040,7 +2040,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
  // عرض بنر اسلایدی از عرض باکس اصلی فراتر نرود و با آن تراز باشد
  slideW = Math.min(maxSiteBoxW, Math.floor(wrapperW * 0.86));
- slideH = 450;
+ slideH = Math.round(slideW * (500 / 1320));
  }
 
  return { wrapperW, slideW, slideH, gap, isMobile };
