@@ -426,16 +426,24 @@
           </a>
         @endif
         @if($u->hasPermission('jobs'))
+          @php $pendingJobsCount = \App\Models\JobPosting::where('status', 'pending')->count(); @endphp
           <a href="{{ route('admin.jobs') }}" class="{{ request()->routeIs('admin.jobs') ? 'active' : '' }}">
             <span class="nav-label">{!! svg_icon('briefcase', 16) !!} آگهی‌های شغلی</span>
+            @if($pendingJobsCount > 0)
+              <span class="admin-nav-badge">{{ $pendingJobsCount }}</span>
+            @endif
           </a>
         @endif
         @if($u->hasPermission('applications'))
           <a href="{{ route('admin.applications') }}" class="{{ request()->routeIs('admin.applications') ? 'active' : '' }}">
             <span class="nav-label">{!! svg_icon('users', 16) !!} رزومه‌های ارسالی</span>
           </a>
+          @php $pendingResumesCount = \App\Models\Resume::where('status', 'pending')->count(); @endphp
           <a href="{{ route('admin.resumes') }}" class="{{ request()->routeIs('admin.resumes*') ? 'active' : '' }}">
             <span class="nav-label">{!! svg_icon('user', 16) !!} بانک کارجویان</span>
+            @if($pendingResumesCount > 0)
+              <span class="admin-nav-badge">{{ $pendingResumesCount }}</span>
+            @endif
           </a>
         @endif
 

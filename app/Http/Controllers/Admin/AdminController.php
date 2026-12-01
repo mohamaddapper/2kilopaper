@@ -411,17 +411,37 @@ class AdminController extends Controller
         return view('admin.resumes', compact('resumes'));
     }
 
+    public function approveJob(JobPosting $job)
+    {
+        $job->status = 'active';
+        $job->admin_note = null;
+        $job->save();
+        AdminLog::record('job.approve', "تأیید آگهی «{$job->title}»", 'job', $job->id);
+        return back()->with('ok', "آگهی «{$job->title}» تأیید و منتشر شد.");
+    }
+
+    public function rejectJob(Request $r, JobPosting $job)
+    {
+        $job->status = 'rejected';
+        $job->admin_note = trim((string) $r->input('admin_note')) ?: null;
+        $job->save();
+        AdminLog::record('job.reject', "رد آگهی «{$job->title}»", 'job', $job->id);
+        return back()->with('ok', "آگهی «{$job->title}» رد شد.");
+    }
+
     public function approveResume(Resume $resume)
     {
         $resume->status = 'approved';
+        $resume->admin_note = null;
         $resume->save();
         AdminLog::record('resume.approve', "تأیید رزومه «{$resume->job_title}» ({$resume->full_name})", 'resume', $resume->id);
         return back()->with('ok', "رزومه «{$resume->full_name}» تأیید و منتشر شد.");
     }
 
-    public function rejectResume(Resume $resume)
+    public function rejectResume(Request $r, Resume $resume)
     {
         $resume->status = 'rejected';
+        $resume->admin_note = trim((string) $r->input('admin_note')) ?: null;
         $resume->save();
         AdminLog::record('resume.reject', "رد رزومه «{$resume->job_title}» ({$resume->full_name})", 'resume', $resume->id);
         return back()->with('ok', "رزومه «{$resume->full_name}» رد شد.");

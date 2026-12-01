@@ -127,6 +127,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 
     Route::middleware('admin:applications')->group(function () {
         Route::get('/resumes', [\App\Http\Controllers\Admin\AdminController::class, 'resumes'])->name('resumes');
+        Route::post('/jobs/{job}/approve', [\App\Http\Controllers\Admin\AdminController::class, 'approveJob'])->name('jobs.approve');
+        Route::post('/jobs/{job}/reject', [\App\Http\Controllers\Admin\AdminController::class, 'rejectJob'])->name('jobs.reject');
         Route::post('/resumes/{resume}/approve', [\App\Http\Controllers\Admin\AdminController::class, 'approveResume'])->name('resumes.approve');
         Route::post('/resumes/{resume}/reject', [\App\Http\Controllers\Admin\AdminController::class, 'rejectResume'])->name('resumes.reject');
         Route::delete('/resumes/{resume}', [\App\Http\Controllers\Admin\AdminController::class, 'destroyResume'])->name('resumes.destroy');

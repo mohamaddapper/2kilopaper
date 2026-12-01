@@ -113,6 +113,23 @@
                   {!! svg_icon('settings', 16) !!}
                 </button>
                 <div class="gear-dropdown-menu">
+                  @if($j->status !== 'active')
+                    <form method="post" action="{{ route('admin.jobs.approve', $j) }}" style="margin:0">
+                      @csrf
+                      <button type="submit" class="gear-dropdown-item" style="color:#16a34a">
+                        {!! svg_icon('check', 14) !!} تأیید و انتشار
+                      </button>
+                    </form>
+                  @endif
+                  @if($j->status !== 'rejected')
+                    <form method="post" action="{{ route('admin.jobs.reject', $j) }}" style="margin:0" onsubmit="var n = prompt('علت رد / موارد نیازمند اصلاح (اختیاری):'); if (n === null) return false; this.querySelector('input[name=admin_note]').value = n;">
+                      @csrf
+                      <input type="hidden" name="admin_note" value="">
+                      <button type="submit" class="gear-dropdown-item" style="color:#d97706">
+                        {!! svg_icon('x', 14) !!} رد / نیاز به اصلاح
+                      </button>
+                    </form>
+                  @endif
                   <a href="{{ route('employer.jobs.edit', $j) }}" target="_blank" class="gear-dropdown-item">
                     {!! svg_icon('edit', 14) !!} ویرایش
                   </a>

@@ -83,7 +83,7 @@ class EmployerJobController extends Controller
         $validated = $this->validateJob($request);
         $validated['user_id'] = auth()->id();
         $validated['slug'] = JobPosting::makeSlug($validated['title']);
-        $validated['status'] = 'active';
+        $validated['status'] = auth()->user()->isAdmin() ? 'active' : 'pending';
         $validated['expires_at'] = now()->addDays(30);
 
         // Process Benefits checkbox array
@@ -117,7 +117,11 @@ class EmployerJobController extends Controller
                 ->with('ok', 'آگهی «' . $created->title . '» منتشر شد! مشخصات قبلی آماده است؛ عنوان شغلی بعدی را وارد کنید.');
         }
 
-        return redirect()->to(route('dashboard') . '#jobs')->with('ok', 'آگهی استخدام با موفقیت ثبت و منتشر گردید.');
+        $msg = $validated['status'] === 'active'
+            ? 'آگهی استخدام با موفقیت ثبت و منتشر گردید.'
+            : 'آگهی استخدام ثبت شد و پس از بررسی و تایید منتشر خواهد شد.';
+
+        return redirect()->to(route('dashboard') . '#jobs')->with('ok', $msg);
     }
 
     public function edit(JobPosting $job)
