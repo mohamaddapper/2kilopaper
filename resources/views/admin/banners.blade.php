@@ -60,7 +60,7 @@
 </div>
 
 <!-- لیست بنرها -->
-<div class="card" style="overflow:hidden;border-radius:12px">
+<div class="card" style="overflow:visible;border-radius:12px">
   <table class="admin-table">
     <thead>
       <tr>
@@ -96,18 +96,23 @@
           <td style="text-align:center">
             <form method="post" action="{{ route('admin.banners.toggle', $b) }}" style="display:inline">
               @csrf
-              <button type="submit" class="badge" style="border:none;cursor:pointer;background:{{ $b->is_active ? '#dcfce7' : '#fee2e2' }};color:{{ $b->is_active ? '#166534' : '#991b1b' }}">
+              <button type="submit" class="badge" style="border:none;cursor:pointer;font-family:inherit;background:{{ $b->is_active ? '#dcfce7' : '#fee2e2' }};color:{{ $b->is_active ? '#166534' : '#991b1b' }}">
                 {{ $b->is_active ? 'فعال' : 'غیرفعال' }}
               </button>
             </form>
           </td>
-          <td style="text-align:left;white-space:nowrap">
-            <button type="button" class="btn small" style="background:#0284c7;color:#fff;margin-left:4px" onclick='openEditBanner(@json($b))'>ویرایش</button>
-            <form method="post" action="{{ route('admin.banners.destroy', $b) }}" onsubmit="return confirm('این بنر حذف شود؟')" style="display:inline">
-              @csrf
-              @method('DELETE')
-              <button type="submit" class="btn small" style="background:#ef4444;color:#fff">حذف</button>
-            </form>
+          <td style="text-align:left">
+            <div class="action-dropdown" style="display:inline-block;position:relative">
+              <button type="button" class="action-gear-btn" onclick="toggleActionMenu(this)" title="عملیات">{!! svg_icon('settings', 16) !!}</button>
+              <div class="action-dropdown-menu">
+                <button type="button" class="action-menu-item" onclick='closeAllActionMenus();openEditBanner(@json($b))'>{!! svg_icon('edit', 14) !!} ویرایش بنر</button>
+                <form method="post" action="{{ route('admin.banners.destroy', $b) }}" onsubmit="return confirm('این بنر حذف شود؟')">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="action-menu-item danger">{!! svg_icon('trash', 14) !!} حذف بنر</button>
+                </form>
+              </div>
+            </div>
           </td>
         </tr>
       @empty
