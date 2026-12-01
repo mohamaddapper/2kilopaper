@@ -7,9 +7,6 @@
     @php $dashUser = auth()->user(); @endphp
     <div style="padding:12px 12px 14px;border-bottom:1px solid var(--border);margin-bottom:8px">
       <div style="display:flex;align-items:center;gap:10px">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0">
-          {{ mb_substr($dashUser->name ?: $dashUser->phone, 0, 1) }}
-        </div>
         <div style="min-width:0;flex:1">
           <div style="font-size:15.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
             {{ $dashUser->name ?: 'کاربر گرامی' }}
