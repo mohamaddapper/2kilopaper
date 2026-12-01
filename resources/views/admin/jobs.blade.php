@@ -35,7 +35,7 @@
         <span>{!! svg_icon('zap', 15) !!} فقط آگهی‌های فوری</span>
       </label>
 
-      <button type="submit" class="btn" style="background:var(--admin-primary);padding:9px 20px">اعمال فیلتر</button>
+      <button type="submit" class="btn" style="background:var(--admin-primary);padding:9px 20px">فیلتر</button>
     </div>
   </form>
 

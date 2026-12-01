@@ -97,7 +97,7 @@
 
   <div class="filter-actions-wrap">
     <button type="submit" class="btn" style="padding:10px 22px;font-weight:800;font-size:13.5px;border-radius:9px;white-space:nowrap">
-      اعمال فیلتر
+      فیلتر
     </button>
     
     @if(request()->hasAny(['q', 'cat', 'province', 'city', 'featured']))

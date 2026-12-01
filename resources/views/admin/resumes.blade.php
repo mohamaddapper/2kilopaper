@@ -55,7 +55,7 @@
         <option value="approved" @selected(request('status') === 'approved')>تأییدشده</option>
         <option value="rejected" @selected(request('status') === 'rejected')>ردشده</option>
       </select>
-      <button type="submit" class="btn small">فیلتر</button>
+      <button type="submit" class="btn" style="background:var(--admin-primary);padding:9px 20px">فیلتر</button>
     </div>
   </form>
 

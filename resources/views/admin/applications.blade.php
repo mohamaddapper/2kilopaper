@@ -25,7 +25,7 @@
         <option value="rejected" @selected(request('status') === 'rejected')>رد شده</option>
       </select>
 
-      <button type="submit" class="btn" style="background:var(--admin-primary);padding:9px 20px">اعمال فیلتر</button>
+      <button type="submit" class="btn" style="background:var(--admin-primary);padding:9px 20px">فیلتر</button>
     </div>
   </form>
 
