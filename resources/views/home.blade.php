@@ -266,49 +266,6 @@
   </div>
 </section>
 
-<!-- ۲. بخش ۸ رسته صنعتی اصلی (شبکه دسترسی سریع با تعداد شرکت‌ها) -->
-<section class="home-section">
-  <div class="home-section-header">
-    <div class="header-right">
-      <h2 class="home-section-title">رسته‌های اصلی صنعت</h2>
-      <span class="home-section-tag">پرطرفدارترین بخش‌ها</span>
-    </div>
-    <a href="{{ route('directory') }}" class="home-section-link">
-      <span>مشاهده همه دسته‌بندی‌ها</span>
-      <span style="font-size:16px">←</span>
-    </a>
-  </div>
-
-  @php
-  $catIcons = [
-      41 => ['icon' => svg_icon('box', 22), 'color' => '#2563eb', 'bg' => '#eff6ff'], // جعبه کارتن
-      130 => ['icon' => svg_icon('megaphone', 22), 'color' => '#0891b2', 'bg' => '#ecfeff'], // چاپ تبلیغاتی
-      124 => ['icon' => svg_icon('printer', 22), 'color' => '#4f46e5', 'bg' => '#eef2ff'], // چاپ افست
-      128 => ['icon' => svg_icon('tag', 22), 'color' => '#059669', 'bg' => '#ecfdf5'], // چاپ لیبل و برچسب
-      129 => ['icon' => svg_icon('gift', 22), 'color' => '#9333ea', 'bg' => '#faf5ff'], // چاپ جعبه و بسته بندی
-      40 => ['icon' => svg_icon('file-text', 22), 'color' => '#d97706', 'bg' => '#fffbeb'], // ورق کارتن
-      62 => ['icon' => svg_icon('factory', 22), 'color' => '#e11d48', 'bg' => '#fff1f2'], // جعبه مقوایی
-      56 => ['icon' => svg_icon('settings', 22), 'color' => '#475569', 'bg' => '#f1f5f9'], // ماشین آلات
-  ];
-  @endphp
-
-  <div class="core-cat-grid">
-    @foreach($coreCategories as $cat)
-      @php $meta = $catIcons[$cat->id] ?? ['icon' => svg_icon('folder', 22), 'color' => '#1f5fa8', 'bg' => '#f0f7ff']; @endphp
-      <a href="{{ route('directory', ['cat' => $cat->id]) }}" class="core-cat-card">
-        <div class="core-cat-icon" style="background:{{ $meta['bg'] }};color:{{ $meta['color'] }}">
-          <span style="display:inline-flex;align-items:center">{!! $meta['icon'] !!}</span>
-        </div>
-        <div class="core-cat-info">
-          <h3 class="core-cat-name">{{ $cat->name }}</h3>
-          <span class="core-cat-count">{{ number_format($cat->companies_count) }} شرکت فعال</span>
-        </div>
-        <span class="core-cat-arrow" style="color:{{ $meta['color'] }}">←</span>
-      </a>
-    @endforeach
-  </div>
-</section>
-
 <!-- ۳. بخش ۴ بنر تبلیغاتی هم‌سطح (مشابه بنرهای ۴ گانه صفحه اصلی ۲ کیلو کاغذ) -->
 <section class="home-section">
   <div class="triple-banners-grid">
@@ -405,6 +362,137 @@
     </button>
   </div>
 
+<!-- ۲. بخش ۸ رسته صنعتی اصلی (شبکه دسترسی سریع با تعداد شرکت‌ها) -->
+<section class="home-section">
+  <div class="home-section-header">
+    <div class="header-right">
+      <h2 class="home-section-title">رسته‌های اصلی صنعت</h2>
+      <span class="home-section-tag">پرطرفدارترین بخش‌ها</span>
+    </div>
+    <a href="{{ route('directory') }}" class="home-section-link">
+      <span>مشاهده همه دسته‌بندی‌ها</span>
+      <span style="font-size:16px">←</span>
+    </a>
+  </div>
+
+  @php
+  $catIcons = [
+      41 => ['icon' => svg_icon('box', 22), 'color' => '#2563eb', 'bg' => '#eff6ff'], // جعبه کارتن
+      130 => ['icon' => svg_icon('megaphone', 22), 'color' => '#0891b2', 'bg' => '#ecfeff'], // چاپ تبلیغاتی
+      124 => ['icon' => svg_icon('printer', 22), 'color' => '#4f46e5', 'bg' => '#eef2ff'], // چاپ افست
+      128 => ['icon' => svg_icon('tag', 22), 'color' => '#059669', 'bg' => '#ecfdf5'], // چاپ لیبل و برچسب
+      129 => ['icon' => svg_icon('gift', 22), 'color' => '#9333ea', 'bg' => '#faf5ff'], // چاپ جعبه و بسته بندی
+      40 => ['icon' => svg_icon('file-text', 22), 'color' => '#d97706', 'bg' => '#fffbeb'], // ورق کارتن
+      62 => ['icon' => svg_icon('factory', 22), 'color' => '#e11d48', 'bg' => '#fff1f2'], // جعبه مقوایی
+      56 => ['icon' => svg_icon('settings', 22), 'color' => '#475569', 'bg' => '#f1f5f9'], // ماشین آلات
+  ];
+  @endphp
+
+  <div class="core-cat-grid">
+    @foreach($coreCategories as $cat)
+      @php $meta = $catIcons[$cat->id] ?? ['icon' => svg_icon('folder', 22), 'color' => '#1f5fa8', 'bg' => '#f0f7ff']; @endphp
+      <a href="{{ route('directory', ['cat' => $cat->id]) }}" class="core-cat-card">
+        <div class="core-cat-icon" style="background:{{ $meta['bg'] }};color:{{ $meta['color'] }}">
+          <span style="display:inline-flex;align-items:center">{!! $meta['icon'] !!}</span>
+        </div>
+        <div class="core-cat-info">
+          <h3 class="core-cat-name">{{ $cat->name }}</h3>
+          <span class="core-cat-count">{{ number_format($cat->companies_count) }} شرکت فعال</span>
+        </div>
+        <span class="core-cat-arrow" style="color:{{ $meta['color'] }}">←</span>
+      </a>
+    @endforeach
+  </div>
+</section>
+
+<!-- ۵. بخش کاریابی و استخدام دو ستونه (آگهی‌های استخدام + رزومه کارجویان) -->
+<section class="home-section">
+  <div class="jobs-dual-grid">
+    
+    <!-- ستون راست: آگهی‌های استخدام -->
+    <div class="jobs-col">
+      <div class="jobs-col-head">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:20px">{!! svg_icon('briefcase', 15) !!}</span>
+          <h3 style="margin:0;font-size:17px;font-weight:800;color:#0f172a">فرصت‌های شغلی جدید</h3>
+        </div>
+        <a href="{{ route('jobs.index') }}" style="font-size:13px;font-weight:700;color:var(--primary)">همه آگهی‌ها ←</a>
+      </div>
+
+      <div class="jobs-list">
+        @forelse($recentJobs as $job)
+          <a href="{{ route('jobs.show', $job) }}" class="job-item-card">
+            <div class="job-item-main">
+              <h4 class="job-item-title">{{ $job->title }}</h4>
+              <p class="job-item-company">
+                {{ $job->company->name ?? 'کارخانه معتبر صنعتی' }} · {!! svg_icon('map-pin', 15) !!} {{ $job->province->name ?? 'ایران' }}
+              </p>
+            </div>
+            <div class="job-item-badges">
+              @if($job->is_immediate)
+                <span class="badge" style="background:#fee2e2;color:#b91c1c;font-size:11px">فوری</span>
+              @endif
+              <span class="badge" style="background:#eef2ff;color:#4338ca;font-size:11px">
+                {{ $job->job_type_label }}
+              </span>
+            </div>
+          </a>
+        @empty
+          <div class="job-empty-box">
+            <p>در حال حاضر آگهی استخدامی فعالی ثبت نشده است.</p>
+          </div>
+        @endforelse
+      </div>
+
+      <div class="jobs-col-footer">
+        <a href="{{ route('employer.jobs.create') }}" class="btn ghost small" style="width:100%;text-align:center">
+          + ثبت رایگان آگهی استخدام نیرو
+        </a>
+      </div>
+    </div>
+
+    <!-- ستون چپ: بانک رزومه متخصصین صنعت -->
+    <div class="jobs-col">
+      <div class="jobs-col-head">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:20px">{!! svg_icon('user', 15) !!}</span>
+          <h3 style="margin:0;font-size:17px;font-weight:800;color:#0f172a">رزومه متخصصین و کارجویان</h3>
+        </div>
+        <a href="{{ route('resumes.index') }}" style="font-size:13px;font-weight:700;color:var(--primary)">بانک کارجویان ←</a>
+      </div>
+
+      <div class="jobs-list">
+        @forelse($recentResumes as $resume)
+          <a href="{{ route('resumes.show', $resume) }}" class="job-item-card" style="text-decoration:none;color:inherit">
+            <div class="job-item-main">
+              <h4 class="job-item-title">{{ $resume->job_title }}</h4>
+              <p class="job-item-company">
+                {{ $resume->full_name }} · {!! svg_icon('map-pin', 15) !!} {{ $resume->province->name ?? 'ایران' }}
+              </p>
+            </div>
+            <div class="job-item-badges">
+              <span class="badge" style="background:#ecfdf5;color:#047857;font-size:11px">
+                {{ $resume->experience_years > 0 ? $resume->experience_years . ' سال سابقه' : 'آماده به کار' }}
+              </span>
+            </div>
+          </a>
+        @empty
+          <div class="job-empty-box">
+            <p>در حال حاضر رزومه‌ای برای نمایش وجود ندارد.</p>
+          </div>
+        @endforelse
+      </div>
+
+      <div class="jobs-col-footer">
+        <a href="{{ route('resumes.create') }}" class="btn ghost small" style="width:100%;text-align:center">
+          + ثبت رزومه کاری برای شرکت‌ها
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
   @foreach(($homeCarousels ?? []) as $hc)
     <div style="margin:32px 0 12px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
@@ -496,94 +584,6 @@
   </div>
 </section>
 @endif
-
-<!-- ۵. بخش کاریابی و استخدام دو ستونه (آگهی‌های استخدام + رزومه کارجویان) -->
-<section class="home-section">
-  <div class="jobs-dual-grid">
-    
-    <!-- ستون راست: آگهی‌های استخدام -->
-    <div class="jobs-col">
-      <div class="jobs-col-head">
-        <div style="display:flex;align-items:center;gap:8px">
-          <span style="font-size:20px">{!! svg_icon('briefcase', 15) !!}</span>
-          <h3 style="margin:0;font-size:17px;font-weight:800;color:#0f172a">فرصت‌های شغلی جدید</h3>
-        </div>
-        <a href="{{ route('jobs.index') }}" style="font-size:13px;font-weight:700;color:var(--primary)">همه آگهی‌ها ←</a>
-      </div>
-
-      <div class="jobs-list">
-        @forelse($recentJobs as $job)
-          <a href="{{ route('jobs.show', $job) }}" class="job-item-card">
-            <div class="job-item-main">
-              <h4 class="job-item-title">{{ $job->title }}</h4>
-              <p class="job-item-company">
-                {{ $job->company->name ?? 'کارخانه معتبر صنعتی' }} · {!! svg_icon('map-pin', 15) !!} {{ $job->province->name ?? 'ایران' }}
-              </p>
-            </div>
-            <div class="job-item-badges">
-              @if($job->is_immediate)
-                <span class="badge" style="background:#fee2e2;color:#b91c1c;font-size:11px">فوری</span>
-              @endif
-              <span class="badge" style="background:#eef2ff;color:#4338ca;font-size:11px">
-                {{ $job->job_type_label }}
-              </span>
-            </div>
-          </a>
-        @empty
-          <div class="job-empty-box">
-            <p>در حال حاضر آگهی استخدامی فعالی ثبت نشده است.</p>
-          </div>
-        @endforelse
-      </div>
-
-      <div class="jobs-col-footer">
-        <a href="{{ route('employer.jobs.create') }}" class="btn ghost small" style="width:100%;text-align:center">
-          + ثبت رایگان آگهی استخدام نیرو
-        </a>
-      </div>
-    </div>
-
-    <!-- ستون چپ: بانک رزومه متخصصین صنعت -->
-    <div class="jobs-col">
-      <div class="jobs-col-head">
-        <div style="display:flex;align-items:center;gap:8px">
-          <span style="font-size:20px">{!! svg_icon('user', 15) !!}</span>
-          <h3 style="margin:0;font-size:17px;font-weight:800;color:#0f172a">رزومه متخصصین و کارجویان</h3>
-        </div>
-        <a href="{{ route('resumes.index') }}" style="font-size:13px;font-weight:700;color:var(--primary)">بانک کارجویان ←</a>
-      </div>
-
-      <div class="jobs-list">
-        @forelse($recentResumes as $resume)
-          <a href="{{ route('resumes.show', $resume) }}" class="job-item-card" style="text-decoration:none;color:inherit">
-            <div class="job-item-main">
-              <h4 class="job-item-title">{{ $resume->job_title }}</h4>
-              <p class="job-item-company">
-                {{ $resume->full_name }} · {!! svg_icon('map-pin', 15) !!} {{ $resume->province->name ?? 'ایران' }}
-              </p>
-            </div>
-            <div class="job-item-badges">
-              <span class="badge" style="background:#ecfdf5;color:#047857;font-size:11px">
-                {{ $resume->experience_years > 0 ? $resume->experience_years . ' سال سابقه' : 'آماده به کار' }}
-              </span>
-            </div>
-          </a>
-        @empty
-          <div class="job-empty-box">
-            <p>در حال حاضر رزومه‌ای برای نمایش وجود ندارد.</p>
-          </div>
-        @endforelse
-      </div>
-
-      <div class="jobs-col-footer">
-        <a href="{{ route('resumes.create') }}" class="btn ghost small" style="width:100%;text-align:center">
-          + ثبت رزومه کاری برای شرکت‌ها
-        </a>
-      </div>
-    </div>
-
-  </div>
-</section>
 
 <!-- ۶. بخش ۲ بنر عریض میانی (حامیان برتر صنعت مشابه ۲ کیلو کاغذ) -->
 <section class="home-section">
