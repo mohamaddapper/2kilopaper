@@ -740,9 +740,8 @@
   position: relative;
   overflow: hidden;
   margin: 0;
-  padding: 24px 0 32px;
-  background: #f1f5f9;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 0 12px;
+  background: transparent;
 }
 .home-slider-wrapper {
   width: 100%;
@@ -797,7 +796,7 @@
   text-align: right;
   margin: 0;
   padding: 0;
-  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.16), 0 4px 12px -4px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
 }
 .home-banner-inner {
   width: 100%;
@@ -1000,7 +999,7 @@
   border: 1px solid #e2e8f0;
   border-radius: 18px;
   padding: 34px 30px 28px;
-  margin-top: 36px;
+  margin-top: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 .search-title-wrap {
