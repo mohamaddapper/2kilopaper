@@ -18,6 +18,52 @@
     </div>
   </div>
 
+  @php
+    $cTotal = \App\Models\Company::count();
+    $cPending = \App\Models\Company::where('status', 'pending')->count();
+    $cApproved = \App\Models\Company::where('status', 'approved')->count();
+    $cRejected = \App\Models\Company::where('status', 'rejected')->count();
+    $curStatus = request('status', 'all');
+    $curTier = request('tier', 'all');
+  @endphp
+
+  <!-- کارت‌های فیلتر سریع وضعیت شرکت‌ها -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px">
+    <a href="{{ route('admin.companies', array_filter(['tier' => $curTier !== 'all' ? $curTier : null])) }}" style="text-decoration:none;background:#fff;border:1.5px solid {{ $curStatus === 'all' ? '#0284c7' : '#e2e8f0' }};border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,0.03)">
+      <span style="font-size:13px;font-weight:700;color:#334155">کل شرکت‌ها</span>
+      <b style="font-size:19px;color:#0284c7">{{ number_format($cTotal) }}</b>
+    </a>
+    <a href="{{ route('admin.companies', array_filter(['status' => 'pending', 'tier' => $curTier !== 'all' ? $curTier : null])) }}" style="text-decoration:none;background:{{ $curStatus === 'pending' ? '#fffbeb' : '#fff' }};border:1.5px solid {{ $curStatus === 'pending' ? '#f59e0b' : '#e2e8f0' }};border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,0.03)">
+      <span style="font-size:13px;font-weight:700;color:#92400e">در انتظار بررسی</span>
+      <b style="font-size:19px;color:#d97706">{{ number_format($cPending) }}</b>
+    </a>
+    <a href="{{ route('admin.companies', array_filter(['status' => 'approved', 'tier' => $curTier !== 'all' ? $curTier : null])) }}" style="text-decoration:none;background:{{ $curStatus === 'approved' ? '#f0fdf4' : '#fff' }};border:1.5px solid {{ $curStatus === 'approved' ? '#10b981' : '#e2e8f0' }};border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,0.03)">
+      <span style="font-size:13px;font-weight:700;color:#065f46">تایید و منتشرشده</span>
+      <b style="font-size:19px;color:#10b981">{{ number_format($cApproved) }}</b>
+    </a>
+    <a href="{{ route('admin.companies', array_filter(['status' => 'rejected', 'tier' => $curTier !== 'all' ? $curTier : null])) }}" style="text-decoration:none;background:{{ $curStatus === 'rejected' ? '#fef2f2' : '#fff' }};border:1.5px solid {{ $curStatus === 'rejected' ? '#ef4444' : '#e2e8f0' }};border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,0.03)">
+      <span style="font-size:13px;font-weight:700;color:#991b1b">معلق / رد شده</span>
+      <b style="font-size:19px;color:#ef4444">{{ number_format($cRejected) }}</b>
+    </a>
+  </div>
+
+  <!-- کپسول‌های فیلتر سریع سطح اشتراک -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+    @foreach([
+      'all' => 'همه سطوح',
+      'gold' => 'طلایی',
+      'silver' => 'نقره‌ای',
+      'bronze' => 'برنزی',
+      'subscribed' => 'اشتراک فعال',
+      'free' => 'رایگان',
+    ] as $tKey => $tLabel)
+      <a href="{{ route('admin.companies', array_filter(['status' => $curStatus !== 'all' ? $curStatus : null, 'tier' => $tKey !== 'all' ? $tKey : null])) }}"
+         style="text-decoration:none;padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid {{ $curTier === $tKey ? '#0284c7' : '#cbd5e1' }};background:{{ $curTier === $tKey ? '#eff6ff' : '#fff' }};color:{{ $curTier === $tKey ? '#0369a1' : '#475569' }}">
+        {{ $tLabel }}
+      </a>
+    @endforeach
+  </div>
+
   <!-- نوار فیلتر و جستجو -->
   <form method="get" action="{{ route('admin.companies') }}" style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:18px">
     <div class="admin-filter-grid">
