@@ -58,6 +58,34 @@ class SiteController extends Controller
                 ->get();
         }
 
+        $packagingPaperTerms = ['تست لاینر', 'فلوتینگ', 'کرافت', 'لاینر', 'وایت تاپ', 'شبه کرافت'];
+        $packagingPaperCompanies = Company::approved()
+            ->where(function ($q) use ($packagingPaperTerms) {
+                $q->whereHas('category', function ($cq) use ($packagingPaperTerms) {
+                    foreach ($packagingPaperTerms as $t) {
+                        $cq->orWhere('name', 'like', "%{$t}%");
+                    }
+                })->orWhereHas('categories', function ($cq) use ($packagingPaperTerms) {
+                    foreach ($packagingPaperTerms as $t) {
+                        $cq->orWhere('name', 'like', "%{$t}%");
+                    }
+                });
+            })
+            ->ranked()
+            ->with(['city', 'category', 'province', 'categories', 'bookmarks'])
+            ->limit(18)
+            ->get();
+
+        $sheetCartonCompanies = Company::approved()
+            ->where(function ($q) {
+                $q->whereHas('category', fn($cq) => $cq->where('name', 'like', '%ورق%')->orWhere('name', 'like', '%کارتن%'))
+                  ->orWhereHas('categories', fn($cq) => $cq->where('name', 'like', '%ورق%')->orWhere('name', 'like', '%کارتن%'));
+            })
+            ->ranked()
+            ->with(['city', 'category', 'province', 'categories', 'bookmarks'])
+            ->limit(18)
+            ->get();
+
         // شرکت‌های تخصصی برای تب‌های تفکیکی (اسلایدرهای ۶ تایی صفحه اصلی)
         $cartonCompanies = Company::approved()
             ->whereHas('category', fn($q) => $q->where('name', 'like', '%کارتن%')->orWhere('name', 'like', '%ورق%'))
@@ -106,6 +134,8 @@ class SiteController extends Controller
             'coreCategories',
             'topProvinces',
             'featured',
+            'packagingPaperCompanies',
+            'sheetCartonCompanies',
             'cartonCompanies',
             'paperCompanies',
             'machineryCompanies',
