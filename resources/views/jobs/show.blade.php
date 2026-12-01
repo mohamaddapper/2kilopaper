@@ -111,7 +111,7 @@
 
         @if($job->address)
           <div style="margin-top:14px;font-size:13.5px;color:var(--muted);background:#fffdf0;border:1px solid #fef08a;padding:10px 14px;border-radius:8px">
-            <b>{!! svg_icon('map-pin', 15) !!} آدرس دقیق / نام شهرک صنعتی:</b> {{ $job->address }}
+            <b>{!! svg_icon('map-pin', 15) !!} آدرس دقیق:</b> {{ $job->address }}
           </div>
         @endif
       </div>
