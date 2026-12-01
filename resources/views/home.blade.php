@@ -405,7 +405,7 @@
     </button>
   </div>
 
-  @foreach($homeCarousels as $hc)
+  @foreach(($homeCarousels ?? []) as $hc)
     <div style="margin:32px 0 12px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
         <h2 class="section-title" style="margin:0">{!! svg_icon($hc['icon'], 16) !!} {{ $hc['title'] }}</h2>
