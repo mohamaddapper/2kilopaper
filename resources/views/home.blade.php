@@ -405,6 +405,54 @@
     </button>
   </div>
 
+  @if($packagingPaperCompanies->count())
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:32px 0 14px;flex-wrap:wrap;gap:10px">
+      <h2 class="section-title" style="margin:0">{!! svg_icon('layers', 16) !!} تولیدکنندگان کاغذ بسته‌بندی</h2>
+      <a href="{{ route('directory', ['q' => 'کاغذ']) }}" class="btn ghost small">مشاهده همه ←</a>
+    </div>
+    <div class="company-carousel-wrap" data-carousel="packaging-paper">
+      <button type="button" class="company-carousel-nav-btn prev-btn" aria-label="قبلی" onclick="slideCompanyRow('packaging-paper', -1)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+      <div class="company-carousel-viewport" id="carousel-packaging-paper">
+        <div class="company-carousel-track">
+          @foreach($packagingPaperCompanies as $c)
+            <div class="company-carousel-slide">
+              @include('partials.company-card', ['c' => $c])
+            </div>
+          @endforeach
+        </div>
+      </div>
+      <button type="button" class="company-carousel-nav-btn next-btn" aria-label="بعدی" onclick="slideCompanyRow('packaging-paper', 1)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+    </div>
+  @endif
+
+  @if($sheetCartonCompanies->count())
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:32px 0 14px;flex-wrap:wrap;gap:10px">
+      <h2 class="section-title" style="margin:0">{!! svg_icon('package', 16) !!} تولیدکنندگان ورق و کارتن</h2>
+      <a href="{{ route('directory', ['q' => 'کارتن']) }}" class="btn ghost small">مشاهده همه ←</a>
+    </div>
+    <div class="company-carousel-wrap" data-carousel="sheet-carton">
+      <button type="button" class="company-carousel-nav-btn prev-btn" aria-label="قبلی" onclick="slideCompanyRow('sheet-carton', -1)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+      <div class="company-carousel-viewport" id="carousel-sheet-carton">
+        <div class="company-carousel-track">
+          @foreach($sheetCartonCompanies as $c)
+            <div class="company-carousel-slide">
+              @include('partials.company-card', ['c' => $c])
+            </div>
+          @endforeach
+        </div>
+      </div>
+      <button type="button" class="company-carousel-nav-btn next-btn" aria-label="بعدی" onclick="slideCompanyRow('sheet-carton', 1)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+    </div>
+  @endif
+
   <!-- نوار ترغیب مدیران به ارتقای اشتراک -->
   <div class="vip-cta-bar">
     <div class="vip-cta-text">
