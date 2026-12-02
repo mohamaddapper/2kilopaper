@@ -835,7 +835,7 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 <style>
-.live-search-dropdown{position:absolute;top:100%;right:0;left:0;margin-top:6px;background:#fff;border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 12px 30px rgba(15,23,42,.12);z-index:9999;overflow:hidden;display:none;text-align:right}
+.live-search-dropdown{position:fixed;background:#fff;border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 12px 30px rgba(15,23,42,.15);z-index:99999;overflow:hidden;display:none;text-align:right;max-height:380px;overflow-y:auto}
 .live-search-group{padding:6px 12px;font-size:11px;font-weight:700;color:#64748b;background:#f8fafc;border-bottom:1px solid #f1f5f9}
 .live-search-item{display:flex;align-items:center;gap:10px;padding:9px 12px;text-decoration:none;color:#0f172a;border-bottom:1px solid #f1f5f9;transition:background .15s}
 .live-search-item:last-child{border-bottom:none}
@@ -849,11 +849,17 @@ document.addEventListener('DOMContentLoaded', function () {
   inputs.forEach(function (input) {
     const parent = input.closest('form') || input.parentElement;
     if (!parent) return;
-    if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
 
     const box = document.createElement('div');
     box.className = 'live-search-dropdown';
-    parent.appendChild(box);
+    document.body.appendChild(box);
+
+    function positionBox() {
+      const r = input.getBoundingClientRect();
+      box.style.top = (r.bottom + 6) + 'px';
+      box.style.left = r.left + 'px';
+      box.style.width = Math.max(r.width, 280) + 'px';
+    }
 
     let timer = null;
     input.setAttribute('autocomplete', 'off');
@@ -889,6 +895,7 @@ document.addEventListener('DOMContentLoaded', function () {
               html = '<div class="live-search-empty">نتیجه‌ای یافت نشد — برای جستجوی کامل Enter بزنید</div>';
             }
             box.innerHTML = html;
+            positionBox();
             box.style.display = 'block';
           })
           .catch(() => { box.style.display = 'none'; });
@@ -896,8 +903,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     document.addEventListener('click', function (e) {
-      if (!parent.contains(e.target)) box.style.display = 'none';
+      if (!parent.contains(e.target) && !box.contains(e.target)) box.style.display = 'none';
     });
+    window.addEventListener('scroll', function () {
+      if (box.style.display === 'block') positionBox();
+    }, { passive: true });
   });
 });
 </script>
