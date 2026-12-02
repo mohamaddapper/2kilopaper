@@ -12,6 +12,44 @@ use Illuminate\Support\Facades\Cache;
 
 class SiteController extends Controller
 {
+    public function searchSuggest(Request $r)
+    {
+        $q = trim((string) $r->query('q', ''));
+        if (mb_strlen($q) < 2) {
+            return response()->json(['companies' => [], 'categories' => []]);
+        }
+
+        $companies = Company::approved()
+            ->where(function ($query) use ($q) {
+                $query->where('name', 'like', "%{$q}%")
+                    ->orWhere('tagline', 'like', "%{$q}%");
+            })
+            ->ranked()
+            ->with(['category', 'city'])
+            ->limit(6)
+            ->get()
+            ->map(fn($c) => [
+                'name' => $c->name,
+                'url' => route('company', $c),
+                'category' => $c->category?->name ?? '',
+                'city' => $c->city?->name ?? '',
+                'logo' => $c->logo ? asset($c->logo) : null,
+            ]);
+
+        $categories = Category::where('name', 'like', "%{$q}%")
+            ->limit(4)
+            ->get()
+            ->map(fn($cat) => [
+                'name' => $cat->name,
+                'url' => route('directory', ['cat' => $cat->id]),
+            ]);
+
+        return response()->json([
+            'companies' => $companies,
+            'categories' => $categories,
+        ]);
+    }
+
     public function home(Request $r)
     {
         $categories = Cache::remember('home.categories', 600, fn () => Category::whereNull('parent_id')->orderBy('sort')->get());

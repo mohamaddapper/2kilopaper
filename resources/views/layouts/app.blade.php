@@ -834,5 +834,72 @@ document.addEventListener('click', function(e) {
   });
 })();
 </script>
+<style>
+.live-search-dropdown{position:absolute;top:100%;right:0;left:0;margin-top:6px;background:#fff;border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 12px 30px rgba(15,23,42,.12);z-index:9999;overflow:hidden;display:none;text-align:right}
+.live-search-group{padding:6px 12px;font-size:11px;font-weight:700;color:#64748b;background:#f8fafc;border-bottom:1px solid #f1f5f9}
+.live-search-item{display:flex;align-items:center;gap:10px;padding:9px 12px;text-decoration:none;color:#0f172a;border-bottom:1px solid #f1f5f9;transition:background .15s}
+.live-search-item:last-child{border-bottom:none}
+.live-search-item:hover{background:#f1f5f9}
+.live-search-logo{width:34px;height:34px;border-radius:8px;object-fit:contain;background:#f8fafc;border:1px solid #e2e8f0;flex-shrink:0}
+.live-search-empty{padding:14px;text-align:center;font-size:12.5px;color:#64748b}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const inputs = document.querySelectorAll('.header-search-input, .home-search-form input[name="q"], form[action*="directory"] input[name="q"]');
+  inputs.forEach(function (input) {
+    const parent = input.closest('form') || input.parentElement;
+    if (!parent) return;
+    if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+
+    const box = document.createElement('div');
+    box.className = 'live-search-dropdown';
+    parent.appendChild(box);
+
+    let timer = null;
+    input.setAttribute('autocomplete', 'off');
+
+    input.addEventListener('input', function () {
+      const q = input.value.trim();
+      clearTimeout(timer);
+      if (q.length < 2) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+      timer = setTimeout(function () {
+        fetch('{{ route('search.suggest') }}?q=' + encodeURIComponent(q))
+          .then(r => r.json())
+          .then(data => {
+            let html = '';
+            if (data.categories && data.categories.length) {
+              html += '<div class="live-search-group">دسته‌بندی‌ها</div>';
+              data.categories.forEach(cat => {
+                html += `<a href="${cat.url}" class="live-search-item"><span style="font-size:13px;font-weight:700;color:#0284c7"># ${cat.name}</span></a>`;
+              });
+            }
+            if (data.companies && data.companies.length) {
+              html += '<div class="live-search-group">شرکت‌ها</div>';
+              data.companies.forEach(c => {
+                const img = c.logo ? `<img src="${c.logo}" class="live-search-logo" alt="">` : `<div class="live-search-logo" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:#94a3b8">2K</div>`;
+                const meta = [c.category, c.city].filter(Boolean).join(' • ');
+                html += `<a href="${c.url}" class="live-search-item">${img}<div style="min-width:0"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.name}</div>${meta ? `<div style="font-size:11.5px;color:#64748b">${meta}</div>` : ''}</div></a>`;
+              });
+            }
+            if (!html) {
+              html = '<div class="live-search-empty">نتیجه‌ای یافت نشد — برای جستجوی کامل Enter بزنید</div>';
+            }
+            box.innerHTML = html;
+            box.style.display = 'block';
+          })
+          .catch(() => { box.style.display = 'none'; });
+      }, 250);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!parent.contains(e.target)) box.style.display = 'none';
+    });
+  });
+});
+</script>
 </body>
 </html>
