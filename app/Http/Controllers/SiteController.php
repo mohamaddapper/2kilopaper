@@ -58,7 +58,7 @@ class SiteController extends Controller
                 'icon' => 'layers',
                 'link' => route('directory', ['q' => 'کاغذ']),
                 'pills' => ['تست لاینر', 'فلوتینگ', 'کرافت', 'لاینر', 'وایت تاپ', 'شبه کرافت'],
-                'terms' => ['تست لاینر', 'فلوتینگ', 'کرافت', 'لاینر', 'وایت تاپ', 'شبه کرافت'],
+                'terms' => ['کاغذ تست لاینر', 'تست لاینر', 'کاغذ فلوتینگ', 'فلوتینگ', 'کاغذ کرافت', 'کرافت', 'کاغذ لاینر', 'لاینر', 'کاغذ وایت تاپ', 'وایت تاپ', 'کاغذ شبه کرافت', 'شبه کرافت'],
             ],
             [
                 'id' => 'sheet-carton',
@@ -66,7 +66,7 @@ class SiteController extends Controller
                 'icon' => 'package',
                 'link' => route('directory', ['q' => 'کارتن']),
                 'pills' => ['ورق کارتن', 'جعبه کارتن'],
-                'terms' => ['ورق', 'کارتن'],
+                'terms' => ['ورق کارتن', 'جعبه کارتن', 'کارتن پستی', 'کارتن فست فود', 'سینگل فیس'],
             ],
             [
                 'id' => 'printing',
@@ -74,7 +74,7 @@ class SiteController extends Controller
                 'icon' => 'printer',
                 'link' => route('directory', ['q' => 'چاپ']),
                 'pills' => ['چاپ افست', 'چاپ فلکسو', 'لمینت', 'سلفون', 'دایکات'],
-                'terms' => ['چاپ افست', 'چاپ فلکسو', 'چاپ دیجیتال', 'چاپ لیبل', 'چاپ جعبه', 'چاپ تبلیغاتی', 'چاپخانه', 'لمینت', 'سلفون', 'دایکات'],
+                'terms' => ['چاپ افست', 'چاپ فلکسو', 'چاپ دیجیتال', 'چاپ لیبل و برچسب', 'چاپ جعبه و بسته بندی', 'چاپ تبلیغاتی', 'لمینت', 'سلفون', 'دایکات'],
             ],
             [
                 'id' => 'writing-board',
@@ -82,7 +82,7 @@ class SiteController extends Controller
                 'icon' => 'file-text',
                 'link' => route('directory', ['q' => 'مقوا']),
                 'pills' => ['گلاسه', 'تحریر', 'پشت طوسی', 'ایندربرد'],
-                'terms' => ['گلاسه', 'تحریر', 'مقوا', 'پشت طوسی', 'ایندربرد'],
+                'terms' => ['کاغذ گلاسه', 'گلاسه', 'کاغذ تحریر', 'تحریر', 'کاغذ چاپ و تحریر', 'مقوای پشت طوسی', 'پشت طوسی', 'مقوای ایندربرد', 'ایندربرد'],
             ],
             [
                 'id' => 'materials',
@@ -98,25 +98,14 @@ class SiteController extends Controller
                 'icon' => 'settings',
                 'link' => route('directory', ['q' => 'ماشین']),
                 'pills' => ['کارتن‌سازی', 'چاپ', 'تعمیر', 'قطعات'],
-                'terms' => ['ماشین', 'تعمیر', 'قطعات'],
+                'terms' => ['ماشین آلات', 'ماشین‌آلات', 'تعمیر ماشین آلات', 'قطعات ماشین آلات', 'تعمیرات', 'قطعات'],
             ],
         ])->map(function ($cfg) {
             $terms = $cfg['terms'];
             $cfg['companies'] = Company::approved()
                 ->where(function ($q) use ($terms) {
-                    $q->whereHas('category', function ($cq) use ($terms) {
-                        $cq->where(function ($sub) use ($terms) {
-                            foreach ($terms as $t) {
-                                $sub->orWhere('name', 'like', "%{$t}%");
-                            }
-                        });
-                    })->orWhereHas('categories', function ($cq) use ($terms) {
-                        $cq->where(function ($sub) use ($terms) {
-                            foreach ($terms as $t) {
-                                $sub->orWhere('name', 'like', "%{$t}%");
-                            }
-                        });
-                    });
+                    $q->whereHas('category', fn($cq) => $cq->whereIn('name', $terms))
+                      ->orWhereHas('categories', fn($cq) => $cq->whereIn('name', $terms));
                 })
                 ->ranked()
                 ->with(['city', 'category', 'province', 'categories', 'bookmarks'])
