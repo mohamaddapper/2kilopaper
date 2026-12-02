@@ -437,6 +437,13 @@
         <a href="{{ route('admin.banners.index') }}" class="{{ request()->routeIs('admin.banners.*') ? 'active' : '' }}">
           <span class="nav-label">{!! svg_icon('image', 16) !!} بنرهای تبلیغاتی</span>
         </a>
+        @php $unreadContactCount = \App\Models\ContactMessage::where('is_read', false)->count(); @endphp
+        <a href="{{ route('admin.contact-messages.index') }}" class="{{ request()->routeIs('admin.contact-messages.*') ? 'active' : '' }}">
+          <span class="nav-label">{!! svg_icon('mail', 16) !!} پیام‌های تماس با ما</span>
+          @if($unreadContactCount > 0)
+            <span class="admin-nav-badge">{{ $unreadContactCount }}</span>
+          @endif
+        </a>
         @if($u->hasPermission('applications'))
           <a href="{{ route('admin.applications') }}" class="{{ request()->routeIs('admin.applications') ? 'active' : '' }}">
             <span class="nav-label">{!! svg_icon('users', 16) !!} رزومه‌های ارسالی</span>

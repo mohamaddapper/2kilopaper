@@ -745,7 +745,7 @@ class SiteController extends Controller
             'message.required' => 'لطفاً متن پیام خود را بنویسید.',
         ]);
 
-        \Illuminate\Support\Facades\Log::info('Contact Message Received: ', $r->only(['name', 'phone', 'email', 'subject', 'message']));
+        \App\Models\ContactMessage::create($r->only(['name', 'phone', 'email', 'subject', 'message']));
 
         return back()->with('ok', 'پیام شما با موفقیت دریافت شد. کارشناسان ۲ کیلو کاغذ در اسرع وقت با شما تماس خواهند گرفت.');
     }

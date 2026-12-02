@@ -365,7 +365,8 @@ class Company extends Model
     public function scopeRanked(Builder $q)
     {
         $now = now()->format('Y-m-d H:i:s');
-        $randFn = $q->getConnection()->getDriverName() === 'sqlite' ? 'RANDOM()' : 'RAND()';
+        $seed = abs(crc32((session()->getId() ?: 'guest') . date('Y-m-d-H')));
+        $randFn = $q->getConnection()->getDriverName() === 'sqlite' ? 'RANDOM()' : "RAND({$seed})";
 
         return $q->orderByRaw(
             "CASE
