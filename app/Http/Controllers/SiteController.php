@@ -20,10 +20,7 @@ class SiteController extends Controller
         }
 
         $companies = Company::approved()
-            ->where(function ($query) use ($q) {
-                $query->where('name', 'like', "%{$q}%")
-                    ->orWhere('tagline', 'like', "%{$q}%");
-            })
+            ->where('name', 'like', "%{$q}%")
             ->ranked()
             ->with(['category', 'city'])
             ->limit(6)
