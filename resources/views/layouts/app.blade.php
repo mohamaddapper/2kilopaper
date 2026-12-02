@@ -845,7 +845,7 @@ document.addEventListener('click', function(e) {
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  const inputs = document.querySelectorAll('.header-search-input, .home-search-form input[name="q"], form[action*="directory"] input[name="q"]');
+  const inputs = document.querySelectorAll('input[name="q"]');
   inputs.forEach(function (input) {
     const parent = input.closest('form') || input.parentElement;
     if (!parent) return;
