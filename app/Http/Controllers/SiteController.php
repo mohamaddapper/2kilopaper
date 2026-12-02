@@ -59,6 +59,7 @@ class SiteController extends Controller
                 'link' => route('directory', ['q' => 'کاغذ']),
                 'pills' => ['تست لاینر', 'فلوتینگ', 'کرافت', 'لاینر', 'وایت تاپ', 'شبه کرافت'],
                 'terms' => ['کاغذ تست لاینر', 'تست لاینر', 'کاغذ فلوتینگ', 'فلوتینگ', 'کاغذ کرافت', 'کرافت', 'کاغذ لاینر', 'لاینر', 'کاغذ وایت تاپ', 'وایت تاپ', 'کاغذ شبه کرافت', 'شبه کرافت'],
+                'parent_ids' => [20],
             ],
             [
                 'id' => 'sheet-carton',
@@ -67,6 +68,7 @@ class SiteController extends Controller
                 'link' => route('directory', ['q' => 'کارتن']),
                 'pills' => ['ورق کارتن', 'جعبه کارتن'],
                 'terms' => ['ورق کارتن', 'جعبه کارتن', 'کارتن پستی', 'کارتن فست فود', 'سینگل فیس'],
+                'parent_ids' => [20],
             ],
             [
                 'id' => 'printing',
@@ -102,10 +104,20 @@ class SiteController extends Controller
             ],
         ])->map(function ($cfg) {
             $terms = $cfg['terms'];
+            $parentIds = $cfg['parent_ids'] ?? null;
             $cfg['companies'] = Company::approved()
-                ->where(function ($q) use ($terms) {
-                    $q->whereHas('category', fn($cq) => $cq->whereIn('name', $terms))
-                      ->orWhereHas('categories', fn($cq) => $cq->whereIn('name', $terms));
+                ->where(function ($q) use ($terms, $parentIds) {
+                    $q->whereHas('category', function ($cq) use ($terms, $parentIds) {
+                        $cq->whereIn('name', $terms);
+                        if ($parentIds) {
+                            $cq->whereIn('parent_id', $parentIds);
+                        }
+                    })->orWhereHas('categories', function ($cq) use ($terms, $parentIds) {
+                        $cq->whereIn('name', $terms);
+                        if ($parentIds) {
+                            $cq->whereIn('parent_id', $parentIds);
+                        }
+                    });
                 })
                 ->ranked()
                 ->with(['city', 'category', 'province', 'categories', 'bookmarks'])
