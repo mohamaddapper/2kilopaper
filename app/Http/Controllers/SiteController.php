@@ -105,13 +105,17 @@ class SiteController extends Controller
             $cfg['companies'] = Company::approved()
                 ->where(function ($q) use ($terms) {
                     $q->whereHas('category', function ($cq) use ($terms) {
-                        foreach ($terms as $t) {
-                            $cq->orWhere('name', 'like', "%{$t}%");
-                        }
+                        $cq->where(function ($sub) use ($terms) {
+                            foreach ($terms as $t) {
+                                $sub->orWhere('name', 'like', "%{$t}%");
+                            }
+                        });
                     })->orWhereHas('categories', function ($cq) use ($terms) {
-                        foreach ($terms as $t) {
-                            $cq->orWhere('name', 'like', "%{$t}%");
-                        }
+                        $cq->where(function ($sub) use ($terms) {
+                            foreach ($terms as $t) {
+                                $sub->orWhere('name', 'like', "%{$t}%");
+                            }
+                        });
                     });
                 })
                 ->ranked()
