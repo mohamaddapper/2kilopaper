@@ -72,6 +72,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/dashboard/profile', [DashboardController::class, 'updateProfile'])->name('dashboard.profile');
+    Route::post('/dashboard/notifications/read', [DashboardController::class, 'markNotificationsRead'])->name('dashboard.notifications.read');
     Route::post('/dashboard/upgrade-request', [DashboardController::class, 'requestUpgrade'])->name('dashboard.upgrade-request');
     Route::post('/payment/pay', [\App\Http\Controllers\PaymentController::class, 'pay'])->name('payment.pay');
     Route::get('/dashboard/companies/create', [DashboardController::class, 'create'])->name('companies.create');

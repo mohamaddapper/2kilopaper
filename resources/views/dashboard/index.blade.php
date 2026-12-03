@@ -63,11 +63,9 @@
       <a href="javascript:void(0)" onclick="switchTab('subscription')" id="nav-subscription" class="dashboard-menu-link">
         <span>اشتراک و پرداخت</span>
       </a>
-      <a href="javascript:void(0)" onclick="switchTab('messages')" id="nav-messages" class="dashboard-menu-link">
+      <a href="javascript:void(0)" onclick="switchTab('messages');markAllAlertsRead()" id="nav-messages" class="dashboard-menu-link">
         <span>پیام‌ها و اعلان‌ها</span>
-        @if(isset($dashboardAlerts) && $dashboardAlerts->count() > 0)
-          <span class="badge" style="background:#eff6ff;color:var(--primary);font-size:11px;padding:2px 7px">{{ $dashboardAlerts->count() }}</span>
-        @endif
+        <span id="nav-messages-badge" class="badge" style="background:#ef4444;color:#fff;font-size:11px;padding:2px 7px;{{ ($unreadAlertsCount ?? 0) > 0 ? '' : 'display:none' }}">{{ $unreadAlertsCount ?? 0 }}</span>
       </a>
       @if(auth()->user()->isAdmin())
         <hr style="margin:10px 0;border:none;border-top:1px solid #e2e8f0">
@@ -1050,7 +1048,12 @@
     </div>
 
     <div id="tab-messages" class="dashboard-tab-content" style="display:none">
-      <h2 style="margin:0 0 16px;font-size:18px">پیام‌ها و اعلان‌ها</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <h2 style="margin:0;font-size:18px">پیام‌ها و اعلان‌ها</h2>
+        @if(isset($dashboardAlerts) && $dashboardAlerts->count() > 0)
+          <button type="button" onclick="markAllAlertsRead()" class="btn ghost small" style="font-size:12px;font-family:inherit">خواندن همه</button>
+        @endif
+      </div>
       @if(isset($dashboardAlerts) && $dashboardAlerts->count() > 0)
         <div class="dash-table-card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
           @foreach($dashboardAlerts as $alert)
@@ -1251,6 +1254,21 @@ document.addEventListener('click', function () {
 @if($companies->count() > 0 && isset($ownerAnalytics))
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script>
+let alertsMarkedRead = {{ ($unreadAlertsCount ?? 0) === 0 ? 'true' : 'false' }};
+function markAllAlertsRead() {
+  const badge = document.getElementById('nav-messages-badge');
+  if (badge) badge.style.display = 'none';
+  if (alertsMarkedRead) return;
+  alertsMarkedRead = true;
+  fetch('{{ route('dashboard.notifications.read') }}', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-TOKEN': '{{ csrf_token() }}'
+    },
+    body: JSON.stringify({ ids: @json(($dashboardAlerts ?? collect())->pluck('id')->values()) })
+  }).catch(() => {});
+}
 document.addEventListener('DOMContentLoaded', function () {
   if (typeof Chart === 'undefined') return;
   const isDark = document.documentElement.classList.contains('dark');

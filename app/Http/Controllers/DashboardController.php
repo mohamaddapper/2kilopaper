@@ -145,16 +145,19 @@ class DashboardController extends Controller
         foreach ($companies as $c) {
             if ($c->status === 'approved') {
                 $dashboardAlerts->push([
+                    'id' => "company_{$c->id}_approved",
                     'type' => 'success',
                     'text' => "شرکت «{$c->name}» تأیید و در دایرکتوری منتشر شده است." . ($c->admin_note ? " ({$c->admin_note})" : ''),
                 ]);
             } elseif ($c->status === 'rejected') {
                 $dashboardAlerts->push([
+                    'id' => "company_{$c->id}_rejected",
                     'type' => 'danger',
                     'text' => "شرکت «{$c->name}» رد یا تعلیق شده است." . ($c->admin_note ? " دلیل: {$c->admin_note}" : ''),
                 ]);
             } elseif ($c->status === 'pending') {
                 $dashboardAlerts->push([
+                    'id' => "company_{$c->id}_pending",
                     'type' => 'warning',
                     'text' => "شرکت «{$c->name}» در انتظار بررسی و تأیید مدیریت است.",
                 ]);
@@ -163,6 +166,7 @@ class DashboardController extends Controller
             if ($c->subscription_expires_at && $c->subscription_expires_at->isFuture() && now()->diffInDays($c->subscription_expires_at, false) <= 7) {
                 $days = max(1, (int) now()->diffInDays($c->subscription_expires_at, false));
                 $dashboardAlerts->push([
+                    'id' => "sub_exp_{$c->id}_" . $c->subscription_expires_at->format('Ymd'),
                     'type' => 'warning',
                     'text' => "اشتراک شرکت «{$c->name}» تا {$days} روز دیگر به پایان می‌رسد.",
                 ]);
@@ -170,6 +174,7 @@ class DashboardController extends Controller
             if ($c->tier_expires_at && $c->tier_expires_at->isFuture() && now()->diffInDays($c->tier_expires_at, false) <= 7) {
                 $days = max(1, (int) now()->diffInDays($c->tier_expires_at, false));
                 $dashboardAlerts->push([
+                    'id' => "tier_exp_{$c->id}_" . $c->tier_expires_at->format('Ymd'),
                     'type' => 'warning',
                     'text' => "پکیج ویژه شرکت «{$c->name}» تا {$days} روز دیگر به پایان می‌رسد.",
                 ]);
@@ -179,6 +184,7 @@ class DashboardController extends Controller
         $newAppsCount = $recentApplications->where('status', 'new')->count();
         if ($newAppsCount > 0) {
             $dashboardAlerts->push([
+                'id' => "apps_new_{$newAppsCount}",
                 'type' => 'info',
                 'text' => "شما {$newAppsCount} رزومه جدید (بررسی‌نشده) برای آگهی‌های استخدام خود دریافت کرده‌اید.",
             ]);
@@ -187,12 +193,27 @@ class DashboardController extends Controller
         foreach ($myPayments->where('status', 'paid')->take(3) as $p) {
             $planLabel = \App\Models\Payment::PLANS[$p->plan_key]['label'] ?? $p->plan_key;
             $dashboardAlerts->push([
+                'id' => "payment_{$p->id}",
                 'type' => 'success',
                 'text' => "پرداخت {$planLabel} برای «" . ($p->company?->name ?? 'شرکت') . "» با کد پیگیری {$p->ref_id} با موفقیت ثبت شد.",
             ]);
         }
 
-        return view('dashboard.index', compact('companies', 'jobs', 'totalApplications', 'recentApplications', 'savedCompanies', 'ownerAnalytics', 'myResumes', 'companyBanners', 'myPayments', 'dashboardAlerts'));
+        $readAlertIds = json_decode((string) \App\Models\Setting::getValue('user_read_alerts_' . auth()->id(), '[]'), true) ?: [];
+        $unreadAlertsCount = $dashboardAlerts->whereNotIn('id', $readAlertIds)->count();
+
+        return view('dashboard.index', compact('companies', 'jobs', 'totalApplications', 'recentApplications', 'savedCompanies', 'ownerAnalytics', 'myResumes', 'companyBanners', 'myPayments', 'dashboardAlerts', 'unreadAlertsCount', 'readAlertIds'));
+    }
+
+    public function markNotificationsRead(Request $request)
+    {
+        $ids = $request->input('ids', []);
+        if (is_array($ids)) {
+            $existing = json_decode((string) \App\Models\Setting::getValue('user_read_alerts_' . auth()->id(), '[]'), true) ?: [];
+            $merged = array_values(array_unique(array_merge($existing, $ids)));
+            \App\Models\Setting::setValue('user_read_alerts_' . auth()->id(), json_encode($merged));
+        }
+        return response()->json(['ok' => true]);
     }
 
     public function toggleBookmark(Request $r, Company $company)
