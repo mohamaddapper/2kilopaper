@@ -1053,7 +1053,7 @@
       scroll-behavior: smooth;
       scrollbar-width: none;
       -ms-overflow-style: none;
-      padding: 8px 4px 14px;
+      padding: 8px 0 14px;
       -webkit-overflow-scrolling: touch;
     }
     .company-carousel-viewport::-webkit-scrollbar {
