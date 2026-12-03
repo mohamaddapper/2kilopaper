@@ -704,7 +704,7 @@
         <div id="online_payment_box" class="card" style="padding:18px 20px;background:#fff;border-radius:12px;border:1.5px solid #bfdbfe;margin-bottom:24px">
           <h3 style="margin:0 0 6px;font-size:15.5px;color:var(--text)">{!! svg_icon('credit-card', 16) !!} پرداخت آنلاین و فعال‌سازی آنی</h3>
           <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">بلافاصله پس از پرداخت موفق در درگاه پرداخت آنلاین، اشتراک یا پکیج ویژه به‌صورت خودکار روی شرکت شما فعال می‌شود.</p>
-          <form method="post" action="{{ route('payment.pay') }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end">
+          <form method="post" action="{{ route('payment.pay') }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:end">
             @csrf
             <input type="hidden" name="plan_key" id="online_plan_key_hidden" value="3m">
             <div>
@@ -747,8 +747,8 @@
                 <option value="12">۱ ساله (۳۰٪ تخفیف)</option>
               </select>
             </div>
-            <div>
-              <button type="submit" id="online_pay_submit_btn" class="btn" style="width:100%;height:42px;font-family:inherit;font-weight:700">پرداخت آنلاین و فعال‌سازی آنی</button>
+            <div style="grid-column:1 / -1;display:flex;justify-content:flex-end">
+              <button type="submit" id="online_pay_submit_btn" class="btn" style="height:42px;padding:0 24px;font-family:inherit;font-weight:700;white-space:nowrap">پرداخت آنلاین و فعال‌سازی آنی</button>
             </div>
           </form>
         </div>
