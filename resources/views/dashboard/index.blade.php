@@ -280,14 +280,26 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td style="color:#475569">۱۴۰۵/۰۸/۰۱</td>
-              <td style="font-weight:600">اشتراک ۶ ماهه</td>
-              <td style="font-weight:700">۵,۰۰۰,۰۰۰ تومان</td>
-              <td style="text-align:center">
-                <span class="badge ok" style="padding:4px 12px;font-size:12px">موفق</span>
-              </td>
-            </tr>
+            @forelse($myPayments->take(5) as $p)
+              <tr>
+                <td style="color:#475569">{{ $p->created_at->diffForHumans() }}</td>
+                <td style="font-weight:600">{{ \App\Models\Payment::PLANS[$p->plan_key]['label'] ?? $p->plan_key }} ({{ $p->company?->name ?? '—' }})</td>
+                <td style="font-weight:700">{{ number_format($p->amount) }} تومان</td>
+                <td style="text-align:center">
+                  @if($p->status === 'paid')
+                    <span class="badge ok" style="padding:4px 12px;font-size:12px">موفق</span>
+                  @elseif($p->status === 'failed')
+                    <span class="badge" style="padding:4px 12px;font-size:12px;background:#fee2e2;color:#991b1b">ناموفق</span>
+                  @else
+                    <span class="badge" style="padding:4px 12px;font-size:12px;background:#fef3c7;color:#92400e">در انتظار</span>
+                  @endif
+                </td>
+              </tr>
+            @empty
+              <tr>
+                <td colspan="4" style="text-align:center;padding:20px;color:var(--muted);font-size:13px">هنوز تراکنشی ثبت نشده است.</td>
+              </tr>
+            @endforelse
           </tbody>
         </table>
       </div>
