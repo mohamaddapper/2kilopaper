@@ -4,7 +4,7 @@
 <div class="page-wrapper" style="margin:24px 0 52px">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:20px">
     <div>
-      <h1 style="margin:0 0 6px;font-size:23px;color:var(--text)">{!! svg_icon('users', 20) !!} بانک کارجویان و متخصصین صنعت</h1>
+      <h1 style="margin:0 0 6px;font-size:23px;color:var(--text)">بانک کارجویان و متخصصین صنعت</h1>
       <p style="margin:0;font-size:13.5px;color:var(--muted)">اپراتورهای دستگاه، کارشناسان فروش، مدیران تولید و نیروهای فنی صنعت کاغذ، کارتن، چاپ و بسته‌بندی</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">

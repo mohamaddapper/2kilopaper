@@ -31,7 +31,6 @@
         <span>{!! svg_icon('search', 15) !!}</span>
         <span>نتایج جستجو: «{{ request('q') }}»</span>
       @else
-        <span>{!! svg_icon('factory', 15) !!}</span>
         <span>دایرکتوری کارخانجات و تولیدکنندگان</span>
       @endif
     </h1>

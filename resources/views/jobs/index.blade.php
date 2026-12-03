@@ -7,7 +7,7 @@
 <div style="margin:24px 0 16px">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
     <div>
-      <h1 style="margin:0 0 6px;font-size:24px;color:var(--text)">{!! svg_icon('briefcase', 15) !!} فرصت‌های شغلی صنعت کاغذ، چاپ و بسته‌بندی</h1>
+      <h1 style="margin:0 0 6px;font-size:24px;color:var(--text)">فرصت‌های شغلی صنعت کاغذ، چاپ و بسته‌بندی</h1>
       <p style="margin:0;color:var(--muted);font-size:14px">آگهی‌های استخدام کارشناس، مهندس، اپراتور خط تولید، تکنسین و کارگر فنی کارخانه</p>
     </div>
     @auth

@@ -88,7 +88,6 @@
   <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px 24px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
     <div>
       <h1 style="margin:0 0 6px;font-size:23px;font-weight:900;color:#0f172a;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span>{!! $category->role_icon !!}</span>
         <span>{{ $h1Title }}</span>
       </h1>
       <p style="margin:0;font-size:13.5px;color:#64748b">
