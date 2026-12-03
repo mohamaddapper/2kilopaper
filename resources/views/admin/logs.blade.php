@@ -53,6 +53,7 @@
                   'company.approve' => 'تایید شرکت',
                   'company.reject' => 'رد / تعلیق شرکت',
                   'company.update' => 'ویرایش شرکت',
+                  'company.upgrade_request' => 'درخواست ارتقای شرکت',
                   'company.delete' => 'حذف شرکت',
                   'company.note' => 'یادداشت شرکت',
                   'company.tier' => 'تغییر سطح اشتراک',
