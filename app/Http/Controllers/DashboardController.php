@@ -136,7 +136,12 @@ class DashboardController extends Controller
             ->latest('id')
             ->get();
 
-        return view('dashboard.index', compact('companies', 'jobs', 'totalApplications', 'recentApplications', 'savedCompanies', 'ownerAnalytics', 'myResumes', 'companyBanners'));
+        $myPayments = \App\Models\Payment::with('company')
+            ->where('user_id', auth()->id())
+            ->latest('id')
+            ->get();
+
+        return view('dashboard.index', compact('companies', 'jobs', 'totalApplications', 'recentApplications', 'savedCompanies', 'ownerAnalytics', 'myResumes', 'companyBanners', 'myPayments'));
     }
 
     public function toggleBookmark(Request $r, Company $company)

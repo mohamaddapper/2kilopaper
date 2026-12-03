@@ -77,6 +77,16 @@
 
   <!-- محتوای اصلی (ستون چپ در RTL) -->
   <div>
+    @if(session('success') || session('ok'))
+      <div style="padding:12px 16px;border-radius:10px;background:#dcfce7;border:1px solid #86efac;color:#166534;font-size:13.5px;font-weight:600;margin-bottom:16px">
+        {{ session('success') ?? session('ok') }}
+      </div>
+    @endif
+    @if(session('error'))
+      <div style="padding:12px 16px;border-radius:10px;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;font-size:13.5px;font-weight:600;margin-bottom:16px">
+        {{ session('error') }}
+      </div>
+    @endif
     <!-- تب ۱: داشبورد اصلی (دقیقاً مطابق طرح ارسالی) -->
     <div id="tab-dashboard" class="dashboard-tab-content">
       
@@ -748,6 +758,47 @@
             </div>
           </form>
         </div>
+
+      <!-- تاریخچه پرداخت‌های کاربر -->
+      <div class="dash-table-card" style="padding:18px 20px;margin-top:20px">
+        <h3 style="margin:0 0 12px;font-size:15.5px;font-weight:700;color:var(--text)">تاریخچه پرداخت‌های من</h3>
+        @if($myPayments->count() > 0)
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>شرکت</th>
+                <th>پلن</th>
+                <th>مبلغ</th>
+                <th>کد پیگیری</th>
+                <th style="text-align:center">وضعیت</th>
+                <th style="text-align:left">تاریخ</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach($myPayments as $p)
+                <tr>
+                  <td><b>{{ $p->company?->name ?? '—' }}</b></td>
+                  <td>{{ \App\Models\Payment::PLANS[$p->plan_key]['label'] ?? $p->plan_key }}</td>
+                  <td>{{ number_format($p->amount) }} تومان</td>
+                  <td style="direction:ltr;text-align:right">{{ $p->ref_id ?: '—' }}</td>
+                  <td style="text-align:center">
+                    @if($p->status === 'paid')
+                      <span class="badge" style="background:#dcfce7;color:#166534">موفق</span>
+                    @elseif($p->status === 'failed')
+                      <span class="badge" style="background:#fee2e2;color:#991b1b">ناموفق</span>
+                    @else
+                      <span class="badge" style="background:#fef3c7;color:#92400e">در انتظار</span>
+                    @endif
+                  </td>
+                  <td style="text-align:left;font-size:12px;color:var(--muted)">{{ $p->created_at->diffForHumans() }}</td>
+                </tr>
+              @endforeach
+            </tbody>
+          </table>
+        @else
+          <p style="margin:0;font-size:13px;color:var(--muted)">هنوز تراکنشی ثبت نشده است.</p>
+        @endif
+      </div>
       @endif
 
       <!-- ۱. کارت‌های اشتراک (۳ ماهه، ۶ ماهه، ۱ ساله) -->

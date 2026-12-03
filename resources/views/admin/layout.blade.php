@@ -447,6 +447,9 @@
         <a href="{{ route('admin.settings.index') }}" class="{{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
           <span class="nav-label">{!! svg_icon('settings', 16) !!} تنظیمات سایت</span>
         </a>
+        <a href="{{ route('admin.payments.index') }}" class="{{ request()->routeIs('admin.payments.*') ? 'active' : '' }}">
+          <span class="nav-label">{!! svg_icon('credit-card', 16) !!} تراکنش‌ها و پرداخت‌ها</span>
+        </a>
         @if($u->hasPermission('applications'))
           <a href="{{ route('admin.applications') }}" class="{{ request()->routeIs('admin.applications') ? 'active' : '' }}">
             <span class="nav-label">{!! svg_icon('users', 16) !!} رزومه‌های ارسالی</span>
