@@ -955,10 +955,12 @@
             <label for="short_link_input" style="font-size:14px;font-weight:700;color:#334155;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;margin:0">
               {!! svg_icon('link', 14) !!} لینک کوتاه
             </label>
-            <input type="text" id="short_link_input" value="{{ $shortDisplayUrl }}" data-copy-url="{{ $shortCopyUrl }}" readonly style="direction:ltr;text-align:left;background:#f8fafc;border:1px solid #cbd5e1;padding:7px 10px;border-radius:6px;font-size:14px;width:{{ strlen($shortDisplayUrl) + 2 }}ch;max-width:100%;flex:0 1 auto;color:#1e293b;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;box-sizing:border-box">
-            <button type="button" id="copy_short_link_btn" onclick="copyShortLink()" class="btn" title="کپی لینک کوتاه" aria-label="کپی لینک کوتاه" style="background:#0284c7;color:#fff;padding:7px 10px;cursor:pointer;flex-shrink:0;border-radius:6px;display:inline-flex;align-items:center;justify-content:center">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            </button>
+            <div style="display:flex;align-items:center;gap:8px;margin-right:auto">
+              <input type="text" id="short_link_input" value="{{ $shortDisplayUrl }}" data-copy-url="{{ $shortCopyUrl }}" readonly style="direction:ltr;text-align:left;background:#f8fafc;border:1px solid #cbd5e1;padding:7px 10px;border-radius:6px;font-size:14px;width:{{ strlen($shortDisplayUrl) + 2 }}ch;max-width:100%;flex:0 1 auto;color:#1e293b;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;box-sizing:border-box">
+              <button type="button" id="copy_short_link_btn" onclick="copyShortLink()" class="btn" title="کپی لینک کوتاه" aria-label="کپی لینک کوتاه" style="background:#0284c7;color:#fff;padding:7px 10px;cursor:pointer;flex-shrink:0;border-radius:6px;display:inline-flex;align-items:center;justify-content:center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
