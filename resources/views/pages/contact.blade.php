@@ -75,7 +75,7 @@
               <strong>پیام‌رسان بله</strong>
               <span>ble.ir/dokilopaper</span>
             </div>
-            <span class="ch-arrow">></span>
+            <span class="ch-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
           </a>
 
           <!-- تلگرام -->
@@ -85,7 +85,7 @@
               <strong>کانال و پشتیبانی تلگرام</strong>
               <span>t.me/dokilopaper</span>
             </div>
-            <span class="ch-arrow">></span>
+            <span class="ch-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
           </a>
 
           <!-- اینستاگرام -->
@@ -95,7 +95,7 @@
               <strong>صفحه رسمی اینستاگرام</strong>
               <span>@2kilopaper</span>
             </div>
-            <span class="ch-arrow">></span>
+            <span class="ch-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
           </a>
 
         </div>
