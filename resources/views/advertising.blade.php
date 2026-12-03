@@ -69,7 +69,7 @@
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
             <span class="badge bronze" style="font-size:12px;padding:4px 10px">{!! svg_icon('award', 15) !!} سطح ۳</span>
-            <span style="font-size:12px;color:var(--muted)">پایه ماهانه: ۱,۰۰۰,۰۰۰ تومان</span>
+            <span style="font-size:12px;color:var(--muted)">پایه ماهانه: {{ number_format($adPlans['bronze']['amount']) }} تومان</span>
           </div>
           <h3 style="margin:0 0 14px;font-size:18px;color:#78350f">ویژه برنزی</h3>
           <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px">
@@ -92,7 +92,7 @@
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
             <span class="badge silver" style="font-size:12px;padding:4px 10px">{!! svg_icon('award', 15) !!} سطح ۲</span>
-            <span style="font-size:12px;color:var(--muted)">پایه ماهانه: ۱,۵۰۰,۰۰۰ تومان</span>
+            <span style="font-size:12px;color:var(--muted)">پایه ماهانه: {{ number_format($adPlans['silver']['amount']) }} تومان</span>
           </div>
           <h3 style="margin:0 0 14px;font-size:18px;color:#334155">ویژه نقره‌ای</h3>
           <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px">
@@ -115,7 +115,7 @@
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
             <span class="badge gold" style="font-size:12px;padding:4px 12px;font-weight:800">{!! svg_icon('award', 15) !!} بالاترین اولویت</span>
-            <span style="font-size:12px;color:#854d0e">پایه ماهانه: ۲,۰۰۰,۰۰۰ تومان</span>
+            <span style="font-size:12px;color:#854d0e">پایه ماهانه: {{ number_format($adPlans['gold']['amount']) }} تومان</span>
           </div>
           <h3 style="margin:0 0 14px;font-size:18px;color:#854d0e">ویژه طلایی</h3>
           <p style="font-size:13px;color:#713f12;line-height:1.6;margin-bottom:16px">

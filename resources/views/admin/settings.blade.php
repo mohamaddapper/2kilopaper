@@ -21,7 +21,7 @@
       @foreach($plans as $key => $plan)
         <div>
           <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{{ $plan['label'] }}</label>
-          <input type="number" name="price_{{ $key }}" value="{{ $plan['amount'] }}" min="1000" required style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;box-sizing:border-box">
+          <input type="text" inputmode="numeric" class="price-format-input" name="price_{{ $key }}" value="{{ number_format($plan['amount']) }}" required style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;direction:ltr;text-align:left;box-sizing:border-box">
         </div>
       @endforeach
     </div>
@@ -63,4 +63,12 @@
     <button type="submit" class="btn" style="background:var(--admin-primary);padding:10px 28px;font-family:inherit;font-weight:700">ذخیره تنظیمات</button>
   </div>
 </form>
+<script>
+document.querySelectorAll('.price-format-input').forEach(function (el) {
+  el.addEventListener('input', function () {
+    const raw = el.value.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^0-9]/g, '');
+    el.value = raw ? Number(raw).toLocaleString('en-US') : '';
+  });
+});
+</script>
 @endsection

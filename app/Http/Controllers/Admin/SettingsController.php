@@ -22,6 +22,11 @@ class SettingsController extends Controller
 
     public function update(Request $request)
     {
+        foreach (['3m', '6m', '12m', 'bronze', 'silver', 'gold'] as $key) {
+            $raw = (string) $request->input("price_{$key}", '');
+            $request->merge(["price_{$key}" => (int) preg_replace('/[^0-9]/', '', $raw)]);
+        }
+
         $validated = $request->validate([
             'price_3m' => 'required|integer|min:1000',
             'price_6m' => 'required|integer|min:1000',
