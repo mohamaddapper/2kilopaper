@@ -1,4 +1,5 @@
 @extends('layouts.app', [
+@php $adPlans = \App\Models\Payment::getPlans(); @endphp
  'title' => 'تعرفه تبلیغات و پلن‌های ویژه | ۲ کیلو کاغذ',
  'description' => 'پلن‌های ویژه طلایی، نقره‌ای، برنزی و جایگاه‌های بنری تبلیغات در مرکز صنعت کاغذ، چاپ و بسته‌بندی ایران'
 ])
