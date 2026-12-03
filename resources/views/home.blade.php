@@ -1635,10 +1635,10 @@ html, body {
   box-shadow: 0 6px 18px rgba(31, 95, 168, 0.25);
 }
 .company-carousel-nav-btn.prev-btn {
-  right: 10px;
+  right: 20px;
 }
 .company-carousel-nav-btn.next-btn {
-  left: 10px;
+  left: 20px;
 }
 @media (max-width: 768px) {
   .company-carousel-nav-btn {
