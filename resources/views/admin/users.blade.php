@@ -8,11 +8,12 @@
       <h1 style="margin:0 0 6px;font-size:22px;color:#0f172a">{!! svg_icon('user', 16) !!} مدیریت کاربران و دسترسی همکاران</h1>
       <p style="margin:0;color:#64748b;font-size:13.5px">تعیین نقش همکاران، مجوزهای بخش‌به‌بخش و مشاهده آخرین زمان ورود</p>
     </div>
-    <form method="get" action="{{ route('admin.users') }}" style="display:flex;gap:8px">
-      <input type="text" name="q" value="{{ request('q') }}" placeholder="شماره تماس یا نام کاربر..." style="width:240px">
-      <button type="submit" class="btn small">جستجو</button>
-    </form>
   </div>
+
+  <form method="get" action="{{ route('admin.users') }}" class="admin-filter-grid" style="margin-bottom:20px">
+    <input type="text" name="q" value="{{ request('q') }}" placeholder="شماره تماس یا نام کاربر...">
+    <button type="submit" class="btn" style="background:var(--admin-primary);padding:9px 20px">جستجو</button>
+  </form>
 
   <div class="admin-table-card">
     <table class="admin-table">
