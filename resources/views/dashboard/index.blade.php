@@ -1048,13 +1048,8 @@
 
     <div id="tab-messages" class="dashboard-tab-content" style="display:none">
       <h2 style="margin:0 0 16px;font-size:18px">پیام‌ها و اعلان‌ها</h2>
-      <div class="dash-table-card" style="padding:20px">
-        <div class="dash-alert dash-alert-success" style="margin-bottom:10px">
-          شرکت «کاغذسازی آریا» با موفقیت توسط تیم نظارت تأیید و در دایرکتوری منتشر شد.
-        </div>
-        <div class="dash-alert dash-alert-danger" style="margin-bottom:0">
-          شرکت «بسته‌بندی پارس»: تصویر لوگوی ارسال‌شده کیفیت کافی ندارد، لطفاً فایل با کیفیت بالاتر بارگذاری نمایید.
-        </div>
+      <div class="dash-table-card" style="padding:36px;text-align:center;color:var(--muted)">
+        <p style="margin:0;font-size:14px">در حال حاضر پیام یا اعلان جدیدی ندارید.</p>
       </div>
     </div>
 
