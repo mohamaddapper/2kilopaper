@@ -1046,6 +1046,8 @@
       width: 100%;
       margin: 14px 0 0;
     }
+    .company-carousel-nav-btn.prev-btn { right: 6px !important; }
+    .company-carousel-nav-btn.next-btn { left: 6px !important; }
     .company-carousel-viewport {
       overflow-x: auto;
       scroll-behavior: smooth;
