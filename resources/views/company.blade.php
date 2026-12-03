@@ -1005,7 +1005,6 @@
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
         <div>
           <h2 style="margin:0;font-size:20px;font-weight:900;color:#0f172a;display:flex;align-items:center;gap:8px">
-            <span>{!! svg_icon('factory', 15) !!}</span>
             <span>شرکت‌های مشابه</span>
           </h2>
         </div>
@@ -1046,6 +1045,8 @@
       position: relative;
       width: 100%;
       margin: 14px 0 0;
+      padding: 0 22px;
+      box-sizing: border-box;
     }
     .company-carousel-viewport {
       overflow-x: auto;
