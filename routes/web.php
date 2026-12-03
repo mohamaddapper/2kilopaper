@@ -73,6 +73,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/dashboard/profile', [DashboardController::class, 'updateProfile'])->name('dashboard.profile');
     Route::post('/dashboard/upgrade-request', [DashboardController::class, 'requestUpgrade'])->name('dashboard.upgrade-request');
+    Route::post('/payment/pay', [\App\Http\Controllers\PaymentController::class, 'pay'])->name('payment.pay');
     Route::get('/dashboard/companies/create', [DashboardController::class, 'create'])->name('companies.create');
     Route::post('/dashboard/companies', [DashboardController::class, 'store'])->name('companies.store');
     Route::post('/companies/{company}/bookmark', [DashboardController::class, 'toggleBookmark'])->name('companies.bookmark');
@@ -102,6 +103,7 @@ Route::middleware('auth')->group(function () {
 Route::post('/track/company-click/{company}', [SiteController::class, 'trackCompanyClick'])->name('track.company.click');
 
 // پنل مدیریت ارشد سیستم
+Route::get('/payment/callback', [\App\Http\Controllers\PaymentController::class, 'callback'])->name('payment.callback');
 Route::get('/search-suggest', [SiteController::class, 'searchSuggest'])->name('search.suggest');
 Route::get('/c/{company:id}', fn(\App\Models\Company $company) => redirect()->route('company', $company, 301))->name('company.short');
 Route::get('/j/{job:id}', fn(\App\Models\JobPosting $job) => redirect()->route('jobs.show', $job, 301))->name('jobs.short');
