@@ -1074,17 +1074,17 @@
         <div class="dash-table-card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
           @foreach($dashboardAlerts as $alert)
             @php
-              $cls = match($alert['type']) {
-                'success' => 'dash-alert-success',
-                'danger' => 'dash-alert-danger',
-                'warning' => 'dash-alert-warning',
-                default => 'dash-alert-info',
+              $alertStyle = match($alert['type']) {
+                'success' => 'background:#dcfce7;border:1px solid #86efac;color:#166534;',
+                'danger' => 'background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;',
+                'warning' => 'background:#fef3c7;border:1px solid #fcd34d;color:#92400e;',
+                default => 'background:#e0f2fe;border:1px solid #7dd3fc;color:#0369a1;',
               };
             @endphp
-            <div class="dash-alert {{ $cls }}" style="margin-bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div class="dash-alert" style="{{ $alertStyle }}margin-bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:10px;font-size:13.5px;font-weight:600">
               <span>{{ $alert['text'] }}</span>
               @if(!empty($alert['time']))
-                <span style="font-size:11.5px;opacity:.75;white-space:nowrap">{{ $alert['time'] }}</span>
+                <span style="font-size:11.5px;opacity:.8;white-space:nowrap">{{ $alert['time'] }}</span>
               @endif
             </div>
           @endforeach
