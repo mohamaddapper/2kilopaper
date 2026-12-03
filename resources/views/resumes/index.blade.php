@@ -80,7 +80,7 @@
             $salFormatted = ($salClean !== '' && preg_match('/^[0-9,\s\/۰-۹]+$/u', $salRaw)) ? strtr(number_format((int)$salClean), ['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']) . ' تومان' : ($salRaw ?: 'توافقی');
           @endphp
           <span>حقوق: {{ $salFormatted }}</span>
-          <span style="color:var(--primary);font-weight:700">مشاهده رزومه ></span>
+          <span style="color:var(--primary);font-weight:700">مشاهده رزومه <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
         </div>
       </a>
     @empty

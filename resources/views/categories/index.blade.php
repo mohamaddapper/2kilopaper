@@ -64,7 +64,7 @@
             <a href="{{ $pillar->url }}" style="color:#0f172a;text-decoration:none">{{ $pillar->name }}</a>
           </h2>
           <a href="{{ $pillar->url }}" style="font-size:13px;font-weight:700;color:var(--primary);text-decoration:none">
-            مشاهده همه شرکت‌های این شاخه >
+            مشاهده همه شرکت‌های این شاخه <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </a>
         </div>
 

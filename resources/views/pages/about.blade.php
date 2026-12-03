@@ -123,7 +123,7 @@
       </div>
       <a href="{{ route('companies.create') }}" class="btn cta-action-btn">
         <span>ثبت شرکت در دایرکتوری</span>
-        <span>></span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
       </a>
     </div>
   </div>

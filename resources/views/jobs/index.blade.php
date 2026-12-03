@@ -169,7 +169,7 @@
             <div class="job-card-actions" style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:4px">
               <span style="font-size:12px;color:var(--muted)">{{ $job->created_at->diffForHumans() }}</span>
               <a href="{{ route('jobs.show', $job) }}" class="btn ghost small job-card-apply-btn" style="padding:7px 16px;font-size:13px;border-radius:8px">
-                مشاهده و ارسال رزومه >
+                مشاهده و ارسال رزومه <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg>
               </a>
             </div>
             <style>

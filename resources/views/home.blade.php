@@ -331,7 +331,7 @@
       <div class="promo-action">
         <a href="{{ route('directory', ['q' => 'نگین کوثر پارس']) }}" class="promo-btn">
           <span>اطلاعات تماس و استعلام</span>
-          <span>></span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
         </a>
       </div>
     </div>
@@ -344,7 +344,7 @@
       <div class="promo-action">
         <a href="#app-download" class="promo-btn">
           <span>دانلود مستقیم اپلیکیشن</span>
-          <span>></span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
         </a>
       </div>
     </div>
@@ -357,7 +357,7 @@
       <div class="promo-action">
         <a href="https://t.me" target="_blank" rel="noopener" class="promo-btn">
           <span>عضویت و دریافت پیامک</span>
-          <span>></span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
         </a>
       </div>
     </div>
@@ -370,7 +370,7 @@
       <div class="promo-action">
         <a href="{{ route('directory') }}" class="promo-btn">
           <span>شروع استعلام آنلاین</span>
-          <span>></span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
         </a>
       </div>
     </div>
@@ -470,7 +470,7 @@
           <span style="font-size:20px">{!! svg_icon('briefcase', 15) !!}</span>
           <h3 style="margin:0;font-size:17px;font-weight:800;color:#0f172a">فرصت‌های شغلی جدید</h3>
         </div>
-        <a href="{{ route('jobs.index') }}" style="font-size:13px;font-weight:700;color:var(--primary)">همه آگهی‌ها ></a>
+        <a href="{{ route('jobs.index') }}" style="font-size:13px;font-weight:700;color:var(--primary)">همه آگهی‌ها <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></a>
       </div>
 
       <div class="jobs-list">
@@ -512,7 +512,7 @@
           <span style="font-size:20px">{!! svg_icon('user', 15) !!}</span>
           <h3 style="margin:0;font-size:17px;font-weight:800;color:#0f172a">رزومه متخصصین و کارجویان</h3>
         </div>
-        <a href="{{ route('resumes.index') }}" style="font-size:13px;font-weight:700;color:var(--primary)">بانک کارجویان ></a>
+        <a href="{{ route('resumes.index') }}" style="font-size:13px;font-weight:700;color:var(--primary)">بانک کارجویان <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></a>
       </div>
 
       <div class="jobs-list">
@@ -633,7 +633,7 @@
     </div>
     <a href="{{ route('subscription.fee') }}" class="btn vip-cta-btn">
       <span>تعرفه‌های ویژه و اشتراک</span>
-      <span>></span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
     </a>
   </div>
 </section>
@@ -651,7 +651,7 @@
         <p class="dual-banner-desc">تولیدکننده انواع سینگل فیس فلوت‌های E, B, C, F در عرض ۱۰۰ تا ۱۶۰ سانتیمتر به صورت رول و شیت</p>
         <a href="{{ route('directory', ['q' => 'شهباز صنعت آسیا']) }}" class="btn dual-banner-btn">
           <span>مشاهده و سفارش</span>
-          <span>></span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
         </a>
       </div>
     </div>
@@ -664,7 +664,7 @@
         <p class="dual-banner-desc">تولید منعقدکننده‌های ویژه صنایع کاغذسازی، مقوا و تصفیه پساب کارخانجات با خلوص بالا و مطابق استاندارد</p>
         <a href="{{ route('directory', ['q' => 'سولفات']) }}" class="btn dual-banner-btn">
           <span>استعلام قیمت و ارسال نمونه</span>
-          <span>></span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
         </a>
       </div>
     </div>
@@ -712,7 +712,7 @@
       <p class="knowledge-desc">تفاوت مقاومت کارتن‌های فلوت B، C و ترکیب فلوت BC در برابر ضربه، ارتعاشات حمل‌ونقل و رطوبت سردخانه‌ها.</p>
       <div class="knowledge-link">
         <span>مطالعه راهنما</span>
-        <span>></span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
       </div>
     </div>
 
@@ -722,7 +722,7 @@
       <p class="knowledge-desc">چگونه با انتخاب ترکیب صحیح لایه‌های داخلی و خارجی، وزن بسته‌بندی را کاهش داده و استحکام جعبه را دوچندان کنیم؟</p>
       <div class="knowledge-link">
         <span>مطالعه راهنما</span>
-        <span>></span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
       </div>
     </div>
 
@@ -732,7 +732,7 @@
       <p class="knowledge-desc">بررسی اقتصادی تیراژ، رزولوشن مورد نیاز، سلفون‌کشی و یووی موضعی در بسته‌بندی محصولات صنایع غذایی و دارویی.</p>
       <div class="knowledge-link">
         <span>مطالعه راهنما</span>
-        <span>></span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
       </div>
     </div>
 

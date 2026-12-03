@@ -957,7 +957,7 @@
       @if($isLockedFree)
         <div style="margin-bottom:14px;padding:10px 14px;border-radius:8px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <span>تمامی فیلدهای این بخش (۵ عکس محصولات، کاتالوگ PDF و ویدیوی معرفی) با تهیه اشتراک ۳ ماهه، ۶ ماهه یا ۱ ساله فعال می‌شوند.</span>
-          <a href="{{ $company->exists ? route('dashboard') : route('companies.create') }}" style="font-weight:700;color:#b45309">تهیه اشتراک و فعال‌سازی ></a>
+          <a href="{{ $company->exists ? route('dashboard') : route('companies.create') }}" style="font-weight:700;color:#b45309">تهیه اشتراک و فعال‌سازی <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></a>
         </div>
       @endif
 

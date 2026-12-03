@@ -275,7 +275,7 @@
               <span>{!! svg_icon('briefcase', 15) !!} فرصت‌های شغلی و استخدام فعال</span>
               <span class="badge" style="background:#0284c7;color:#fff;font-size:11.5px;white-space:nowrap;flex-shrink:0">{{ $activeJobs->count() }} آگهی</span>
             </h3>
-            <a href="{{ route('jobs.index', ['q' => $company->name]) }}" style="font-size:12.5px;color:#0284c7;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0">مشاهده در کاریابی ></a>
+            <a href="{{ route('jobs.index', ['q' => $company->name]) }}" style="font-size:12.5px;color:#0284c7;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0">مشاهده در کاریابی <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></a>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:10px">
@@ -1011,7 +1011,7 @@
         @if($company->category)
           <a href="{{ $company->category->url }}" style="font-size:13px;font-weight:700;color:var(--primary);display:inline-flex;align-items:center;gap:4px">
             <span>مشاهده همه</span>
-            <span>></span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
           </a>
         @endif
       </div>
