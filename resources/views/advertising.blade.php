@@ -78,10 +78,10 @@
           </p>
 
           <div style="background:#f8fafc;padding:12px;border-radius:8px;font-size:13px;margin-bottom:16px">
-            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۱ ماهه:</span> <b>۱/۰۰۰/۰۰۰ تومان</b></div>
-            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۳ ماهه (۱۰٪ تخفیف):</span> <b>۲/۷۰۰/۰۰۰ تومان</b></div>
-            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۶ ماهه (۲۰٪ تخفیف):</span> <b>۴/۸۰۰/۰۰۰ تومان</b></div>
-            <div style="display:flex;justify-content:space-between;padding:4px 0;color:#16a34a;font-weight:700"><span>۱ ساله (۳۰٪ تخفیف):</span> <b>۸/۴۰۰/۰۰۰ تومان</b></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۱ ماهه:</span> <b>{{ number_format($adPlans['bronze']['amount']) }} تومان</b></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۳ ماهه (۱۰٪ تخفیف):</span> <b>{{ number_format(round($adPlans['bronze']['amount'] * 3 * 0.9)) }} تومان</b></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۶ ماهه (۲۰٪ تخفیف):</span> <b>{{ number_format(round($adPlans['bronze']['amount'] * 6 * 0.8)) }} تومان</b></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0;color:#16a34a;font-weight:700"><span>۱ ساله (۳۰٪ تخفیف):</span> <b>{{ number_format(round($adPlans['bronze']['amount'] * 12 * 0.7)) }} تومان</b></div>
           </div>
         </div>
 
@@ -101,10 +101,10 @@
           </p>
 
           <div style="background:#f8fafc;padding:12px;border-radius:8px;font-size:13px;margin-bottom:16px">
-            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۱ ماهه:</span> <b>۱/۵۰۰/۰۰۰ تومان</b></div>
-            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۳ ماهه (۱۰٪ تخفیف):</span> <b>۴/۰۵۰/۰۰۰ تومان</b></div>
-            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۶ ماهه (۲۰٪ تخفیف):</span> <b>۷/۲۰۰/۰۰۰ تومان</b></div>
-            <div style="display:flex;justify-content:space-between;padding:4px 0;color:#16a34a;font-weight:700"><span>۱ ساله (۳۰٪ تخفیف):</span> <b>۱۲/۶۰۰/۰۰۰ تومان</b></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۱ ماهه:</span> <b>{{ number_format($adPlans['silver']['amount']) }} تومان</b></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۳ ماهه (۱۰٪ تخفیف):</span> <b>{{ number_format(round($adPlans['silver']['amount'] * 3 * 0.9)) }} تومان</b></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۶ ماهه (۲۰٪ تخفیف):</span> <b>{{ number_format(round($adPlans['silver']['amount'] * 6 * 0.8)) }} تومان</b></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0;color:#16a34a;font-weight:700"><span>۱ ساله (۳۰٪ تخفیف):</span> <b>{{ number_format(round($adPlans['silver']['amount'] * 12 * 0.7)) }} تومان</b></div>
           </div>
         </div>
 
@@ -124,10 +124,10 @@
           </p>
 
           <div style="background:#fef9c3;padding:12px;border-radius:8px;font-size:13px;margin-bottom:16px;border:1px solid #fef08a">
-            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۱ ماهه:</span> <b>۲/۰۰۰/۰۰۰ تومان</b></div>
-            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۳ ماهه (۱۰٪ تخفیف):</span> <b>۵/۴۰۰/۰۰۰ تومان</b></div>
-            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۶ ماهه (۲۰٪ تخفیف):</span> <b>۹/۶۰۰/۰۰۰ تومان</b></div>
-            <div style="display:flex;justify-content:space-between;padding:4px 0;color:#854d0e;font-weight:800"><span>۱ ساله (۳۰٪ تخفیف):</span> <b>۱۶/۸۰۰/۰۰۰ تومان</b></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۱ ماهه:</span> <b>{{ number_format($adPlans['gold']['amount']) }} تومان</b></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۳ ماهه (۱۰٪ تخفیف):</span> <b>{{ number_format(round($adPlans['gold']['amount'] * 3 * 0.9)) }} تومان</b></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>۶ ماهه (۲۰٪ تخفیف):</span> <b>{{ number_format(round($adPlans['gold']['amount'] * 6 * 0.8)) }} تومان</b></div>
+            <div style="display:flex;justify-content:space-between;padding:4px 0;color:#854d0e;font-weight:800"><span>۱ ساله (۳۰٪ تخفیف):</span> <b>{{ number_format(round($adPlans['gold']['amount'] * 12 * 0.7)) }} تومان</b></div>
           </div>
         </div>
 
