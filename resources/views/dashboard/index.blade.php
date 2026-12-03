@@ -77,16 +77,6 @@
 
   <!-- محتوای اصلی (ستون چپ در RTL) -->
   <div>
-    @if(session('success') || session('ok'))
-      <div style="padding:12px 16px;border-radius:10px;background:#dcfce7;border:1px solid #86efac;color:#166534;font-size:13.5px;font-weight:600;margin-bottom:16px">
-        {{ session('success') ?? session('ok') }}
-      </div>
-    @endif
-    @if(session('error'))
-      <div style="padding:12px 16px;border-radius:10px;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;font-size:13.5px;font-weight:600;margin-bottom:16px">
-        {{ session('error') }}
-      </div>
-    @endif
     <!-- تب ۱: داشبورد اصلی (دقیقاً مطابق طرح ارسالی) -->
     <div id="tab-dashboard" class="dashboard-tab-content">
       
