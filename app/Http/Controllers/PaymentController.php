@@ -52,22 +52,22 @@ class PaymentController extends Controller
 
         $payment = Payment::where('authority', $authority)->first();
         if (!$payment) {
-            return redirect()->route('dashboard')->with('error', 'تراکنش یافت نشد.');
+            return redirect(route('dashboard') . '#subscription')->with('error', 'تراکنش یافت نشد.');
         }
 
         if ($payment->status === 'paid') {
-            return redirect()->route('dashboard')->with('success', 'این پرداخت قبلاً تأیید و فعال شده است.');
+            return redirect(route('dashboard') . '#subscription')->with('ok', 'این پرداخت قبلاً تأیید و فعال شده است.');
         }
 
         if ($status !== 'OK') {
             $payment->update(['status' => 'failed']);
-            return redirect()->route('dashboard')->with('error', 'پرداخت توسط شما لغو شد یا ناموفق بود.');
+            return redirect(route('dashboard') . '#subscription')->with('error', 'پرداخت توسط شما لغو شد یا ناموفق بود.');
         }
 
         $verify = $zarinpal->verify($payment->amount, $authority);
         if (!$verify['ok']) {
             $payment->update(['status' => 'failed']);
-            return redirect()->route('dashboard')->with('error', $verify['message']);
+            return redirect(route('dashboard') . '#subscription')->with('error', $verify['message']);
         }
 
         $payment->update([
@@ -99,6 +99,6 @@ class PaymentController extends Controller
             }
         }
 
-        return redirect()->route('dashboard')->with('success', 'پرداخت با موفقیت انجام شد و پکیج به‌صورت خودکار فعال گردید. کد پیگیری: ' . $verify['ref_id']);
+        return redirect(route('dashboard') . '#subscription')->with('ok', 'پرداخت با موفقیت انجام شد و پکیج به‌صورت خودکار فعال گردید. کد پیگیری: ' . $verify['ref_id']);
     }
 }
