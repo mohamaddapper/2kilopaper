@@ -1,5 +1,6 @@
 @php
   $isCreateFlow = ($mode ?? 'info') === 'create';
+  $subPlans = \App\Models\Payment::getPlans();
 @endphp
 
   <!-- بنر هدر و معرفی ارزش افزوده -->
