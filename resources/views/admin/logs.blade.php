@@ -7,25 +7,26 @@
       <h1 style="margin:0 0 6px;font-size:22px;color:#0f172a">{!! svg_icon('clock', 18) !!} گزارش فعالیت همکاران</h1>
       <p style="margin:0;color:#64748b;font-size:13.5px">ثبت دقیق تمام تغییرات، تأییدها، ردها و ویرایش‌های تیم مدیریت</p>
     </div>
-    <form method="get" action="{{ route('admin.logs') }}" style="display:flex;gap:8px;flex-wrap:wrap">
-      <select name="user_id" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px">
-        <option value="">همه همکاران</option>
-        @foreach($admins as $adm)
-          <option value="{{ $adm->id }}" @selected((int) request('user_id') === (int) $adm->id)>
-            {{ $adm->name ?: $adm->phone }} ({{ $adm->phone }})
-          </option>
-        @endforeach
-      </select>
-      <select name="action" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px">
-        <option value="">همه عملیات‌ها</option>
-        <option value="company." @selected(request('action') === 'company.')>عملیات شرکت‌ها</option>
-        <option value="category." @selected(request('action') === 'category.')>دسته‌بندی و سئو</option>
-        <option value="job." @selected(request('action') === 'job.')>آگهی‌های شغلی</option>
-        <option value="user." @selected(request('action') === 'user.')>کاربران و دسترسی‌ها</option>
-      </select>
-      <button type="submit" class="btn small">فیلتر</button>
-    </form>
   </div>
+
+  <form method="get" action="{{ route('admin.logs') }}" class="admin-filter-grid" style="margin-bottom:20px">
+    <select name="user_id">
+      <option value="">همه همکاران</option>
+      @foreach($admins as $adm)
+        <option value="{{ $adm->id }}" @selected((int) request('user_id') === (int) $adm->id)>
+          {{ $adm->name ?: $adm->phone }} ({{ $adm->phone }})
+        </option>
+      @endforeach
+    </select>
+    <select name="action">
+      <option value="">همه عملیات‌ها</option>
+      <option value="company." @selected(request('action') === 'company.')>عملیات شرکت‌ها</option>
+      <option value="category." @selected(request('action') === 'category.')>دسته‌بندی و سئو</option>
+      <option value="job." @selected(request('action') === 'job.')>آگهی‌های شغلی</option>
+      <option value="user." @selected(request('action') === 'user.')>کاربران و دسترسی‌ها</option>
+    </select>
+    <button type="submit" class="btn" style="background:var(--admin-primary);padding:9px 20px">فیلتر</button>
+  </form>
 
   <div class="admin-table-card">
     <table class="admin-table">
