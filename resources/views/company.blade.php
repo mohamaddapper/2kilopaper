@@ -1045,8 +1045,6 @@
       position: relative;
       width: 100%;
       margin: 14px 0 0;
-      padding: 0 22px;
-      box-sizing: border-box;
     }
     .company-carousel-viewport {
       overflow-x: auto;
