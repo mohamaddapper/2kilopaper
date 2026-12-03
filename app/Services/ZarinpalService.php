@@ -11,8 +11,9 @@ class ZarinpalService
 
     public function __construct()
     {
-        $this->merchantId = (string) env('ZARINPAL_MERCHANT_ID', '');
-        $this->sandbox = filter_var(env('ZARINPAL_SANDBOX', true), FILTER_VALIDATE_BOOLEAN);
+        $this->merchantId = (string) \App\Models\Setting::getValue('payment_merchant_id', env('ZARINPAL_MERCHANT_ID', ''));
+        $sandboxVal = \App\Models\Setting::getValue('payment_sandbox', env('ZARINPAL_SANDBOX', true));
+        $this->sandbox = filter_var($sandboxVal, FILTER_VALIDATE_BOOLEAN);
     }
 
     protected function apiBase(): string
@@ -51,7 +52,7 @@ class ZarinpalService
             return ['ok' => true, 'authority' => $json['data']['authority']];
         }
 
-        return ['ok' => false, 'message' => $json['errors']['message'] ?? 'خطا در اتصال به درگاه پرداخت زرین‌پال.'];
+        return ['ok' => false, 'message' => $json['errors']['message'] ?? 'خطا در اتصال به درگاه پرداخت آنلاین.'];
     }
 
     public function verify(int $amountToman, string $authority): array

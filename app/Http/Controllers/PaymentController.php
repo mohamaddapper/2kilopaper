@@ -20,7 +20,8 @@ class PaymentController extends Controller
             ->where('user_id', auth()->id())
             ->firstOrFail();
 
-        $plan = Payment::PLANS[$validated['plan_key']];
+        $plans = Payment::getPlans();
+        $plan = $plans[$validated['plan_key']];
 
         $payment = Payment::create([
             'user_id' => auth()->id(),
@@ -75,7 +76,8 @@ class PaymentController extends Controller
         ]);
 
         $company = $payment->company;
-        $plan = Payment::PLANS[$payment->plan_key] ?? null;
+        $plans = Payment::getPlans();
+        $plan = $plans[$payment->plan_key] ?? null;
 
         if ($company && $plan) {
             if ($plan['type'] === 'subscription') {

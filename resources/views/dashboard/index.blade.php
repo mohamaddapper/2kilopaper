@@ -645,7 +645,7 @@
         <!-- پرداخت آنلاین و فعال‌سازی آنی -->
         <div class="card" style="padding:18px 20px;background:#fff;border-radius:12px;border:1.5px solid #bfdbfe;margin-bottom:20px">
           <h3 style="margin:0 0 6px;font-size:15.5px;color:var(--text)">{!! svg_icon('credit-card', 16) !!} پرداخت آنلاین و فعال‌سازی آنی</h3>
-          <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">بلافاصله پس از پرداخت موفق در درگاه زرین‌پال، اشتراک یا پکیج ویژه به‌صورت خودکار روی شرکت شما فعال می‌شود.</p>
+          <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">بلافاصله پس از پرداخت موفق در درگاه پرداخت آنلاین، اشتراک یا پکیج ویژه به‌صورت خودکار روی شرکت شما فعال می‌شود.</p>
           <form method="post" action="{{ route('payment.pay') }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end">
             @csrf
             <div>
@@ -659,13 +659,13 @@
             <div>
               <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">انتخاب پلن اشتراک یا ویژه</label>
               <select name="plan_key" required style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
-                @foreach(\App\Models\Payment::PLANS as $key => $plan)
+                @foreach(\App\Models\Payment::getPlans() as $key => $plan)
                   <option value="{{ $key }}">{{ $plan['label'] }} — {{ number_format($plan['amount']) }} تومان</option>
                 @endforeach
               </select>
             </div>
             <div>
-              <button type="submit" class="btn" style="width:100%;height:42px;font-family:inherit;font-weight:700">پرداخت آنلاین با زرین‌پال</button>
+              <button type="submit" class="btn" style="width:100%;height:42px;font-family:inherit;font-weight:700">پرداخت آنلاین و فعال‌سازی آنی</button>
             </div>
           </form>
         </div>
