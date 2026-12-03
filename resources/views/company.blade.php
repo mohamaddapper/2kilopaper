@@ -54,7 +54,7 @@
         ->limit(2)
         ->get();
       if ($companyTopBanners->isNotEmpty()) {
-        \App\Models\Banner::whereIn('id', $companyTopBanners->pluck('id'))->increment('views_count');
+        \App\Models\Banner::recordViews($companyTopBanners);
       }
     @endphp
     @if($companyTopBanners->isNotEmpty())

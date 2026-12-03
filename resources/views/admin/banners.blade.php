@@ -77,7 +77,8 @@
         <th>جایگاه</th>
         <th>شرکت متصل</th>
         <th style="text-align:center">ترتیب</th>
-        <th style="text-align:center">نمایش</th>
+        <th style="text-align:center">نمایش کل</th>
+        <th style="text-align:center">نمایش یکتا</th>
         <th style="text-align:center">کلیک</th>
         <th style="text-align:center">نرخ کلیک</th>
         <th style="text-align:center">وضعیت</th>
@@ -101,6 +102,7 @@
           <td>{{ $b->company?->name ?? '—' }}</td>
           <td style="text-align:center;font-weight:700;color:var(--muted)">{{ $b->sort_order }}</td>
           <td style="text-align:center;font-weight:700">{{ number_format($b->views_count) }}</td>
+          <td style="text-align:center;font-weight:700;color:#10b981">{{ number_format($b->unique_views_count) }}</td>
           <td style="text-align:center;font-weight:700;color:#0284c7">{{ number_format($b->clicks_count) }}</td>
           <td style="text-align:center;font-weight:700;color:#16a34a">{{ $ctr }}٪</td>
           <td style="text-align:center">

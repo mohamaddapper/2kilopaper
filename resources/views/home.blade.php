@@ -23,7 +23,7 @@
           ->limit(5)
           ->get();
         if ($homeSliderBanners->isNotEmpty()) {
-          \App\Models\Banner::whereIn('id', $homeSliderBanners->pluck('id'))->increment('views_count');
+          \App\Models\Banner::recordViews($homeSliderBanners);
           $homeSliderBanners = $homeSliderBanners->reverse()->values();
         }
       @endphp
@@ -309,7 +309,7 @@
       ->limit(4)
       ->get();
     if ($homeBelowBanners->isNotEmpty()) {
-      \App\Models\Banner::whereIn('id', $homeBelowBanners->pluck('id'))->increment('views_count');
+      \App\Models\Banner::recordViews($homeBelowBanners);
     }
   @endphp
   @if($homeBelowBanners->isNotEmpty())

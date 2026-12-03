@@ -1028,7 +1028,8 @@
               <tr>
                 <th>بنر</th>
                 <th>جایگاه</th>
-                <th style="text-align:center">تعداد نمایش</th>
+                <th style="text-align:center">نمایش کل</th>
+                <th style="text-align:center">نمایش یکتا</th>
                 <th style="text-align:center">تعداد کلیک</th>
                 <th style="text-align:center">نرخ کلیک (CTR)</th>
               </tr>
@@ -1045,6 +1046,7 @@
                   </td>
                   <td>{{ \App\Models\Banner::POSITIONS[$banner->position] ?? $banner->position }}</td>
                   <td style="text-align:center;font-weight:700">{{ number_format($banner->views_count) }}</td>
+                  <td style="text-align:center;font-weight:700;color:#10b981">{{ number_format($banner->unique_views_count) }}</td>
                   <td style="text-align:center;font-weight:700;color:#0284c7">{{ number_format($banner->clicks_count) }}</td>
                   <td style="text-align:center;font-weight:700;color:#16a34a">{{ $ctr }}٪</td>
                 </tr>

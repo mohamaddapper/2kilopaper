@@ -20,6 +20,7 @@ class Banner extends Model
         'company_id',
         'sort_order',
         'views_count',
+        'unique_views_count',
         'clicks_count',
         'is_active',
     ];
@@ -36,5 +37,21 @@ class Banner extends Model
     public function scopeActive($query)
     {
         return $query->where('is_active', true);
+    }
+
+    public static function recordViews($banners): void
+    {
+        if ($banners->isEmpty()) {
+            return;
+        }
+        $ids = $banners->pluck('id')->all();
+        static::whereIn('id', $ids)->increment('views_count');
+
+        $viewed = session()->get('viewed_banner_ids', []);
+        $newIds = array_values(array_diff($ids, $viewed));
+        if (!empty($newIds)) {
+            static::whereIn('id', $newIds)->increment('unique_views_count');
+            session()->put('viewed_banner_ids', array_values(array_unique(array_merge($viewed, $newIds))));
+        }
     }
 }
