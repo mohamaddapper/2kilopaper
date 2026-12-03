@@ -91,7 +91,7 @@
         <span style="font-size:13px;color:var(--muted);font-weight:600;display:block">دوره کوتاه‌مدت</span>
         <h2 style="margin:6px 0 12px;font-size:20px;color:var(--text)">اشتراک ۳ ماهه</h2>
         <div style="font-size:24px;font-weight:800;color:var(--primary);margin-bottom:14px">
-          ۵/۰۰۰/۰۰۰ <span style="font-size:13px;font-weight:500;color:var(--muted)">تومان</span>
+          {{ number_format($subPlans['3m']['amount']) }} <span style="font-size:13px;font-weight:500;color:var(--muted)">تومان</span>
         </div>
         <p style="font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:16px">
           مدت زمان: ۹۰ روز · شروع پرقدرت با هزینه مناسب
@@ -121,7 +121,7 @@
         <span style="font-size:13px;color:var(--muted);font-weight:600;display:block">مدت بیشتر با تخفیف</span>
         <h2 style="margin:6px 0 12px;font-size:20px;color:var(--text)">اشتراک ۶ ماهه</h2>
         <div style="font-size:24px;font-weight:800;color:var(--primary);margin-bottom:14px">
-          ۷/۰۰۰/۰۰۰ <span style="font-size:13px;font-weight:500;color:var(--muted)">تومان</span>
+          {{ number_format($subPlans['6m']['amount']) }} <span style="font-size:13px;font-weight:500;color:var(--muted)">تومان</span>
         </div>
         <p style="font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:16px">
           مدت زمان: ۱۸۰ روز · فقط ۲ م.ت بیشتر برای دو برابر مدت
@@ -155,7 +155,7 @@
         <span style="font-size:13px;color:#854d0e;font-weight:700;display:block">کامل‌ترین پکیج سالانه</span>
         <h2 style="margin:6px 0 12px;font-size:20px;color:#713f12">اشتراک ۱ ساله</h2>
         <div style="font-size:24px;font-weight:800;color:#854d0e;margin-bottom:14px">
-          ۱۰/۰۰۰/۰۰۰ <span style="font-size:13px;font-weight:500;color:#a16207">تومان</span>
+          {{ number_format($subPlans['12m']['amount']) }} <span style="font-size:13px;font-weight:500;color:#a16207">تومان</span>
         </div>
         <p style="font-size:12.5px;color:#854d0e;border-bottom:1px solid #fef08a;padding-bottom:14px;margin-bottom:16px">
           مدت: ۳۶۵ روز · معادل ماهانه حدود ۸۳۳ هزار تومان!
