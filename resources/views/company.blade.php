@@ -1045,6 +1045,7 @@
       width: 100%;
       margin: 14px 0 0;
     }
+    .company-carousel-nav-btn { z-index: 2 !important; }
     .company-carousel-nav-btn.prev-btn { right: 20px !important; }
     .company-carousel-nav-btn.next-btn { left: 20px !important; }
     .company-carousel-viewport {

@@ -1622,7 +1622,7 @@ html, body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 10;
+  z-index: 2;
   color: #1e293b;
   transition: all 0.2s ease;
   user-select: none;
