@@ -65,6 +65,9 @@
       </a>
       <a href="javascript:void(0)" onclick="switchTab('messages')" id="nav-messages" class="dashboard-menu-link">
         <span>پیام‌ها و اعلان‌ها</span>
+        @if(isset($dashboardAlerts) && $dashboardAlerts->count() > 0)
+          <span class="badge" style="background:#eff6ff;color:var(--primary);font-size:11px;padding:2px 7px">{{ $dashboardAlerts->count() }}</span>
+        @endif
       </a>
       @if(auth()->user()->isAdmin())
         <hr style="margin:10px 0;border:none;border-top:1px solid #e2e8f0">
@@ -1048,9 +1051,27 @@
 
     <div id="tab-messages" class="dashboard-tab-content" style="display:none">
       <h2 style="margin:0 0 16px;font-size:18px">پیام‌ها و اعلان‌ها</h2>
-      <div class="dash-table-card" style="padding:36px;text-align:center;color:var(--muted)">
-        <p style="margin:0;font-size:14px">در حال حاضر پیام یا اعلان جدیدی ندارید.</p>
-      </div>
+      @if(isset($dashboardAlerts) && $dashboardAlerts->count() > 0)
+        <div class="dash-table-card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+          @foreach($dashboardAlerts as $alert)
+            @php
+              $cls = match($alert['type']) {
+                'success' => 'dash-alert-success',
+                'danger' => 'dash-alert-danger',
+                'warning' => 'dash-alert-warning',
+                default => 'dash-alert-info',
+              };
+            @endphp
+            <div class="dash-alert {{ $cls }}" style="margin-bottom:0">
+              {{ $alert['text'] }}
+            </div>
+          @endforeach
+        </div>
+      @else
+        <div class="dash-table-card" style="padding:36px;text-align:center;color:var(--muted)">
+          <p style="margin:0;font-size:14px">در حال حاضر پیام یا اعلان جدیدی ندارید.</p>
+        </div>
+      @endif
     </div>
 
     <!-- تب ۸: شرکت‌های ذخیره‌شده -->

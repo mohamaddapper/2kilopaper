@@ -141,7 +141,58 @@ class DashboardController extends Controller
             ->latest('id')
             ->get();
 
-        return view('dashboard.index', compact('companies', 'jobs', 'totalApplications', 'recentApplications', 'savedCompanies', 'ownerAnalytics', 'myResumes', 'companyBanners', 'myPayments'));
+        $dashboardAlerts = collect();
+        foreach ($companies as $c) {
+            if ($c->status === 'approved') {
+                $dashboardAlerts->push([
+                    'type' => 'success',
+                    'text' => "شرکت «{$c->name}» تأیید و در دایرکتوری منتشر شده است." . ($c->admin_note ? " ({$c->admin_note})" : ''),
+                ]);
+            } elseif ($c->status === 'rejected') {
+                $dashboardAlerts->push([
+                    'type' => 'danger',
+                    'text' => "شرکت «{$c->name}» رد یا تعلیق شده است." . ($c->admin_note ? " دلیل: {$c->admin_note}" : ''),
+                ]);
+            } elseif ($c->status === 'pending') {
+                $dashboardAlerts->push([
+                    'type' => 'warning',
+                    'text' => "شرکت «{$c->name}» در انتظار بررسی و تأیید مدیریت است.",
+                ]);
+            }
+
+            if ($c->subscription_expires_at && $c->subscription_expires_at->isFuture() && now()->diffInDays($c->subscription_expires_at, false) <= 7) {
+                $days = max(1, (int) now()->diffInDays($c->subscription_expires_at, false));
+                $dashboardAlerts->push([
+                    'type' => 'warning',
+                    'text' => "اشتراک شرکت «{$c->name}» تا {$days} روز دیگر به پایان می‌رسد.",
+                ]);
+            }
+            if ($c->tier_expires_at && $c->tier_expires_at->isFuture() && now()->diffInDays($c->tier_expires_at, false) <= 7) {
+                $days = max(1, (int) now()->diffInDays($c->tier_expires_at, false));
+                $dashboardAlerts->push([
+                    'type' => 'warning',
+                    'text' => "پکیج ویژه شرکت «{$c->name}» تا {$days} روز دیگر به پایان می‌رسد.",
+                ]);
+            }
+        }
+
+        $newAppsCount = $recentApplications->where('status', 'new')->count();
+        if ($newAppsCount > 0) {
+            $dashboardAlerts->push([
+                'type' => 'info',
+                'text' => "شما {$newAppsCount} رزومه جدید (بررسی‌نشده) برای آگهی‌های استخدام خود دریافت کرده‌اید.",
+            ]);
+        }
+
+        foreach ($myPayments->where('status', 'paid')->take(3) as $p) {
+            $planLabel = \App\Models\Payment::PLANS[$p->plan_key]['label'] ?? $p->plan_key;
+            $dashboardAlerts->push([
+                'type' => 'success',
+                'text' => "پرداخت {$planLabel} برای «" . ($p->company?->name ?? 'شرکت') . "» با کد پیگیری {$p->ref_id} با موفقیت ثبت شد.",
+            ]);
+        }
+
+        return view('dashboard.index', compact('companies', 'jobs', 'totalApplications', 'recentApplications', 'savedCompanies', 'ownerAnalytics', 'myResumes', 'companyBanners', 'myPayments', 'dashboardAlerts'));
     }
 
     public function toggleBookmark(Request $r, Company $company)
