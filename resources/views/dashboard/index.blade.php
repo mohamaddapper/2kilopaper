@@ -656,7 +656,7 @@
 
       @if($companies->count() > 0)
         <!-- پرداخت آنلاین و فعال‌سازی آنی -->
-        <div class="card" style="padding:18px 20px;background:#fff;border-radius:12px;border:1.5px solid #bfdbfe;margin-bottom:20px">
+        <div id="online_payment_box" class="card" style="padding:18px 20px;background:#fff;border-radius:12px;border:1.5px solid #bfdbfe;margin-bottom:20px">
           <h3 style="margin:0 0 6px;font-size:15.5px;color:var(--text)">{!! svg_icon('credit-card', 16) !!} پرداخت آنلاین و فعال‌سازی آنی</h3>
           <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">بلافاصله پس از پرداخت موفق در درگاه پرداخت آنلاین، اشتراک یا پکیج ویژه به‌صورت خودکار روی شرکت شما فعال می‌شود.</p>
           <form method="post" action="{{ route('payment.pay') }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end">
@@ -671,7 +671,7 @@
             </div>
             <div>
               <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">انتخاب پلن اشتراک یا ویژه</label>
-              <select name="plan_key" required style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+              <select name="plan_key" id="online_plan_select" required style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
                 @foreach(\App\Models\Payment::getPlans() as $key => $plan)
                   <option value="{{ $key }}">{{ $plan['label'] }} — {{ number_format($plan['amount']) }} تومان</option>
                 @endforeach
@@ -822,7 +822,7 @@
             </ul>
           </div>
           <div style="margin-top:16px">
-            <a href="tel:02128421075" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box">سفارش: ۰۲۱۲۸۴۲۱۰۷۵</a>
+            <button type="button" onclick="selectPlanForPayment('3m')" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit">سفارش اشتراک ۳ ماهه</button>
           </div>
         </div>
 
@@ -838,7 +838,7 @@
             </ul>
           </div>
           <div style="margin-top:16px">
-            <a href="tel:02128421075" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box">سفارش: ۰۲۱۲۸۴۲۱۰۷۵</a>
+            <button type="button" onclick="selectPlanForPayment('6m')" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit">سفارش اشتراک ۶ ماهه</button>
           </div>
         </div>
 
@@ -850,11 +850,10 @@
               <li>{!! svg_icon('check', 15) !!} تمام امکانات گالری، کاتالوگ و ویدیو</li>
               <li>{!! svg_icon('check', 15) !!} حذف کامل تبلیغات رقبا</li>
               <li>{!! svg_icon('check', 15) !!} بالاترین اولویت بین اشتراک‌ها</li>
-              <li>{!! svg_icon('check', 15) !!} نشان «اشتراک ۱ ساله» در صفحه شرکت</li>
             </ul>
           </div>
           <div style="margin-top:16px">
-            <a href="tel:02128421075" class="btn small" style="width:100%;text-align:center;box-sizing:border-box">سفارش اشتراک ۱ ساله</a>
+            <button type="button" onclick="selectPlanForPayment('12m')" class="btn small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit">سفارش اشتراک ۱ ساله</button>
           </div>
         </div>
 
@@ -863,43 +862,33 @@
       <!-- ۲. کارت‌های ویژه کردن تبلیغاتی (برنزی، نقره‌ای، طلایی) -->
       <h3 style="margin:0 0 14px;font-size:16px;color:var(--text)">۲. ویژه کردن تبلیغاتی (صدر نتایج جستجو و دسته‌بندی‌ها)</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:28px">
-        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1.5px solid #d97706">
-          <h4 style="margin:0 0 8px;font-size:16px;color:#b45309">{!! svg_icon('star-filled', 15) !!} ویژه برنزی</h4>
-          <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.8">قرارگیری بالاتر از همه اشتراک‌های ۱ ساله، ۶ ماهه، ۳ ماهه و شرکت‌های عادی + نشان برنزی.</p>
+        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1.5px solid #d97706;display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <h4 style="margin:0 0 8px;font-size:16px;color:#b45309">{!! svg_icon('star-filled', 15) !!} ویژه برنزی</h4>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.8">قرارگیری بالاتر از همه اشتراک‌های ۱ ساله، ۶ ماهه، ۳ ماهه و شرکت‌های عادی + نشان برنزی.</p>
+          </div>
+          <div style="margin-top:16px">
+            <button type="button" onclick="selectPlanForPayment('bronze')" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit;border-color:#d97706;color:#b45309">سفارش ویژه برنزی</button>
+          </div>
         </div>
-        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1.5px solid #94a3b8">
-          <h4 style="margin:0 0 8px;font-size:16px;color:#475569">{!! svg_icon('star-filled', 15) !!} ویژه نقره‌ای</h4>
-          <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.8">قرارگیری بالاتر از ویژه برنزی و تمام اشتراک‌ها در جستجو و دسته‌بندی‌ها + نشان نقره‌ای.</p>
+        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1.5px solid #94a3b8;display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <h4 style="margin:0 0 8px;font-size:16px;color:#475569">{!! svg_icon('star-filled', 15) !!} ویژه نقره‌ای</h4>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.8">قرارگیری بالاتر از ویژه برنزی و تمام اشتراک‌ها در جستجو و دسته‌بندی‌ها + نشان نقره‌ای.</p>
+          </div>
+          <div style="margin-top:16px">
+            <button type="button" onclick="selectPlanForPayment('silver')" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit">سفارش ویژه نقره‌ای</button>
+          </div>
         </div>
-        <div class="card" style="padding:20px;background:#fefce8;border-radius:12px;border:2px solid #eab308">
-          <h4 style="margin:0 0 8px;font-size:16px;color:#713f12">{!! svg_icon('star-filled', 15) !!} ویژه طلایی (رتبه ۱)</h4>
-          <p style="margin:0;font-size:12.5px;color:#854d0e;line-height:1.8">بالاترین جایگاه ممکن در صفحه اصلی، جستجو و تمام دسته‌بندی‌ها + نشان طلایی اختصاصی.</p>
+        <div class="card" style="padding:20px;background:#fefce8;border-radius:12px;border:2px solid #eab308;display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <h4 style="margin:0 0 8px;font-size:16px;color:#713f12">{!! svg_icon('star-filled', 15) !!} ویژه طلایی (رتبه ۱)</h4>
+            <p style="margin:0;font-size:12.5px;color:#854d0e;line-height:1.8">بالاترین جایگاه ممکن در صفحه اصلی، جستجو و تمام دسته‌بندی‌ها + نشان طلایی.</p>
+          </div>
+          <div style="margin-top:16px">
+            <button type="button" onclick="selectPlanForPayment('gold')" class="btn small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit;background:#d97706">سفارش ویژه طلایی</button>
+          </div>
         </div>
-      </div>
-
-      <!-- تاریخچه پرداخت -->
-      <div class="dash-table-card" style="overflow:visible">
-        <div style="padding:14px 18px;border-bottom:1px solid var(--border)">
-          <h3 style="margin:0;font-size:15px;color:var(--text)">تاریخچه تراکنش‌ها و پرداخت‌ها</h3>
-        </div>
-        <table class="dash-table">
-          <thead>
-            <tr>
-              <th>تاریخ</th>
-              <th>شرح</th>
-              <th>مبلغ</th>
-              <th style="text-align:center">وضعیت</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style="color:#475569">—</td>
-              <td style="color:var(--muted)">تراکنشی ثبت نشده است</td>
-              <td>—</td>
-              <td style="text-align:center"><span class="badge" style="background:#f1f5f9;color:#64748b">—</span></td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
 
@@ -1100,7 +1089,7 @@
     <div id="tab-saved" class="dashboard-tab-content" style="display:none">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px">
         <div>
-          <h2 style="margin:0 0 6px;font-size:18px;color:#1e293b">{!! svg_icon('star-filled', 15) !!} شرکت‌های ذخیره‌شده و برگزیده</h2>
+          <h2 style="margin:0 0 6px;font-size:18px;color:#1e293b">{!! svg_icon('bookmark', 15) !!} شرکت‌های ذخیره‌شده</h2>
           <p style="margin:0;font-size:13px;color:var(--muted)">شرکت‌ها و کارخانجاتی که برای دسترسی سریع به میز کار خود اضافه کرده‌اید</p>
         </div>
         <a href="{{ route('directory') }}" class="btn ghost small" style="font-size:13px;padding:6px 14px">
@@ -1273,6 +1262,12 @@ document.addEventListener('click', function () {
 @if($companies->count() > 0 && isset($ownerAnalytics))
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script>
+function selectPlanForPayment(planKey) {
+  const sel = document.getElementById('online_plan_select');
+  const box = document.getElementById('online_payment_box');
+  if (sel) sel.value = planKey;
+  if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 let alertsMarkedRead = {{ ($unreadAlertsCount ?? 0) === 0 ? 'true' : 'false' }};
 function markAllAlertsRead() {
   const badge = document.getElementById('nav-messages-badge');
