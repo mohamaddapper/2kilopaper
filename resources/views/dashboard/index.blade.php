@@ -1077,8 +1077,11 @@
                 default => 'dash-alert-info',
               };
             @endphp
-            <div class="dash-alert {{ $cls }}" style="margin-bottom:0">
-              {{ $alert['text'] }}
+            <div class="dash-alert {{ $cls }}" style="margin-bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <span>{{ $alert['text'] }}</span>
+              @if(!empty($alert['time']))
+                <span style="font-size:11.5px;opacity:.75;white-space:nowrap">{{ $alert['time'] }}</span>
+              @endif
             </div>
           @endforeach
         </div>

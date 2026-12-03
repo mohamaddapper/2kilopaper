@@ -143,22 +143,29 @@ class DashboardController extends Controller
 
         $dashboardAlerts = collect();
         foreach ($companies as $c) {
+            $cTime = $c->updated_at ?? $c->created_at ?? now();
             if ($c->status === 'approved') {
                 $dashboardAlerts->push([
                     'id' => "company_{$c->id}_approved",
                     'type' => 'success',
+                    'ts' => $cTime->timestamp,
+                    'time' => $cTime->diffForHumans(),
                     'text' => "شرکت «{$c->name}» تأیید و در دایرکتوری منتشر شده است." . ($c->admin_note ? " ({$c->admin_note})" : ''),
                 ]);
             } elseif ($c->status === 'rejected') {
                 $dashboardAlerts->push([
                     'id' => "company_{$c->id}_rejected",
                     'type' => 'danger',
+                    'ts' => $cTime->timestamp,
+                    'time' => $cTime->diffForHumans(),
                     'text' => "شرکت «{$c->name}» رد یا تعلیق شده است." . ($c->admin_note ? " دلیل: {$c->admin_note}" : ''),
                 ]);
             } elseif ($c->status === 'pending') {
                 $dashboardAlerts->push([
                     'id' => "company_{$c->id}_pending",
                     'type' => 'warning',
+                    'ts' => $cTime->timestamp,
+                    'time' => $cTime->diffForHumans(),
                     'text' => "شرکت «{$c->name}» در انتظار بررسی و تأیید مدیریت است.",
                 ]);
             }
@@ -168,6 +175,8 @@ class DashboardController extends Controller
                 $dashboardAlerts->push([
                     'id' => "sub_exp_{$c->id}_" . $c->subscription_expires_at->format('Ymd'),
                     'type' => 'warning',
+                    'ts' => now()->timestamp,
+                    'time' => 'امروز',
                     'text' => "اشتراک شرکت «{$c->name}» تا {$days} روز دیگر به پایان می‌رسد.",
                 ]);
             }
@@ -176,6 +185,8 @@ class DashboardController extends Controller
                 $dashboardAlerts->push([
                     'id' => "tier_exp_{$c->id}_" . $c->tier_expires_at->format('Ymd'),
                     'type' => 'warning',
+                    'ts' => now()->timestamp,
+                    'time' => 'امروز',
                     'text' => "پکیج ویژه شرکت «{$c->name}» تا {$days} روز دیگر به پایان می‌رسد.",
                 ]);
             }
@@ -183,9 +194,13 @@ class DashboardController extends Controller
 
         $newAppsCount = $recentApplications->where('status', 'new')->count();
         if ($newAppsCount > 0) {
+            $latestApp = $recentApplications->where('status', 'new')->first();
+            $appTime = $latestApp?->created_at ?? now();
             $dashboardAlerts->push([
                 'id' => "apps_new_{$newAppsCount}",
                 'type' => 'info',
+                'ts' => $appTime->timestamp,
+                'time' => $appTime->diffForHumans(),
                 'text' => "شما {$newAppsCount} رزومه جدید (بررسی‌نشده) برای آگهی‌های استخدام خود دریافت کرده‌اید.",
             ]);
         }
@@ -195,6 +210,8 @@ class DashboardController extends Controller
             $dashboardAlerts->push([
                 'id' => "payment_{$p->id}",
                 'type' => 'success',
+                'ts' => $p->created_at->timestamp,
+                'time' => $p->created_at->diffForHumans(),
                 'text' => "پرداخت {$planLabel} برای «" . ($p->company?->name ?? 'شرکت') . "» با کد پیگیری {$p->ref_id} با موفقیت ثبت شد.",
             ]);
         }
@@ -208,9 +225,13 @@ class DashboardController extends Controller
             $dashboardAlerts->push([
                 'id' => "admin_msg_{$msg->id}",
                 'type' => $msg->type ?: 'info',
+                'ts' => $msg->created_at->timestamp,
+                'time' => $msg->created_at->diffForHumans(),
                 'text' => ($msg->title ? "{$msg->title}: " : '') . $msg->message,
             ]);
         }
+
+        $dashboardAlerts = $dashboardAlerts->sortByDesc('ts')->values();
 
         $readAlertIds = json_decode((string) \App\Models\Setting::getValue('user_read_alerts_' . auth()->id(), '[]'), true) ?: [];
         $unreadAlertsCount = $dashboardAlerts->whereNotIn('id', $readAlertIds)->count();
@@ -456,6 +477,10 @@ class DashboardController extends Controller
             return redirect()->route('dashboard')->with('ok', "اطلاعات شرکت «{$company->name}» ثبت شد و پس از بررسی و تایید منتشر خواهد شد.");
         }
 
+        if ((int) $company->user_id !== (int) $r->user()->id && $r->user()->isAdmin()) {
+            \App\Models\AdminLog::record('company.update', "ویرایش اطلاعات شرکت «{$company->name}»", 'company', $company->id);
+        }
+
         $returnTo = (string) ($r->input('return_to') ?: $r->input('redirect_to', ''));
         if ($returnTo !== '') {
             $appHost = parse_url(url('/'), PHP_URL_HOST);
@@ -471,10 +496,6 @@ class DashboardController extends Controller
                 }
                 return redirect($returnTo)->with('ok', "اطلاعات شرکت «{$company->name}» با موفقیت ویرایش و ذخیره شد.");
             }
-        }
-
-        if ((int) $company->user_id !== (int) $r->user()->id && $r->user()->isAdmin()) {
-            \App\Models\AdminLog::record('company.update', "ویرایش اطلاعات شرکت «{$company->name}»", 'company', $company->id);
         }
 
         if ($r->user()->isAdmin()) {
