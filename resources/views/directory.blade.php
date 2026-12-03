@@ -138,7 +138,6 @@
   <div id="manualLoadMoreWrap" style="text-align:center;margin:24px 0 32px">
     <button type="button" id="loadMoreBtn" class="btn" style="padding:12px 34px;font-size:14px;font-weight:800;border-radius:10px;display:inline-flex;align-items:center;gap:8px" onclick="loadNextDirectoryPage()">
       <span>مشاهده شرکت‌های بیشتر</span>
-      <span style="font-size:16px">↓</span>
     </button>
   </div>
 @endif
@@ -325,7 +324,7 @@
  if (loadBtn) {
  loadBtn.disabled = false;
  loadBtn.style.opacity = '1';
- loadBtn.innerHTML = '<span>مشاهده شرکت‌های بیشتر</span> <span style="font-size:16px">↓</span>';
+ loadBtn.innerHTML = '<span>مشاهده شرکت‌های بیشتر</span>';
  }
  }
  })

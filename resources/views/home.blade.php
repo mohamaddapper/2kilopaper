@@ -1367,7 +1367,7 @@
   gap: 20px;
 }
 html, body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 .jobs-col {
