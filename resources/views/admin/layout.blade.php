@@ -450,6 +450,9 @@
         <a href="{{ route('admin.payments.index') }}" class="{{ request()->routeIs('admin.payments.*') ? 'active' : '' }}">
           <span class="nav-label">{!! svg_icon('credit-card', 16) !!} تراکنش‌ها و پرداخت‌ها</span>
         </a>
+        <a href="{{ route('admin.user-messages.index') }}" class="{{ request()->routeIs('admin.user-messages.*') ? 'active' : '' }}">
+          <span class="nav-label">{!! svg_icon('mail', 16) !!} ارسال پیام به کاربران</span>
+        </a>
         @if($u->hasPermission('applications'))
           <a href="{{ route('admin.applications') }}" class="{{ request()->routeIs('admin.applications') ? 'active' : '' }}">
             <span class="nav-label">{!! svg_icon('users', 16) !!} رزومه‌های ارسالی</span>

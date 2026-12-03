@@ -199,6 +199,19 @@ class DashboardController extends Controller
             ]);
         }
 
+        $adminUserMessages = \App\Models\UserMessage::whereNull('user_id')
+            ->orWhere('user_id', auth()->id())
+            ->latest('id')
+            ->take(10)
+            ->get();
+        foreach ($adminUserMessages as $msg) {
+            $dashboardAlerts->push([
+                'id' => "admin_msg_{$msg->id}",
+                'type' => $msg->type ?: 'info',
+                'text' => ($msg->title ? "{$msg->title}: " : '') . $msg->message,
+            ]);
+        }
+
         $readAlertIds = json_decode((string) \App\Models\Setting::getValue('user_read_alerts_' . auth()->id(), '[]'), true) ?: [];
         $unreadAlertsCount = $dashboardAlerts->whereNotIn('id', $readAlertIds)->count();
 

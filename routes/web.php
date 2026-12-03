@@ -123,6 +123,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/settings', [\App\Http\Controllers\Admin\SettingsController::class, 'index'])->name('settings.index');
     Route::put('/settings', [\App\Http\Controllers\Admin\SettingsController::class, 'update'])->name('settings.update');
     Route::get('/payments', [\App\Http\Controllers\Admin\PaymentController::class, 'index'])->name('payments.index');
+    Route::get('/user-messages', [\App\Http\Controllers\Admin\UserMessageController::class, 'index'])->name('user-messages.index');
+    Route::post('/user-messages', [\App\Http\Controllers\Admin\UserMessageController::class, 'store'])->name('user-messages.store');
+    Route::delete('/user-messages/{userMessage}', [\App\Http\Controllers\Admin\UserMessageController::class, 'destroy'])->name('user-messages.destroy');
     Route::get('/', [\App\Http\Controllers\Admin\AdminController::class, 'dashboard'])->name('dashboard');
     Route::get('/analytics', [\App\Http\Controllers\Admin\AdminController::class, 'analytics'])->middleware('admin:analytics')->name('analytics');
     Route::get('/logs', [\App\Http\Controllers\Admin\AdminController::class, 'logs'])->middleware('admin:logs')->name('logs');
