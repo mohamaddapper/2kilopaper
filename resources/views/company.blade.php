@@ -971,7 +971,6 @@
     <section class="affiliate-companies-section" style="margin-top:14px;margin-bottom:20px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
         <h2 style="margin:0;font-size:20px;font-weight:900;color:#0f172a;display:flex;align-items:center;gap:8px">
-          <span>{!! svg_icon('building', 16) !!}</span>
           <span>شرکت‌های وابسته</span>
         </h2>
         <span class="badge" style="background:#eef3f9;color:var(--primary);font-weight:700">{{ $affiliateCompanies->count() }} مجموعه مرتبط</span>
