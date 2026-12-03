@@ -689,15 +689,17 @@
                   @else
                     <span class="badge" style="background:#f1f5f9;color:#64748b;font-size:11px">عادی (بدون ویژه)</span>
                   @endif
-                  @if($c->tier_expires_at)
-                    <span style="color:#0284c7">تا {{ $c->tier_expires_at->format('Y/m/d') }}</span>
+                  @if($c->tier_expires_at && $c->tier_expires_at->isFuture())
+                    @php $tierDaysLeft = max(1, (int) now()->diffInDays($c->tier_expires_at, false)); @endphp
+                    <span style="color:#0284c7;font-weight:700">({{ number_format($tierDaysLeft) }} روز باقی‌مانده)</span>
                   @endif
 
                   <span style="margin-right:8px">اشتراک:</span>
                   @if($c->activeSubscription())
                     <span class="badge ok" style="font-size:11px">{!! svg_icon('check', 14) !!} {{ $c->subscriptionLabel() }}</span>
-                    @if($c->subscription_expires_at)
-                      <span style="color:#16a34a">تا {{ $c->subscription_expires_at->format('Y/m/d') }}</span>
+                    @if($c->subscription_expires_at && $c->subscription_expires_at->isFuture())
+                      @php $subDaysLeft = max(1, (int) now()->diffInDays($c->subscription_expires_at, false)); @endphp
+                      <span style="color:#16a34a;font-weight:700">({{ number_format($subDaysLeft) }} روز باقی‌مانده)</span>
                     @endif
                   @else
                     <span class="badge" style="background:#f1f5f9;color:#64748b;font-size:11px">بدون اشتراک</span>

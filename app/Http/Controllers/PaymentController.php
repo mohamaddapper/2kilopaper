@@ -81,14 +81,20 @@ class PaymentController extends Controller
 
         if ($company && $plan) {
             if ($plan['type'] === 'subscription') {
+                $baseDate = ($company->subscription_expires_at && $company->subscription_expires_at->isFuture())
+                    ? $company->subscription_expires_at->copy()
+                    : now();
                 $company->update([
                     'subscription_plan' => $payment->plan_key,
-                    'subscription_expires_at' => now()->addMonths($plan['months']),
+                    'subscription_expires_at' => $baseDate->addMonths($plan['months']),
                 ]);
             } elseif ($plan['type'] === 'tier') {
+                $baseDate = ($company->tier_expires_at && $company->tier_expires_at->isFuture())
+                    ? $company->tier_expires_at->copy()
+                    : now();
                 $company->update([
                     'tier' => $payment->plan_key,
-                    'tier_expires_at' => now()->addDays($plan['days']),
+                    'tier_expires_at' => $baseDate->addDays($plan['days']),
                 ]);
             }
         }
