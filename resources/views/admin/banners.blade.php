@@ -79,7 +79,8 @@
         <th style="text-align:center">ترتیب</th>
         <th style="text-align:center">نمایش کل</th>
         <th style="text-align:center">نمایش یکتا</th>
-        <th style="text-align:center">کلیک</th>
+        <th style="text-align:center">کلیک کل</th>
+        <th style="text-align:center">کلیک یکتا</th>
         <th style="text-align:center">نرخ کلیک</th>
         <th style="text-align:center">وضعیت</th>
         <th style="text-align:left">عملیات</th>
@@ -104,6 +105,7 @@
           <td style="text-align:center;font-weight:700">{{ number_format($b->views_count) }}</td>
           <td style="text-align:center;font-weight:700;color:#10b981">{{ number_format($b->unique_views_count) }}</td>
           <td style="text-align:center;font-weight:700;color:#0284c7">{{ number_format($b->clicks_count) }}</td>
+          <td style="text-align:center;font-weight:700;color:#6366f1">{{ number_format($b->unique_clicks_count) }}</td>
           <td style="text-align:center;font-weight:700;color:#16a34a">{{ $ctr }}٪</td>
           <td style="text-align:center">
             <form method="post" action="{{ route('admin.banners.toggle', $b) }}" style="display:inline">
@@ -129,7 +131,7 @@
         </tr>
       @empty
         <tr>
-          <td colspan="10" style="text-align:center;padding:32px;color:var(--muted)">هنوز بنری ثبت نشده است.</td>
+          <td colspan="11" style="text-align:center;padding:32px;color:var(--muted)">هنوز بنری ثبت نشده است.</td>
         </tr>
       @endforelse
     </tbody>

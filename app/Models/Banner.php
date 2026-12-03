@@ -22,6 +22,7 @@ class Banner extends Model
         'views_count',
         'unique_views_count',
         'clicks_count',
+        'unique_clicks_count',
         'is_active',
     ];
 
