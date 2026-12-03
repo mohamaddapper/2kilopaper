@@ -1251,11 +1251,11 @@ document.addEventListener('click', function () {
 @if($companies->count() > 0 && isset($ownerAnalytics))
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script>
-const tierBasePrices = @json([
+const tierBasePrices = {{ \Illuminate\Support\Js::from([
   'bronze' => $payPlans['bronze']['amount'] ?? 600000,
   'silver' => $payPlans['silver']['amount'] ?? 1200000,
   'gold' => $payPlans['gold']['amount'] ?? 2000000,
-]);
+]) }};
 function syncOnlinePaymentForm() {
   const cat = document.getElementById('online_pay_category')?.value || 'subscription';
   const wrapSub = document.getElementById('wrap_sub_plan');
