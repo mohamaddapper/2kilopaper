@@ -14,6 +14,7 @@ class PaymentController extends Controller
         $validated = $request->validate([
             'company_id' => 'required|exists:companies,id',
             'plan_key' => 'required|in:' . implode(',', array_keys(Payment::PLANS)),
+            'duration_months' => 'nullable|integer|in:1,3,6,12',
         ]);
 
         $company = Company::where('id', $validated['company_id'])
@@ -22,18 +23,32 @@ class PaymentController extends Controller
 
         $plans = Payment::getPlans();
         $plan = $plans[$validated['plan_key']];
+        $amount = $plan['amount'];
+        $months = (int) ($validated['duration_months'] ?? 1);
+        $durationLabel = '';
+
+        if ($plan['type'] === 'tier') {
+            $discount = match ($months) {
+                3 => 0.9,
+                6 => 0.8,
+                12 => 0.7,
+                default => 1.0,
+            };
+            $amount = (int) round($plan['amount'] * $months * $discount);
+            $durationLabel = " ({$months} ماهه)";
+        }
 
         $payment = Payment::create([
             'user_id' => auth()->id(),
             'company_id' => $company->id,
             'type' => $plan['type'],
             'plan_key' => $validated['plan_key'],
-            'amount' => $plan['amount'],
+            'amount' => $amount,
             'status' => 'pending',
         ]);
 
-        $desc = $plan['label'] . ' - ' . $company->name;
-        $res = $zarinpal->request($plan['amount'], $desc, route('payment.callback'), auth()->user()?->phone);
+        $desc = $plan['label'] . $durationLabel . ' - ' . $company->name;
+        $res = $zarinpal->request($amount, $desc, route('payment.callback'), auth()->user()?->phone);
 
         if (!$res['ok']) {
             $payment->update(['status' => 'failed']);
@@ -92,9 +107,17 @@ class PaymentController extends Controller
                 $baseDate = ($company->tier_expires_at && $company->tier_expires_at->isFuture())
                     ? $company->tier_expires_at->copy()
                     : now();
+                $baseAmount = max(1, (int) $plan['amount']);
+                $months = 1;
+                foreach ([12 => 0.7, 6 => 0.8, 3 => 0.9] as $m => $disc) {
+                    if (abs($payment->amount - (int) round($baseAmount * $m * $disc)) <= 10) {
+                        $months = $m;
+                        break;
+                    }
+                }
                 $company->update([
                     'tier' => $payment->plan_key,
-                    'tier_expires_at' => $baseDate->addDays($plan['days']),
+                    'tier_expires_at' => $baseDate->addDays($months * 30),
                 ]);
             }
         }

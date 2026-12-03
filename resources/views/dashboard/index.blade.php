@@ -654,36 +654,6 @@
         </div>
       </div>
 
-      @if($companies->count() > 0)
-        <!-- پرداخت آنلاین و فعال‌سازی آنی -->
-        <div id="online_payment_box" class="card" style="padding:18px 20px;background:#fff;border-radius:12px;border:1.5px solid #bfdbfe;margin-bottom:20px">
-          <h3 style="margin:0 0 6px;font-size:15.5px;color:var(--text)">{!! svg_icon('credit-card', 16) !!} پرداخت آنلاین و فعال‌سازی آنی</h3>
-          <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">بلافاصله پس از پرداخت موفق در درگاه پرداخت آنلاین، اشتراک یا پکیج ویژه به‌صورت خودکار روی شرکت شما فعال می‌شود.</p>
-          <form method="post" action="{{ route('payment.pay') }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end">
-            @csrf
-            <div>
-              <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">انتخاب شرکت</label>
-              <select name="company_id" required style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
-                @foreach($companies as $c)
-                  <option value="{{ $c->id }}">{{ $c->name }}</option>
-                @endforeach
-              </select>
-            </div>
-            <div>
-              <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">انتخاب پلن اشتراک یا ویژه</label>
-              <select name="plan_key" id="online_plan_select" required style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
-                @foreach(\App\Models\Payment::getPlans() as $key => $plan)
-                  <option value="{{ $key }}">{{ $plan['label'] }} — {{ number_format($plan['amount']) }} تومان</option>
-                @endforeach
-              </select>
-            </div>
-            <div>
-              <button type="submit" class="btn" style="width:100%;height:42px;font-family:inherit;font-weight:700">پرداخت آنلاین و فعال‌سازی آنی</button>
-            </div>
-          </form>
-        </div>
-      @endif
-
       <!-- وضعیت اشتراک و ویژه شرکت‌های کاربر -->
       @if($companies->count() > 0)
         <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px">
@@ -721,7 +691,7 @@
               </div>
 
               <div>
-                <a href="#upgrade_request_box" onclick="document.getElementById('upgradeCompanySelect').value='{{ $c->id }}'" class="btn small" style="background:var(--primary);font-size:12px">
+                <a href="#online_payment_box" onclick="document.getElementById('online_company_select').value='{{ $c->id }}'" class="btn small" style="background:var(--primary);font-size:12px">
                   خرید / تمدید یا ویژه کردن
                 </a>
               </div>
@@ -729,37 +699,56 @@
           @endforeach
         </div>
 
-        <!-- فرم درخواست سریع خرید / تمدید اشتراک یا ویژه کردن -->
-        <div class="dash-table-card" id="upgrade_request_box" style="padding:18px 20px;margin-bottom:28px">
-          <h3 style="margin:0 0 6px;font-size:15.5px;color:var(--text)">درخواست خرید، تمدید اشتراک یا ویژه کردن شرکت</h3>
-          <p style="margin:0 0 14px;font-size:12.5px;color:var(--muted)">شرکت و پلن مورد نظر خود را انتخاب کنید تا کارشناسان ۲ کیلو کاغذ برای فعال‌سازی با شما تماس بگیرند.</p>
-          <form method="POST" action="{{ route('dashboard.upgrade-request') }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end">
+        @php $payPlans = \App\Models\Payment::getPlans(); @endphp
+        <!-- پرداخت آنلاین و فعال‌سازی آنی -->
+        <div id="online_payment_box" class="card" style="padding:18px 20px;background:#fff;border-radius:12px;border:1.5px solid #bfdbfe;margin-bottom:24px">
+          <h3 style="margin:0 0 6px;font-size:15.5px;color:var(--text)">{!! svg_icon('credit-card', 16) !!} پرداخت آنلاین و فعال‌سازی آنی</h3>
+          <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">بلافاصله پس از پرداخت موفق در درگاه پرداخت آنلاین، اشتراک یا پکیج ویژه به‌صورت خودکار روی شرکت شما فعال می‌شود.</p>
+          <form method="post" action="{{ route('payment.pay') }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end">
             @csrf
+            <input type="hidden" name="plan_key" id="online_plan_key_hidden" value="3m">
             <div>
-              <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px">انتخاب شرکت</label>
-              <select name="company_id" id="upgradeCompanySelect" required style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border)">
+              <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">انتخاب شرکت</label>
+              <select name="company_id" id="online_company_select" required style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
                 @foreach($companies as $c)
                   <option value="{{ $c->id }}">{{ $c->name }}</option>
                 @endforeach
               </select>
             </div>
             <div>
-              <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px">نوع درخواست</label>
-              <select name="request_type" id="upgradeRequestType" onchange="syncUpgradePlanOptions()" required style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border)">
-                <option value="subscription">خرید / تمدید اشتراک (۳ تا ۱۲ ماهه)</option>
-                <option value="featured">ویژه کردن تبلیغاتی (برنزی، نقره‌ای، طلایی)</option>
+              <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">نوع پکیج</label>
+              <select id="online_pay_category" onchange="syncOnlinePaymentForm()" style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+                <option value="subscription">اشتراک</option>
+                <option value="tier">ویژه کردن تبلیغاتی</option>
+              </select>
+            </div>
+            <div id="wrap_sub_plan">
+              <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">مدت اشتراک</label>
+              <select id="online_sub_plan" onchange="syncOnlinePaymentForm()" style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+                <option value="3m">اشتراک ۳ ماهه — {{ number_format($payPlans['3m']['amount']) }} تومان</option>
+                <option value="6m">اشتراک ۶ ماهه — {{ number_format($payPlans['6m']['amount']) }} تومان</option>
+                <option value="12m">اشتراک ۱ ساله — {{ number_format($payPlans['12m']['amount']) }} تومان</option>
+              </select>
+            </div>
+            <div id="wrap_tier_level" style="display:none">
+              <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">سطح ویژه</label>
+              <select id="online_tier_level" onchange="syncOnlinePaymentForm()" style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+                <option value="bronze">ویژه برنزی</option>
+                <option value="silver">ویژه نقره‌ای</option>
+                <option value="gold">ویژه طلایی</option>
+              </select>
+            </div>
+            <div id="wrap_tier_duration" style="display:none">
+              <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:6px">مدت زمان</label>
+              <select name="duration_months" id="online_tier_duration" onchange="syncOnlinePaymentForm()" style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+                <option value="1">۱ ماهه</option>
+                <option value="3">۳ ماهه (۱۰٪ تخفیف)</option>
+                <option value="6">۶ ماهه (۲۰٪ تخفیف)</option>
+                <option value="12">۱ ساله (۳۰٪ تخفیف)</option>
               </select>
             </div>
             <div>
-              <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px">انتخاب پلن</label>
-              <select name="plan" id="upgradePlanSelect" required style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border)">
-                <option value="12m">اشتراک ۱ ساله</option>
-                <option value="6m">اشتراک ۶ ماهه</option>
-                <option value="3m">اشتراک ۳ ماهه</option>
-              </select>
-            </div>
-            <div>
-              <button type="submit" class="btn" style="width:100%;padding:9px 14px">ثبت درخواست فعال‌سازی</button>
+              <button type="submit" id="online_pay_submit_btn" class="btn" style="width:100%;height:42px;font-family:inherit;font-weight:700">پرداخت آنلاین و فعال‌سازی آنی</button>
             </div>
           </form>
         </div>
@@ -1262,12 +1251,59 @@ document.addEventListener('click', function () {
 @if($companies->count() > 0 && isset($ownerAnalytics))
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script>
+const tierBasePrices = @json([
+  'bronze' => $payPlans['bronze']['amount'] ?? 600000,
+  'silver' => $payPlans['silver']['amount'] ?? 1200000,
+  'gold' => $payPlans['gold']['amount'] ?? 2000000,
+]);
+function syncOnlinePaymentForm() {
+  const cat = document.getElementById('online_pay_category')?.value || 'subscription';
+  const wrapSub = document.getElementById('wrap_sub_plan');
+  const wrapTierLvl = document.getElementById('wrap_tier_level');
+  const wrapTierDur = document.getElementById('wrap_tier_duration');
+  const hiddenKey = document.getElementById('online_plan_key_hidden');
+  const durSelect = document.getElementById('online_tier_duration');
+  if (!hiddenKey) return;
+
+  if (cat === 'subscription') {
+    if (wrapSub) wrapSub.style.display = '';
+    if (wrapTierLvl) wrapTierLvl.style.display = 'none';
+    if (wrapTierDur) wrapTierDur.style.display = 'none';
+    hiddenKey.value = document.getElementById('online_sub_plan')?.value || '3m';
+  } else {
+    if (wrapSub) wrapSub.style.display = 'none';
+    if (wrapTierLvl) wrapTierLvl.style.display = '';
+    if (wrapTierDur) wrapTierDur.style.display = '';
+    const lvl = document.getElementById('online_tier_level')?.value || 'bronze';
+    hiddenKey.value = lvl;
+    const base = tierBasePrices[lvl] || 0;
+    if (durSelect) {
+      const discs = { 1: 1, 3: 0.9, 6: 0.8, 12: 0.7 };
+      const labels = { 1: '۱ ماهه', 3: '۳ ماهه (۱۰٪ تخفیف)', 6: '۶ ماهه (۲۰٪ تخفیف)', 12: '۱ ساله (۳۰٪ تخفیف)' };
+      Array.from(durSelect.options).forEach(opt => {
+        const m = Number(opt.value);
+        const price = Math.round(base * m * (discs[m] || 1));
+        opt.textContent = labels[m] + ' — ' + price.toLocaleString('fa-IR') + ' تومان';
+      });
+    }
+  }
+}
 function selectPlanForPayment(planKey) {
-  const sel = document.getElementById('online_plan_select');
+  const cat = document.getElementById('online_pay_category');
+  const subSel = document.getElementById('online_sub_plan');
+  const tierSel = document.getElementById('online_tier_level');
   const box = document.getElementById('online_payment_box');
-  if (sel) sel.value = planKey;
+  if (['3m', '6m', '12m'].includes(planKey)) {
+    if (cat) cat.value = 'subscription';
+    if (subSel) subSel.value = planKey;
+  } else {
+    if (cat) cat.value = 'tier';
+    if (tierSel) tierSel.value = planKey;
+  }
+  syncOnlinePaymentForm();
   if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
+document.addEventListener('DOMContentLoaded', syncOnlinePaymentForm);
 let alertsMarkedRead = {{ ($unreadAlertsCount ?? 0) === 0 ? 'true' : 'false' }};
 function markAllAlertsRead() {
   const badge = document.getElementById('nav-messages-badge');
