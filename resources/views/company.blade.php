@@ -275,7 +275,7 @@
               <span>{!! svg_icon('briefcase', 15) !!} فرصت‌های شغلی و استخدام فعال</span>
               <span class="badge" style="background:#0284c7;color:#fff;font-size:11.5px;white-space:nowrap;flex-shrink:0">{{ $activeJobs->count() }} آگهی</span>
             </h3>
-            <a href="{{ route('jobs.index', ['q' => $company->name]) }}" style="font-size:12.5px;color:#0284c7;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0">مشاهده در کاریابی ←</a>
+            <a href="{{ route('jobs.index', ['q' => $company->name]) }}" style="font-size:12.5px;color:#0284c7;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0">مشاهده در کاریابی ></a>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:10px">
@@ -1011,7 +1011,7 @@
         @if($company->category)
           <a href="{{ $company->category->url }}" style="font-size:13px;font-weight:700;color:var(--primary);display:inline-flex;align-items:center;gap:4px">
             <span>مشاهده همه</span>
-            <span>←</span>
+            <span>></span>
           </a>
         @endif
       </div>

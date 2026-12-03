@@ -44,7 +44,7 @@
     @if(request('featured'))
       <a href="{{ route('directory') }}" class="btn ghost small" style="display:inline-flex;align-items:center;gap:6px">
         <span>مشاهده همه شرکت‌ها</span>
-        <span>←</span>
+        <span>></span>
       </a>
     @else
       <a href="{{ route('directory', ['featured' => 1]) }}" class="btn small" style="background:#fef3c7;color:#92400e;border:1.5px solid #fcd34d;font-weight:800;display:inline-flex;align-items:center;gap:6px">

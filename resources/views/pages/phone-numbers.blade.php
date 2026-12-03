@@ -221,7 +221,7 @@
     </div>
     <a href="{{ route('pages.contact') }}" class="btn cta-btn">
       <span>تماس با پشتیبانی</span>
-      <span>←</span>
+      <span>></span>
     </a>
   </div>
 

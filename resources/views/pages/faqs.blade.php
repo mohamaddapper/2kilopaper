@@ -166,7 +166,7 @@
     </div>
     <a href="{{ route('pages.contact') }}" class="btn support-btn">
       <span>ارتباط با پشتیبانی</span>
-      <span>←</span>
+      <span>></span>
     </a>
   </div>
 

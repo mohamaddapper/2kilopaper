@@ -123,7 +123,7 @@
       </div>
       <a href="{{ route('companies.create') }}" class="btn cta-action-btn">
         <span>ثبت شرکت در دایرکتوری</span>
-        <span>←</span>
+        <span>></span>
       </a>
     </div>
   </div>

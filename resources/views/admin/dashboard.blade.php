@@ -88,7 +88,7 @@
         <span class="badge" style="background:#fef3c7;color:#b45309;font-size:11.5px">{{ $pendingCompanies->count() }} مورد</span>
       </div>
       <a href="{{ route('admin.companies', ['status' => 'pending']) }}" style="font-size:12.5px;color:var(--admin-primary);text-decoration:none">
-        مشاهده تمام موارد در انتظار ←
+        مشاهده تمام موارد در انتظار >
       </a>
     </div>
 

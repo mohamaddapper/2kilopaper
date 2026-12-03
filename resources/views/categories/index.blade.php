@@ -64,7 +64,7 @@
             <a href="{{ $pillar->url }}" style="color:#0f172a;text-decoration:none">{{ $pillar->name }}</a>
           </h2>
           <a href="{{ $pillar->url }}" style="font-size:13px;font-weight:700;color:var(--primary);text-decoration:none">
-            مشاهده همه شرکت‌های این شاخه ←
+            مشاهده همه شرکت‌های این شاخه >
           </a>
         </div>
 

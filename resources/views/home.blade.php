@@ -64,7 +64,7 @@
               <div class="home-banner-action">
                 <a href="{{ route('advertising') }}" class="btn home-banner-btn" style="color:#be123c!important">
                   <span>تعرفه‌ها و رزرو تبلیغات</span>
-                  <span style="font-size:16px">←</span>
+                  <span style="font-size:16px">></span>
                 </a>
               </div>
             </div>
@@ -89,7 +89,7 @@
               <div class="home-banner-action">
                 <a href="{{ route('directory') }}" class="btn home-banner-btn" style="color:#0369a1!important">
                   <span>مشاهده دایرکتوری شرکت‌ها</span>
-                  <span style="font-size:16px">←</span>
+                  <span style="font-size:16px">></span>
                 </a>
               </div>
             </div>
@@ -114,7 +114,7 @@
               <div class="home-banner-action">
                 <a href="{{ route('subscription.fee') }}" class="btn home-banner-btn" style="color:#b45309!important">
                   <span>مشاهده پلن‌ها و تعرفه‌ها</span>
-                  <span style="font-size:16px">←</span>
+                  <span style="font-size:16px">></span>
                 </a>
               </div>
             </div>
@@ -139,7 +139,7 @@
               <div class="home-banner-action">
                 <a href="{{ route('jobs.index') }}" class="btn home-banner-btn" style="color:#047857!important">
                   <span>مشاهده فرصت‌های شغلی</span>
-                  <span style="font-size:16px">←</span>
+                  <span style="font-size:16px">></span>
                 </a>
               </div>
             </div>
@@ -164,7 +164,7 @@
               <div class="home-banner-action">
                 <a href="{{ route('companies.create') }}" class="btn home-banner-btn" style="color:#4338ca!important">
                   <span>+ ثبت رایگان شرکت</span>
-                  <span style="font-size:16px">←</span>
+                  <span style="font-size:16px">></span>
                 </a>
               </div>
             </div>
@@ -189,7 +189,7 @@
               <div class="home-banner-action">
                 <a href="{{ route('advertising') }}" class="btn home-banner-btn" style="color:#be123c!important">
                   <span>تعرفه‌ها و رزرو تبلیغات</span>
-                  <span style="font-size:16px">←</span>
+                  <span style="font-size:16px">></span>
                 </a>
               </div>
             </div>
@@ -214,7 +214,7 @@
               <div class="home-banner-action">
                 <a href="{{ route('directory') }}" class="btn home-banner-btn" style="color:#0369a1!important">
                   <span>مشاهده دایرکتوری شرکت‌ها</span>
-                  <span style="font-size:16px">←</span>
+                  <span style="font-size:16px">></span>
                 </a>
               </div>
             </div>
@@ -331,7 +331,7 @@
       <div class="promo-action">
         <a href="{{ route('directory', ['q' => 'نگین کوثر پارس']) }}" class="promo-btn">
           <span>اطلاعات تماس و استعلام</span>
-          <span>←</span>
+          <span>></span>
         </a>
       </div>
     </div>
@@ -344,7 +344,7 @@
       <div class="promo-action">
         <a href="#app-download" class="promo-btn">
           <span>دانلود مستقیم اپلیکیشن</span>
-          <span>←</span>
+          <span>></span>
         </a>
       </div>
     </div>
@@ -357,7 +357,7 @@
       <div class="promo-action">
         <a href="https://t.me" target="_blank" rel="noopener" class="promo-btn">
           <span>عضویت و دریافت پیامک</span>
-          <span>←</span>
+          <span>></span>
         </a>
       </div>
     </div>
@@ -370,7 +370,7 @@
       <div class="promo-action">
         <a href="{{ route('directory') }}" class="promo-btn">
           <span>شروع استعلام آنلاین</span>
-          <span>←</span>
+          <span>></span>
         </a>
       </div>
     </div>
@@ -391,7 +391,7 @@
     </div>
     <a href="{{ route('directory', ['featured' => 1]) }}" class="home-section-link">
       <span>مشاهده همه</span>
-      <span style="font-size:16px">←</span>
+      <span style="font-size:16px">></span>
     </a>
   </div>
 
@@ -425,7 +425,7 @@
     </div>
     <a href="{{ route('directory') }}" class="home-section-link">
       <span>مشاهده همه دسته‌بندی‌ها</span>
-      <span style="font-size:16px">←</span>
+      <span style="font-size:16px">></span>
     </a>
   </div>
 
@@ -453,7 +453,7 @@
           <h3 class="core-cat-name">{{ $cat->name }}</h3>
           <span class="core-cat-count">{{ number_format($cat->companies_count) }} شرکت فعال</span>
         </div>
-        <span class="core-cat-arrow" style="color:{{ $meta['color'] }}">←</span>
+        <span class="core-cat-arrow" style="color:{{ $meta['color'] }}">></span>
       </a>
     @endforeach
   </div>
@@ -470,7 +470,7 @@
           <span style="font-size:20px">{!! svg_icon('briefcase', 15) !!}</span>
           <h3 style="margin:0;font-size:17px;font-weight:800;color:#0f172a">فرصت‌های شغلی جدید</h3>
         </div>
-        <a href="{{ route('jobs.index') }}" style="font-size:13px;font-weight:700;color:var(--primary)">همه آگهی‌ها ←</a>
+        <a href="{{ route('jobs.index') }}" style="font-size:13px;font-weight:700;color:var(--primary)">همه آگهی‌ها ></a>
       </div>
 
       <div class="jobs-list">
@@ -512,7 +512,7 @@
           <span style="font-size:20px">{!! svg_icon('user', 15) !!}</span>
           <h3 style="margin:0;font-size:17px;font-weight:800;color:#0f172a">رزومه متخصصین و کارجویان</h3>
         </div>
-        <a href="{{ route('resumes.index') }}" style="font-size:13px;font-weight:700;color:var(--primary)">بانک کارجویان ←</a>
+        <a href="{{ route('resumes.index') }}" style="font-size:13px;font-weight:700;color:var(--primary)">بانک کارجویان ></a>
       </div>
 
       <div class="jobs-list">
@@ -551,7 +551,7 @@
     <div style="margin:32px 0 12px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
         <h2 class="home-section-title" style="margin:0">{{ $hc['title'] }}</h2>
-        <a href="{{ $hc['link'] }}" class="home-section-link"><span>مشاهده همه</span> <span style="font-size:16px">←</span></a>
+        <a href="{{ $hc['link'] }}" class="home-section-link"><span>مشاهده همه</span> <span style="font-size:16px">></span></a>
       </div>
       <div class="home-pill-filters" style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn small home-pill-btn active" onclick="filterCarouselRow('{{ $hc['id'] }}', '', this)" style="border-radius:999px;padding:5px 14px;font-size:12.5px">همه</button>
@@ -633,7 +633,7 @@
     </div>
     <a href="{{ route('subscription.fee') }}" class="btn vip-cta-btn">
       <span>تعرفه‌های ویژه و اشتراک</span>
-      <span>←</span>
+      <span>></span>
     </a>
   </div>
 </section>
@@ -651,7 +651,7 @@
         <p class="dual-banner-desc">تولیدکننده انواع سینگل فیس فلوت‌های E, B, C, F در عرض ۱۰۰ تا ۱۶۰ سانتیمتر به صورت رول و شیت</p>
         <a href="{{ route('directory', ['q' => 'شهباز صنعت آسیا']) }}" class="btn dual-banner-btn">
           <span>مشاهده و سفارش</span>
-          <span>←</span>
+          <span>></span>
         </a>
       </div>
     </div>
@@ -664,7 +664,7 @@
         <p class="dual-banner-desc">تولید منعقدکننده‌های ویژه صنایع کاغذسازی، مقوا و تصفیه پساب کارخانجات با خلوص بالا و مطابق استاندارد</p>
         <a href="{{ route('directory', ['q' => 'سولفات']) }}" class="btn dual-banner-btn">
           <span>استعلام قیمت و ارسال نمونه</span>
-          <span>←</span>
+          <span>></span>
         </a>
       </div>
     </div>
@@ -712,7 +712,7 @@
       <p class="knowledge-desc">تفاوت مقاومت کارتن‌های فلوت B، C و ترکیب فلوت BC در برابر ضربه، ارتعاشات حمل‌ونقل و رطوبت سردخانه‌ها.</p>
       <div class="knowledge-link">
         <span>مطالعه راهنما</span>
-        <span>←</span>
+        <span>></span>
       </div>
     </div>
 
@@ -722,7 +722,7 @@
       <p class="knowledge-desc">چگونه با انتخاب ترکیب صحیح لایه‌های داخلی و خارجی، وزن بسته‌بندی را کاهش داده و استحکام جعبه را دوچندان کنیم؟</p>
       <div class="knowledge-link">
         <span>مطالعه راهنما</span>
-        <span>←</span>
+        <span>></span>
       </div>
     </div>
 
@@ -732,7 +732,7 @@
       <p class="knowledge-desc">بررسی اقتصادی تیراژ، رزولوشن مورد نیاز، سلفون‌کشی و یووی موضعی در بسته‌بندی محصولات صنایع غذایی و دارویی.</p>
       <div class="knowledge-link">
         <span>مطالعه راهنما</span>
-        <span>←</span>
+        <span>></span>
       </div>
     </div>
 
