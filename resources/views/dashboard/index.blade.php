@@ -699,6 +699,90 @@
           @endforeach
         </div>
 
+      <h3 style="margin:0 0 14px;font-size:16px;color:var(--text)" id="plans_grid">۱. پلن‌های اشتراک (امکانات صفحه + رتبه بالاتر)</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:28px">
+
+        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <span style="font-size:12px;color:var(--muted);font-weight:600">دوره کوتاه‌مدت</span>
+            <h4 style="margin:4px 0 10px;font-size:16px">اشتراک ۳ ماهه</h4>
+            <ul style="list-style:none;padding:0;margin:0;font-size:12.5px;line-height:2;color:#334155">
+              <li>{!! svg_icon('check', 15) !!} درج تصاویر و گالری محصولات</li>
+              <li>{!! svg_icon('check', 15) !!} افزودن کاتالوگ محصولات (PDF)</li>
+              <li>{!! svg_icon('check', 15) !!} حذف تبلیغات رقبا از صفحه شما</li>
+              <li>{!! svg_icon('check', 15) !!} بالاتر از شرکت‌های بدون اشتراک</li>
+            </ul>
+          </div>
+          <div style="margin-top:16px">
+            <button type="button" onclick="selectPlanForPayment('3m')" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit">سفارش اشتراک ۳ ماهه</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <span style="font-size:12px;color:var(--muted);font-weight:600">مدت بیشتر با تخفیف</span>
+            <h4 style="margin:4px 0 10px;font-size:16px">اشتراک ۶ ماهه</h4>
+            <ul style="list-style:none;padding:0;margin:0;font-size:12.5px;line-height:2;color:#334155">
+              <li>{!! svg_icon('check', 15) !!} تمام امکانات اشتراک ۳ ماهه</li>
+              <li>{!! svg_icon('check', 15) !!} درج آگهی استخدام نامحدود</li>
+              <li>{!! svg_icon('check', 15) !!} حذف تبلیغات رقبا از صفحه شما</li>
+              <li>{!! svg_icon('check', 15) !!} جایگاه بالاتر از اشتراک ۳ ماهه</li>
+            </ul>
+          </div>
+          <div style="margin-top:16px">
+            <button type="button" onclick="selectPlanForPayment('6m')" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit">سفارش اشتراک ۶ ماهه</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1.5px solid #0284c7;display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <span style="font-size:12px;color:#0284c7;font-weight:700">{!! svg_icon('check', 15) !!} به‌صرفه‌ترین اشتراک</span>
+            <h4 style="margin:4px 0 10px;font-size:16px">اشتراک ۱ ساله</h4>
+            <ul style="list-style:none;padding:0;margin:0;font-size:12.5px;line-height:2;color:#334155">
+              <li>{!! svg_icon('check', 15) !!} تمام امکانات گالری، کاتالوگ و ویدیو</li>
+              <li>{!! svg_icon('check', 15) !!} حذف کامل تبلیغات رقبا</li>
+              <li>{!! svg_icon('check', 15) !!} بالاترین اولویت بین اشتراک‌ها</li>
+            </ul>
+          </div>
+          <div style="margin-top:16px">
+            <button type="button" onclick="selectPlanForPayment('12m')" class="btn small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit">سفارش اشتراک ۱ ساله</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ۲. کارت‌های ویژه کردن تبلیغاتی (برنزی، نقره‌ای، طلایی) -->
+      <h3 style="margin:0 0 14px;font-size:16px;color:var(--text)">۲. ویژه کردن تبلیغاتی (صدر نتایج جستجو و دسته‌بندی‌ها)</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:28px">
+        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1.5px solid #d97706;display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <h4 style="margin:0 0 8px;font-size:16px;color:#b45309">{!! svg_icon('star-filled', 15) !!} ویژه برنزی</h4>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.8">قرارگیری بالاتر از همه اشتراک‌های ۱ ساله، ۶ ماهه، ۳ ماهه و شرکت‌های عادی + نشان برنزی.</p>
+          </div>
+          <div style="margin-top:16px">
+            <button type="button" onclick="selectPlanForPayment('bronze')" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit;border-color:#d97706;color:#b45309">سفارش ویژه برنزی</button>
+          </div>
+        </div>
+        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1.5px solid #94a3b8;display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <h4 style="margin:0 0 8px;font-size:16px;color:#475569">{!! svg_icon('star-filled', 15) !!} ویژه نقره‌ای</h4>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.8">قرارگیری بالاتر از ویژه برنزی و تمام اشتراک‌ها در جستجو و دسته‌بندی‌ها + نشان نقره‌ای.</p>
+          </div>
+          <div style="margin-top:16px">
+            <button type="button" onclick="selectPlanForPayment('silver')" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit">سفارش ویژه نقره‌ای</button>
+          </div>
+        </div>
+        <div class="card" style="padding:20px;background:#fefce8;border-radius:12px;border:2px solid #eab308;display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <h4 style="margin:0 0 8px;font-size:16px;color:#713f12">{!! svg_icon('star-filled', 15) !!} ویژه طلایی (رتبه ۱)</h4>
+            <p style="margin:0;font-size:12.5px;color:#854d0e;line-height:1.8">بالاترین جایگاه ممکن در صفحه اصلی، جستجو و تمام دسته‌بندی‌ها + نشان طلایی.</p>
+          </div>
+          <div style="margin-top:16px">
+            <button type="button" onclick="selectPlanForPayment('gold')" class="btn small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit;background:#d97706">سفارش ویژه طلایی</button>
+          </div>
+        </div>
+      </div>
+
         @php $payPlans = \App\Models\Payment::getPlans(); @endphp
         <!-- پرداخت آنلاین و فعال‌سازی آنی -->
         <div id="online_payment_box" class="card" style="padding:18px 20px;background:#fff;border-radius:12px;border:1.5px solid #bfdbfe;margin-bottom:24px">
@@ -796,89 +880,6 @@
       @endif
 
       <!-- ۱. کارت‌های اشتراک (۳ ماهه، ۶ ماهه، ۱ ساله) -->
-      <h3 style="margin:0 0 14px;font-size:16px;color:var(--text)" id="plans_grid">۱. پلن‌های اشتراک (امکانات صفحه + رتبه بالاتر)</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:28px">
-
-        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between">
-          <div>
-            <span style="font-size:12px;color:var(--muted);font-weight:600">دوره کوتاه‌مدت</span>
-            <h4 style="margin:4px 0 10px;font-size:16px">اشتراک ۳ ماهه</h4>
-            <ul style="list-style:none;padding:0;margin:0;font-size:12.5px;line-height:2;color:#334155">
-              <li>{!! svg_icon('check', 15) !!} درج تصاویر و گالری محصولات</li>
-              <li>{!! svg_icon('check', 15) !!} افزودن کاتالوگ محصولات (PDF)</li>
-              <li>{!! svg_icon('check', 15) !!} حذف تبلیغات رقبا از صفحه شما</li>
-              <li>{!! svg_icon('check', 15) !!} بالاتر از شرکت‌های بدون اشتراک</li>
-            </ul>
-          </div>
-          <div style="margin-top:16px">
-            <button type="button" onclick="selectPlanForPayment('3m')" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit">سفارش اشتراک ۳ ماهه</button>
-          </div>
-        </div>
-
-        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between">
-          <div>
-            <span style="font-size:12px;color:var(--muted);font-weight:600">مدت بیشتر با تخفیف</span>
-            <h4 style="margin:4px 0 10px;font-size:16px">اشتراک ۶ ماهه</h4>
-            <ul style="list-style:none;padding:0;margin:0;font-size:12.5px;line-height:2;color:#334155">
-              <li>{!! svg_icon('check', 15) !!} تمام امکانات اشتراک ۳ ماهه</li>
-              <li>{!! svg_icon('check', 15) !!} درج آگهی استخدام نامحدود</li>
-              <li>{!! svg_icon('check', 15) !!} حذف تبلیغات رقبا از صفحه شما</li>
-              <li>{!! svg_icon('check', 15) !!} جایگاه بالاتر از اشتراک ۳ ماهه</li>
-            </ul>
-          </div>
-          <div style="margin-top:16px">
-            <button type="button" onclick="selectPlanForPayment('6m')" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit">سفارش اشتراک ۶ ماهه</button>
-          </div>
-        </div>
-
-        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1.5px solid #0284c7;display:flex;flex-direction:column;justify-content:space-between">
-          <div>
-            <span style="font-size:12px;color:#0284c7;font-weight:700">{!! svg_icon('check', 15) !!} به‌صرفه‌ترین اشتراک</span>
-            <h4 style="margin:4px 0 10px;font-size:16px">اشتراک ۱ ساله</h4>
-            <ul style="list-style:none;padding:0;margin:0;font-size:12.5px;line-height:2;color:#334155">
-              <li>{!! svg_icon('check', 15) !!} تمام امکانات گالری، کاتالوگ و ویدیو</li>
-              <li>{!! svg_icon('check', 15) !!} حذف کامل تبلیغات رقبا</li>
-              <li>{!! svg_icon('check', 15) !!} بالاترین اولویت بین اشتراک‌ها</li>
-            </ul>
-          </div>
-          <div style="margin-top:16px">
-            <button type="button" onclick="selectPlanForPayment('12m')" class="btn small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit">سفارش اشتراک ۱ ساله</button>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- ۲. کارت‌های ویژه کردن تبلیغاتی (برنزی، نقره‌ای، طلایی) -->
-      <h3 style="margin:0 0 14px;font-size:16px;color:var(--text)">۲. ویژه کردن تبلیغاتی (صدر نتایج جستجو و دسته‌بندی‌ها)</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:28px">
-        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1.5px solid #d97706;display:flex;flex-direction:column;justify-content:space-between">
-          <div>
-            <h4 style="margin:0 0 8px;font-size:16px;color:#b45309">{!! svg_icon('star-filled', 15) !!} ویژه برنزی</h4>
-            <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.8">قرارگیری بالاتر از همه اشتراک‌های ۱ ساله، ۶ ماهه، ۳ ماهه و شرکت‌های عادی + نشان برنزی.</p>
-          </div>
-          <div style="margin-top:16px">
-            <button type="button" onclick="selectPlanForPayment('bronze')" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit;border-color:#d97706;color:#b45309">سفارش ویژه برنزی</button>
-          </div>
-        </div>
-        <div class="card" style="padding:20px;background:#fff;border-radius:12px;border:1.5px solid #94a3b8;display:flex;flex-direction:column;justify-content:space-between">
-          <div>
-            <h4 style="margin:0 0 8px;font-size:16px;color:#475569">{!! svg_icon('star-filled', 15) !!} ویژه نقره‌ای</h4>
-            <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.8">قرارگیری بالاتر از ویژه برنزی و تمام اشتراک‌ها در جستجو و دسته‌بندی‌ها + نشان نقره‌ای.</p>
-          </div>
-          <div style="margin-top:16px">
-            <button type="button" onclick="selectPlanForPayment('silver')" class="btn ghost small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit">سفارش ویژه نقره‌ای</button>
-          </div>
-        </div>
-        <div class="card" style="padding:20px;background:#fefce8;border-radius:12px;border:2px solid #eab308;display:flex;flex-direction:column;justify-content:space-between">
-          <div>
-            <h4 style="margin:0 0 8px;font-size:16px;color:#713f12">{!! svg_icon('star-filled', 15) !!} ویژه طلایی (رتبه ۱)</h4>
-            <p style="margin:0;font-size:12.5px;color:#854d0e;line-height:1.8">بالاترین جایگاه ممکن در صفحه اصلی، جستجو و تمام دسته‌بندی‌ها + نشان طلایی.</p>
-          </div>
-          <div style="margin-top:16px">
-            <button type="button" onclick="selectPlanForPayment('gold')" class="btn small" style="width:100%;text-align:center;box-sizing:border-box;font-family:inherit;background:#d97706">سفارش ویژه طلایی</button>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- تب ۷: پیام‌ها و اعلان‌ها -->
