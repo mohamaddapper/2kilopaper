@@ -260,28 +260,6 @@
       </span>
       <input type="text" name="q" placeholder="جستجو برای نام شرکت، نوع جعبه، ورق کارتن، رسته یا محصول..." value="{{ request('q') }}">
     </div>
-
-    <div class="search-select-field">
-      <select name="cat" aria-label="انتخاب دسته‌بندی">
-        <option value="">همه دسته‌بندی‌ها</option>
-        @foreach($categories as $c)
-          <option value="{{ $c->id }}" @selected(request('cat') == $c->id)>{{ $c->name }}</option>
-        @endforeach
-      </select>
-    </div>
-
-    <div class="search-select-field">
-      <select name="province" aria-label="انتخاب استان">
-        <option value="">همه استان‌ها</option>
-        @foreach($searchProvinces as $p)
-          <option value="{{ $p->id }}" @selected(request('province') == $p->id)>{{ $p->name }}</option>
-        @endforeach
-      </select>
-    </div>
-
-    <button type="submit" class="btn search-submit-btn">
-      <span>جستجو</span>
-    </button>
   </form>
 
   <!-- برچسب‌ها و چیپ‌های جستجوی پرطرفدار صنعت -->
