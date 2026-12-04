@@ -880,7 +880,8 @@ document.addEventListener('DOMContentLoaded', function () {
             if (data.categories && data.categories.length) {
               html += '<div class="live-search-group">دسته‌بندی‌ها</div>';
               data.categories.forEach(cat => {
-                html += `<a href="${cat.url}" class="live-search-item"><span style="font-size:13px;font-weight:700;color:#0284c7"># ${cat.name}</span></a>`;
+                const parentBadge = cat.parent ? `<span style="font-size:11px;color:#64748b;font-weight:500;margin-right:6px">(${cat.parent})</span>` : '';
+                html += `<a href="${cat.url}" class="live-search-item"><span style="font-size:13px;font-weight:700;color:#0284c7"># ${cat.name}</span>${parentBadge}</a>`;
               });
             }
             if (data.companies && data.companies.length) {

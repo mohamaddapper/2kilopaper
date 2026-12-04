@@ -34,10 +34,12 @@ class SiteController extends Controller
             ]);
 
         $categories = Category::where('name', 'like', "%{$q}%")
+            ->with('parent')
             ->limit(4)
             ->get()
             ->map(fn($cat) => [
                 'name' => $cat->name,
+                'parent' => $cat->parent?->name ?? '',
                 'url' => route('directory', ['cat' => $cat->id]),
             ]);
 
