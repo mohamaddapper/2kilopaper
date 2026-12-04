@@ -1131,9 +1131,7 @@
   justify-content: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px dashed #e2e8f0;
+  margin-top: 16px;
 }
 .search-chips-label {
   font-size: 13px;
