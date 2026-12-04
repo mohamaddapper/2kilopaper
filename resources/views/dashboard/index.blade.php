@@ -208,6 +208,9 @@
                         <a class="gear-dropdown-item" href="{{ route('companies.edit', $c) }}">
                           {!! svg_icon('edit', 14) !!} ویرایش
                         </a>
+                        <button type="button" class="gear-dropdown-item" onclick="goToCompanySubscription({{ $c->id }})">
+                          {!! svg_icon('star-filled', 14) !!} اشتراک و ویژه
+                        </button>
                         <form method="POST" action="{{ route('companies.destroy', $c) }}" style="margin:0" onsubmit="return confirm('آیا از حذف شرکت «{{ addslashes($c->name) }}» اطمینان دارید؟')">
                           @csrf
                           @method('DELETE')
@@ -357,6 +360,9 @@
                         <a class="gear-dropdown-item" href="{{ route('companies.edit', $c) }}">
                           {!! svg_icon('edit', 14) !!} ویرایش
                         </a>
+                        <button type="button" class="gear-dropdown-item" onclick="goToCompanySubscription({{ $c->id }})">
+                          {!! svg_icon('star-filled', 14) !!} اشتراک و ویژه
+                        </button>
                         <form method="POST" action="{{ route('companies.destroy', $c) }}" style="margin:0" onsubmit="return confirm('آیا از حذف شرکت «{{ addslashes($c->name) }}» اطمینان دارید؟')">
                           @csrf
                           @method('DELETE')
@@ -1288,6 +1294,14 @@ function syncOnlinePaymentForm() {
       });
     }
   }
+}
+function goToCompanySubscription(companyId) {
+  document.querySelectorAll('.gear-dropdown-menu.open').forEach(m => m.classList.remove('open'));
+  switchTab('subscription');
+  const sel = document.getElementById('online_company_select');
+  if (sel) sel.value = String(companyId);
+  const box = document.getElementById('online_payment_box');
+  if (box) setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
 }
 function selectPlanForPayment(planKey) {
   const cat = document.getElementById('online_pay_category');
