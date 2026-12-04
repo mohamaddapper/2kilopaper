@@ -251,7 +251,7 @@
   <form class="home-search-bar" action="{{ route('directory') }}" method="get">
     <div class="search-input-field">
       <span class="search-icon" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
@@ -1058,7 +1058,7 @@
 .home-search-bar {
   display: flex;
   gap: 10px;
-  max-width: 490px;
+  max-width: 700px;
   margin: 0 auto;
   flex-wrap: wrap;
 }
@@ -1071,12 +1071,19 @@
 }
 .home-search-bar .search-input-field input {
   width: 100%;
-  padding: 13px 44px 13px 14px !important;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
-  font-size: 14.5px;
+  padding: 14px 46px 14px 16px !important;
+  border: 2px solid #94a3b8;
+  border-radius: 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #0f172a;
   font-family: inherit;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
   transition: border-color 0.2s, box-shadow 0.2s;
+}
+.home-search-bar .search-input-field input::placeholder {
+  color: #475569;
+  font-weight: 600;
 }
 .home-search-bar .search-input-field input:focus {
   outline: none;
@@ -1085,13 +1092,13 @@
 }
 .search-icon {
   position: absolute;
-  right: 14px;
+  right: 15px;
   top: 50%;
   transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
+  color: #475569;
   pointer-events: none;
   z-index: 2;
 }
