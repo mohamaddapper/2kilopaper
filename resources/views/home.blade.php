@@ -244,11 +244,9 @@
 <!-- ۱. بخش جستجوی متمرکز (دنبال چی می‌گردی؟) با الهام از ساختار سایت اصلی -->
 <section class="home-search-section">
   <div class="search-title-wrap">
-    <div class="search-title-line"></div>
     <h2 class="search-title-text">دنبال چی می‌گردی؟</h2>
-    <div class="search-title-line"></div>
   </div>
-  <p class="search-subtitle">جستجو در میان بیش از ۹۰۰ کارخانه، تولیدکننده و تامین‌کننده فعال صنعت کارتن، چاپ و بسته‌بندی ایران</p>
+  <p class="search-subtitle">جستجو در میان بیش از ۹۰۰ کارخانه، تولیدکننده و تامین‌کننده فعال صنعت کاغذ، چاپ و بسته‌بندی ایران</p>
 
   <form class="home-search-bar" action="{{ route('directory') }}" method="get">
     <div class="search-input-field">
@@ -270,10 +268,6 @@
     <a href="{{ route('directory', ['q' => 'ورق ۳ لایه']) }}" class="search-chip">#ورق_۳_لایه</a>
     <a href="{{ route('directory', ['q' => 'کاغذ کرافت']) }}" class="search-chip">#کاغذ_کرافت</a>
     <a href="{{ route('directory', ['q' => 'فلوتینگ']) }}" class="search-chip">#فلوتینگ</a>
-    <a href="{{ route('directory', ['q' => 'چاپ افست']) }}" class="search-chip">#چاپ_افست</a>
-    <a href="{{ route('directory', ['q' => 'چاپ فلکسو']) }}" class="search-chip">#چاپ_فلکسو</a>
-    <a href="{{ route('directory', ['q' => 'ماشین آلات']) }}" class="search-chip">#ماشین‌آلات</a>
-    <a href="{{ route('directory', ['q' => 'چاپ لیبل']) }}" class="search-chip">#چاپ_لیبل</a>
   </div>
 </section>
 
@@ -1064,7 +1058,7 @@
 .home-search-bar {
   display: flex;
   gap: 10px;
-  max-width: 980px;
+  max-width: 490px;
   margin: 0 auto;
   flex-wrap: wrap;
 }
