@@ -1412,9 +1412,12 @@ function syncUpgradePlanOptions() {
 }
 </script>
 <style>
-.dash-table-card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.dash-table-card { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
 @media (max-width: 768px) {
-  .dashboard-menu { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .dashboard-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .dashboard-layout > * { min-width: 0 !important; max-width: 100% !important; }
+  .dashboard-menu { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .dash-lead-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .dash-table th, .dash-table td { white-space: nowrap; }
 }
 </style>
