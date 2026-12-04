@@ -1417,7 +1417,6 @@ function syncUpgradePlanOptions() {
   .dashboard-layout { grid-template-columns: minmax(0, 1fr) !important; }
   .dashboard-layout > *, .dashboard-tab-content { min-width: 0 !important; max-width: 100% !important; }
   .dash-table-card { overflow-x: auto !important; -webkit-overflow-scrolling: touch; max-width: 100% !important; }
-  .dashboard-menu { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .dash-lead-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .dash-table th, .dash-table td { white-space: nowrap; }
 }
