@@ -43,9 +43,29 @@ class SiteController extends Controller
                 'url' => route('directory', ['cat' => $cat->id]),
             ]);
 
+        $provinces = Province::where('name', 'like', "%{$q}%")
+            ->limit(3)
+            ->get()
+            ->map(fn($p) => [
+                'name' => 'استان ' . $p->name,
+                'url' => route('directory', ['province' => $p->id]),
+            ]);
+
+        $cities = City::where('name', 'like', "%{$q}%")
+            ->with('province')
+            ->limit(4)
+            ->get()
+            ->map(fn($c) => [
+                'name' => $c->name . ($c->province ? ' (' . $c->province->name . ')' : ''),
+                'url' => route('directory', ['province' => $c->province_id, 'q' => $c->name]),
+            ]);
+
+        $locations = $provinces->concat($cities)->take(5)->values();
+
         return response()->json([
             'companies' => $companies,
             'categories' => $categories,
+            'locations' => $locations,
         ]);
     }
 

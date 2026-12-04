@@ -884,6 +884,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 html += `<a href="${cat.url}" class="live-search-item"><span style="font-size:13px;font-weight:700;color:#0284c7"># ${cat.name}</span>${parentBadge}</a>`;
               });
             }
+            if (data.locations && data.locations.length) {
+              html += '<div class="live-search-group">شهرها و استان‌ها</div>';
+              data.locations.forEach(loc => {
+                html += `<a href="${loc.url}" class="live-search-item"><span style="font-size:13px;font-weight:700;color:#059669">${loc.name}</span></a>`;
+              });
+            }
             if (data.companies && data.companies.length) {
               html += '<div class="live-search-group">شرکت‌ها</div>';
               data.companies.forEach(c => {
