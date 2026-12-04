@@ -840,7 +840,7 @@ document.addEventListener('click', function(e) {
 .live-search-item{display:flex;align-items:center;gap:10px;padding:9px 12px;text-decoration:none;color:#0f172a;border-bottom:1px solid #f1f5f9;transition:background .15s}
 .live-search-item:last-child{border-bottom:none}
 .live-search-item:hover{background:#f1f5f9}
-.live-search-logo{width:34px;height:34px;border-radius:8px;object-fit:contain;background:#f8fafc;border:1px solid #e2e8f0;flex-shrink:0}
+.live-search-logo{width:44px;height:44px;border-radius:8px;object-fit:contain;background:#f8fafc;border:1px solid #e2e8f0;flex-shrink:0}
 .live-search-empty{padding:14px;text-align:center;font-size:12.5px;color:#64748b}
 </style>
 <script>
