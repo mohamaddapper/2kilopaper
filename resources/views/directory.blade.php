@@ -19,7 +19,7 @@
   <div>
     <h1 style="margin:0 0 6px;font-size:24px;font-weight:900;display:flex;align-items:center;gap:8px;color:#0f172a">
       @if(request('featured'))
-        <span style="color:#f59e0b">{!! svg_icon('star-filled', 15) !!}</span>
+        <span style="color:#f59e0b">{!! svg_icon('star-filled', 22) !!}</span>
         <span>شرکت‌های ویژه</span>
       @elseif(request('cat') && isset($selectedCat))
         <span>{!! svg_icon('box', 15) !!}</span>
@@ -28,7 +28,7 @@
         <span>{!! svg_icon('map-pin', 15) !!}</span>
         <span>کارخانجات و شرکت‌های استان {{ $selectedProv->name }}</span>
       @elseif(request('q'))
-        <span>{!! svg_icon('search', 15) !!}</span>
+        <span>{!! svg_icon('search', 22) !!}</span>
         <span>نتایج جستجو: «{{ request('q') }}»</span>
       @else
         <span>دایرکتوری کارخانجات و تولیدکنندگان</span>
@@ -47,7 +47,7 @@
       </a>
     @else
       <a href="{{ route('directory', ['featured' => 1]) }}" class="btn small" style="background:#fef3c7;color:#92400e;border:1.5px solid #fcd34d;font-weight:800;display:inline-flex;align-items:center;gap:6px">
-        <span style="color:#f59e0b">{!! svg_icon('star-filled', 15) !!}</span>
+        <span style="color:#f59e0b">{!! svg_icon('star-filled', 22) !!}</span>
         <span>مشاهده شرکت‌های ویژه</span>
       </a>
     @endif
