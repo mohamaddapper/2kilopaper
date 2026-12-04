@@ -244,7 +244,7 @@
 <!-- ۱. بخش جستجوی متمرکز (دنبال چی می‌گردی؟) با الهام از ساختار سایت اصلی -->
 <section class="home-search-section">
   <div class="search-title-wrap">
-    <h2 class="search-title-text">دنبال چی می‌گردی؟!!</h2>
+    <h2 class="search-title-text">دنبال چی می‌گردی؟</h2>
   </div>
   <p class="search-subtitle">جستجو در میان بیش از ۹۰۰ کارخانه، تولیدکننده و تامین‌کننده فعال صنعت کاغذ، چاپ و بسته‌بندی ایران</p>
 
