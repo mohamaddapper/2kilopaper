@@ -112,6 +112,11 @@ Route::get('/r/{resume:id}', fn(\App\Models\Resume $resume) => redirect()->route
 Route::get('/banner/click/{banner}', [\App\Http\Controllers\BannerController::class, 'click'])->name('banners.click');
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::post('/cache/clear', function () {
+        \Illuminate\Support\Facades\Artisan::call('cache:clear');
+        \Illuminate\Support\Facades\Artisan::call('view:clear');
+        return back()->with('ok', 'کش سایت با موفقیت پاک شد.');
+    })->name('cache.clear');
     Route::get('/banners', [\App\Http\Controllers\Admin\BannerController::class, 'index'])->name('banners.index');
     Route::post('/banners', [\App\Http\Controllers\Admin\BannerController::class, 'store'])->name('banners.store');
     Route::put('/banners/{banner}', [\App\Http\Controllers\Admin\BannerController::class, 'update'])->name('banners.update');

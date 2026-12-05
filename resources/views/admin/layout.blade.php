@@ -410,6 +410,12 @@
             <span class="nav-label">{!! svg_icon('eye', 16) !!} آمار و بازدیدها</span>
           </a>
         @endif
+        <form method="post" action="{{ route('admin.cache.clear') }}" style="margin:6px 0 0">
+          @csrf
+          <button type="submit" style="width:100%;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer">
+            <span>{!! svg_icon('refresh', 15) !!} پاکسازی کش سایت</span>
+          </button>
+        </form>
 
         <div class="admin-nav-section">مدیریت محتوا</div>
         @if($u->hasPermission('companies'))

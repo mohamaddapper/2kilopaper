@@ -274,12 +274,14 @@
 <!-- ۳. بخش ۴ بنر تبلیغاتی هم‌سطح (مشابه بنرهای ۴ گانه صفحه اصلی ۲ کیلو کاغذ) -->
 <section class="home-section">
   @php
-    $homeBelowBanners = \App\Models\Banner::active()
-      ->where('position', 'home_below_search')
-      ->orderBy('sort_order')
-      ->latest('id')
-      ->limit(4)
-      ->get();
+    $homeBelowBanners = \Illuminate\Support\Facades\Cache::remember('home_below_banners', 300, function () {
+      return \App\Models\Banner::active()
+        ->where('position', 'home_below_search')
+        ->orderBy('sort_order')
+        ->latest('id')
+        ->limit(4)
+        ->get();
+    });
     if ($homeBelowBanners->isNotEmpty()) {
       \App\Models\Banner::recordViews($homeBelowBanners);
     }
