@@ -77,6 +77,60 @@ class ViewTracker
         return true;
     }
 
+    public static function recordBatchDailyViews(string $subjectType, array $subjectIds): void
+    {
+        try {
+            $ids = array_values(array_unique(array_filter(array_map('intval', $subjectIds), fn ($id) => $id > 0)));
+            if (empty($ids) || self::isBot() || !Schema::hasTable('daily_views')) {
+                return;
+            }
+
+            $today = now()->toDateString();
+            $now = now();
+            $rows = [];
+            $uniqueIds = [];
+
+            foreach ($ids as $id) {
+                $rows[] = [
+                    'subject_type' => $subjectType,
+                    'subject_id' => $id,
+                    'view_date' => $today,
+                    'total_views' => 0,
+                    'unique_views' => 0,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+                if (self::isUniqueHit($subjectType, $id)) {
+                    $uniqueIds[] = $id;
+                }
+            }
+
+            DB::table('daily_views')->insertOrIgnore($rows);
+
+            DB::table('daily_views')
+                ->where('subject_type', $subjectType)
+                ->whereIn('subject_id', $ids)
+                ->where('view_date', $today)
+                ->update([
+                    'total_views' => DB::raw('total_views + 1'),
+                    'updated_at' => $now,
+                ]);
+
+            if (!empty($uniqueIds)) {
+                DB::table('daily_views')
+                    ->where('subject_type', $subjectType)
+                    ->whereIn('subject_id', $uniqueIds)
+                    ->where('view_date', $today)
+                    ->update([
+                        'unique_views' => DB::raw('unique_views + 1'),
+                        'updated_at' => $now,
+                    ]);
+            }
+        } catch (\Throwable $e) {
+            // Never break page rendering on analytics failure
+        }
+    }
+
     public static function recordDailyView(string $subjectType, int $subjectId, bool $isUnique, ?string $source = null): void
     {
         try {

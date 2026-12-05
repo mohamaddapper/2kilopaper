@@ -106,6 +106,14 @@ Route::post('/track/company-click/{company}', [SiteController::class, 'trackComp
 // پنل مدیریت ارشد سیستم
 Route::get('/payment/callback', [\App\Http\Controllers\PaymentController::class, 'callback'])->name('payment.callback');
 Route::get('/search-suggest', [SiteController::class, 'searchSuggest'])->name('search.suggest');
+Route::post('/track/card-impressions', function (\Illuminate\Http\Request $r) {
+    \App\Services\ViewTracker::recordBatchDailyViews('company_card_impression', (array) $r->input('ids', []));
+    return response()->noContent();
+})->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class])->name('track.card_impressions');
+Route::post('/track/card-click', function (\Illuminate\Http\Request $r) {
+    \App\Services\ViewTracker::recordBatchDailyViews('company_card_click', [(int) $r->input('id')]);
+    return response()->noContent();
+})->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class])->name('track.card_click');
 Route::get('/c/{company:id}', fn(\App\Models\Company $company) => redirect()->route('company', $company, 301))->name('company.short');
 Route::get('/j/{job:id}', fn(\App\Models\JobPosting $job) => redirect()->route('jobs.show', $job, 301))->name('jobs.short');
 Route::get('/r/{resume:id}', fn(\App\Models\Resume $resume) => redirect()->route('resumes.show', $resume, 301))->name('resumes.short');

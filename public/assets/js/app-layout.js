@@ -205,3 +205,28 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { passive: true });
   });
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+  var cards = document.querySelectorAll('.company-card[data-company-id]');
+  if (cards.length > 0 && navigator.sendBeacon) {
+    var fd = new FormData();
+    var seen = {};
+    cards.forEach(function (c) {
+      var id = c.getAttribute('data-company-id');
+      if (id && !seen[id]) {
+        seen[id] = true;
+        fd.append('ids[]', id);
+      }
+    });
+    navigator.sendBeacon('/track/card-impressions', fd);
+  }
+});
+
+document.addEventListener('click', function (e) {
+  var card = e.target.closest('.company-card[data-company-id]');
+  if (card && navigator.sendBeacon) {
+    var fd = new FormData();
+    fd.append('id', card.getAttribute('data-company-id'));
+    navigator.sendBeacon('/track/card-click', fd);
+  }
+});
