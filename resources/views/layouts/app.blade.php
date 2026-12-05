@@ -1158,14 +1158,6 @@ document.addEventListener('click', function(e) {
 .live-search-item:hover{background:#f1f5f9}
 .live-search-logo{width:44px;height:44px;border-radius:8px;object-fit:contain;background:#f8fafc;border:1px solid #e2e8f0;flex-shrink:0}
 .live-search-empty{padding:14px;text-align:center;font-size:12.5px;color:#64748b}
-main.container {
-  padding-top: 30px;
-}
-@media (max-width: 960px) {
-  main.container {
-    padding-top: 16px;
-  }
-}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', function () {

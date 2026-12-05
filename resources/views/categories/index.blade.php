@@ -16,7 +16,7 @@
 @endpush
 
 @section('content')
-<div class="hub-page" style="margin:20px 0 60px;width:100%">
+<div class="hub-page" style="margin:0 0 60px;width:100%">
   <!-- Breadcrumb -->
   <nav aria-label="breadcrumb" style="font-size:12.5px;color:#64748b;margin-bottom:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
     <a href="{{ route('home') }}" style="color:#64748b;text-decoration:none">خانه</a>
