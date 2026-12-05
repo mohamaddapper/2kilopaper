@@ -1279,7 +1279,7 @@ document.addEventListener('click', function () {
 });
 </script>
 @if($companies->count() > 0 && isset($ownerAnalytics))
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ asset('assets/js/chart.umd.min.js') }}"></script>
 <script>
 const tierBasePrices = {{ \Illuminate\Support\Js::from([
   'bronze' => $payPlans['bronze']['amount'] ?? 600000,
