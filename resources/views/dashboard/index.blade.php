@@ -145,7 +145,7 @@
                 {!! svg_icon('lock', 20) !!}
               </div>
               <h4 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0f172a">آمار پیشرفته مخصوص مشترکین</h4>
-              <p style="margin:0 0 18px;font-size:13.5px;color:#475569;line-height:1.7">برای مشاهده آمار دقیق بازدید، کلیک شماره تماس، واتساپ، وب‌سایت و نمایش کارت، اشتراک تهیه کنید.</p>
+              <p style="margin:0 0 18px;font-size:13.5px;color:#475569;line-height:1.7">برای مشاهده آمار دقیق بازدید و تعامل مشتریان، اشتراک تهیه کنید.</p>
               <button type="button" onclick="switchTab('subscription')" class="btn" style="padding:10px 22px;font-size:14px;font-weight:700">فعال‌سازی اشتراک</button>
             </div>
           </div>
@@ -937,7 +937,7 @@
                   {!! svg_icon('lock', 22) !!}
                 </div>
                 <h4 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0f172a">آمار پیشرفته مخصوص مشترکین</h4>
-                <p style="margin:0 0 18px;font-size:13.5px;color:#475569;line-height:1.7">برای مشاهده آمار دقیق بازدید، کلیک شماره تماس، واتساپ، وب‌سایت و نمایش کارت، اشتراک تهیه کنید.</p>
+                <p style="margin:0 0 18px;font-size:13.5px;color:#475569;line-height:1.7">برای مشاهده آمار دقیق بازدید و تعامل مشتریان، اشتراک تهیه کنید.</p>
                 <button type="button" onclick="switchTab('subscription')" class="btn" style="padding:10px 22px;font-size:14px;font-weight:700">فعال‌سازی اشتراک</button>
               </div>
             </div>
