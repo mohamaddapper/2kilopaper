@@ -195,7 +195,7 @@
                 <tr>
                   <td>
                     @if($c->status === 'approved')
-                      <a href="{{ $c->url }}" target="_blank" style="font-weight:700;color:var(--text);font-size:14px;text-decoration:none">{{ $c->name }}</a>
+                      <a href="{{ $c->url }}" style="font-weight:700;color:var(--text);font-size:14px;text-decoration:none">{{ $c->name }}</a>
                     @else
                       <b style="color:var(--text);font-size:14px">{{ $c->name }}</b>
                     @endif
@@ -348,7 +348,7 @@
                 <tr>
                   <td>
                     @if($c->status === 'approved')
-                      <a href="{{ $c->url }}" target="_blank" style="font-weight:700;color:var(--text);text-decoration:none">{{ $c->name }}</a>
+                      <a href="{{ $c->url }}" style="font-weight:700;color:var(--text);text-decoration:none">{{ $c->name }}</a>
                     @else
                       <b>{{ $c->name }}</b>
                     @endif
@@ -423,7 +423,7 @@
               @foreach($jobs as $job)
                 <tr>
                   <td>
-                    <a href="{{ route('jobs.show', $job) }}" target="_blank" style="font-weight:700;color:var(--text);text-decoration:none">
+                    <a href="{{ route('jobs.show', $job) }}" style="font-weight:700;color:var(--text);text-decoration:none">
                       {{ $job->title }}
                     </a>
                     @if($job->is_immediate)
@@ -509,7 +509,7 @@
                     <span style="display:block;font-size:11.5px;color:var(--muted)">{{ $app->created_at->diffForHumans() }} · {!! svg_icon('eye', 15) !!} {{ number_format($app->views_count ?? 0) }} بازدید</span>
                   </td>
                   <td>
-                    <a href="{{ route('jobs.show', $app->jobPosting) }}" target="_blank" style="color:var(--primary);text-decoration:none">
+                    <a href="{{ route('jobs.show', $app->jobPosting) }}" style="color:var(--primary);text-decoration:none">
                       {{ $app->jobPosting->title ?? '—' }}
                     </a>
                   </td>
@@ -528,7 +528,7 @@
                   <td style="text-align:left">
                     <div style="display:inline-flex;gap:6px">
                       @if($app->resume_file)
-                        <a href="{{ asset($app->resume_file) }}" target="_blank" class="btn small" style="background:#0284c7;font-size:11.5px;padding:3px 8px">
+                        <a href="{{ asset($app->resume_file) }}" class="btn small" style="background:#0284c7;font-size:11.5px;padding:3px 8px">
                           دانلود PDF
                         </a>
                       @endif
@@ -571,7 +571,7 @@
               @foreach($myResumes as $mr)
                 <tr>
                   <td>
-                    <a href="{{ route('resumes.show', $mr) }}" target="_blank" style="font-weight:700;color:var(--text);text-decoration:none">{{ $mr->job_title }}</a>
+                    <a href="{{ route('resumes.show', $mr) }}" style="font-weight:700;color:var(--text);text-decoration:none">{{ $mr->job_title }}</a>
                     <span style="display:block;font-size:11.5px;color:var(--muted)">{{ $mr->experience_years }} سال سابقه · {!! svg_icon('eye', 13) !!} {{ number_format($mr->views_count) }} بازدید</span>
                   </td>
                   <td>{{ $mr->province->name ?? '—' }}{{ $mr->city ? ' · ' . $mr->city->name : '' }}</td>
@@ -665,10 +665,10 @@
           <p style="margin:0;font-size:13px;color:var(--muted)">مدیریت اشتراک‌های (۳ ماهه، ۶ ماهه، ۱ ساله) و جایگاه ویژه تبلیغاتی (برنزی، نقره‌ای، طلایی)</p>
         </div>
         <div style="display:flex;gap:8px">
-          <a href="{{ route('subscription.fee') }}" target="_blank" class="btn ghost small" style="font-size:12px">
+          <a href="{{ route('subscription.fee') }}" class="btn ghost small" style="font-size:12px">
             تعرفه اشتراک‌ها ↗
           </a>
-          <a href="{{ route('advertising') }}" target="_blank" class="btn ghost small" style="font-size:12px">
+          <a href="{{ route('advertising') }}" class="btn ghost small" style="font-size:12px">
             پلن‌های ویژه و تبلیغات ↗
           </a>
         </div>
@@ -1021,7 +1021,7 @@
               @foreach($jobs as $job)
                 <tr>
                   <td>
-                    <a href="{{ route('jobs.show', $job) }}" target="_blank" style="font-weight:600;color:var(--text);text-decoration:none">{{ $job->title }}</a>
+                    <a href="{{ route('jobs.show', $job) }}" style="font-weight:600;color:var(--text);text-decoration:none">{{ $job->title }}</a>
                   </td>
                   <td style="text-align:center;font-weight:700;color:#0284c7">{{ number_format((int) $job->views_count) }}</td>
                   <td style="text-align:center;font-weight:700;color:#16a34a">{{ number_format((int) ($job->applications_count ?? $job->applications()->count())) }}</td>
@@ -1146,7 +1146,7 @@
                       @endif
                     </div>
                     <div style="flex:1;min-width:0">
-                      <a href="{{ $savedC->url }}" target="_blank" style="text-decoration:none;color:var(--text);font-weight:700;font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+                      <a href="{{ $savedC->url }}" style="text-decoration:none;color:var(--text);font-weight:700;font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
                         {{ $savedC->name }}
                       </a>
                       <div style="font-size:12px;color:var(--muted);margin-top:2px">
@@ -1164,7 +1164,7 @@
                 </div>
 
                 <div style="display:flex;gap:8px;align-items:center;padding-top:12px;border-top:1px dashed var(--border)">
-                  <a href="{{ $savedC->url }}" target="_blank" class="btn small" style="flex:1;text-align:center;font-size:12px;padding:6px 10px">
+                  <a href="{{ $savedC->url }}" class="btn small" style="flex:1;text-align:center;font-size:12px;padding:6px 10px">
                     مشاهده صفحه
                   </a>
                   <button type="button" onclick="removeSavedCompany({{ $savedC->id }})" class="btn ghost small" style="font-size:12px;padding:6px 10px;color:#dc2626;border-color:#fca5a5;cursor:pointer" title="حذف از ذخیره‌ها">
