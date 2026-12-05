@@ -1125,7 +1125,6 @@
               @endif
             </div>
           @endforeach
-          </div>
         </div>
       @else
         <div class="dash-table-card" style="padding:36px;text-align:center;color:var(--muted)">
