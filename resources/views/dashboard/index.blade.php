@@ -73,6 +73,13 @@
           <span>{!! svg_icon('crown', 15) !!} پنل مدیریت کل سایت</span>
         </a>
       @endif
+      <hr style="margin:10px 0;border:none;border-top:1px solid #e2e8f0">
+      <form method="post" action="{{ route('logout') }}" style="margin:0">
+        @csrf
+        <button type="submit" class="dashboard-menu-link" style="width:100%;border:none;background:#fef2f2;color:#dc2626;font-weight:700;cursor:pointer;font-family:inherit;font-size:inherit;text-align:right">
+          <span>خروج از حساب</span>
+        </button>
+      </form>
     </nav>
   </aside>
 

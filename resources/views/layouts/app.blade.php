@@ -25,6 +25,11 @@
 <header class="site site-header-2row">
   <!-- ردیف اول: لوگو، جستجوی سراسری، تغییر شب/روز، ثبت اطلاعات و میز کار/ورود -->
   <div class="container header-top-row">
+    <!-- دکمه منوی موبایل (سمت راست در موبایل) -->
+    <button type="button" class="mobile-menu-toggle" onclick="toggleMobileHeaderNav()" aria-label="منوی سایت">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
     <a class="logo header-brand" href="{{ route('home') }}">
       <span style="display:inline-flex;align-items:center;gap:8px">
         <span>{{ config('app.name') }}</span>
@@ -92,15 +97,30 @@
         </a>
       @endauth
 
-      <!-- دکمه منوی موبایل -->
-      <button type="button" class="mobile-menu-toggle" onclick="toggleMobileHeaderNav()" aria-label="منوی سایت">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <!-- دکمه‌های موبایل: ذره‌بین و آدمک (سمت چپ ذره‌بین) -->
+      <button type="button" class="mobile-icon-btn mobile-search-toggle" onclick="openMobileSearch()" aria-label="جستجو">
+        {!! svg_icon('search', 20) !!}
       </button>
+      @auth
+        <button type="button" class="mobile-icon-btn mobile-account-toggle" onclick="toggleMobileDashboardDrawer()" aria-label="منوی داشبورد">
+          {!! svg_icon('user', 20) !!}
+        </button>
+      @else
+        <a href="{{ route('login') }}" class="mobile-icon-btn mobile-account-toggle" aria-label="ورود / ثبت‌نام">
+          {!! svg_icon('user', 20) !!}
+        </a>
+      @endauth
     </div>
   </div>
 
+  <div id="mobileNavBackdrop" class="mobile-drawer-backdrop" onclick="closeAllMobileDrawers()"></div>
+
   <!-- ردیف دوم: منوی اصلی سایت -->
   <nav class="header-bottom-row" id="headerBottomNav" aria-label="منوی اصلی">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;font-size:16px;color:var(--text)">منوی سایت</span>
+      <button type="button" class="mobile-drawer-close" onclick="closeAllMobileDrawers()" aria-label="بستن منو">&times;</button>
+    </div>
     <div class="container header-nav-list">
       <a href="{{ route('home') }}" class="header-nav-link {{ request()->routeIs('home') ? 'active' : '' }}">
         {!! svg_icon('home', 16) !!}
@@ -185,6 +205,48 @@
     </div>
   </nav>
 </header>
+
+@auth
+<!-- کشوی منوی داشبورد در موبایل -->
+<aside id="mobileDashboardDrawer" class="mobile-dashboard-drawer" aria-label="منوی داشبورد">
+  <div class="mobile-drawer-header">
+    <div>
+      <div style="font-weight:800;font-size:15px;color:var(--text)">{{ auth()->user()->name ?: 'کاربر گرامی' }}</div>
+      <div style="font-size:12px;color:var(--muted);direction:ltr;text-align:right">{{ auth()->user()->phone }}</div>
+    </div>
+    <button type="button" class="mobile-drawer-close" onclick="closeAllMobileDrawers()" aria-label="بستن">&times;</button>
+  </div>
+  <nav class="mobile-dash-nav">
+    <a href="{{ route('dashboard') }}">{!! svg_icon('home', 16) !!} داشبورد</a>
+    <a href="{{ route('dashboard') }}#companies">{!! svg_icon('building', 16) !!} شرکت‌های من</a>
+    <a href="{{ route('dashboard') }}#jobs">{!! svg_icon('briefcase', 16) !!} آگهی‌های استخدام من</a>
+    <a href="{{ route('dashboard') }}#resumes">{!! svg_icon('user', 16) !!} رزومه‌ها</a>
+    <a href="{{ route('dashboard') }}#alerts">{!! svg_icon('bell', 16) !!} گوش‌به‌زنگ</a>
+    <a href="{{ route('dashboard') }}#analytics">{!! svg_icon('bar-chart', 16) !!} آمار بازدید</a>
+    <a href="{{ route('dashboard') }}#subscription">{!! svg_icon('star-filled', 16) !!} اشتراک و پرداخت</a>
+    <a href="{{ route('dashboard') }}#messages">{!! svg_icon('mail', 16) !!} پیام‌ها و اعلان‌ها</a>
+    @if(auth()->user()->isAdmin())
+      <a href="{{ route('admin.dashboard') }}" style="color:#0369a1;font-weight:700;background:#eff6ff">{!! svg_icon('crown', 16) !!} پنل مدیریت کل سایت</a>
+    @endif
+    <form method="post" action="{{ route('logout') }}" style="margin:8px 0 0">
+      @csrf
+      <button type="submit" class="mobile-dash-logout">{!! svg_icon('x-circle', 16) !!} خروج از حساب</button>
+    </form>
+  </nav>
+</aside>
+@endauth
+
+<!-- جستجوی تمام صفحه در موبایل -->
+<div id="mobileSearchOverlay" class="mobile-search-overlay" aria-hidden="true">
+  <div class="mobile-search-overlay-header">
+    <span style="font-weight:800;font-size:16px;color:var(--text)">جستجو در {{ config('app.name') }}</span>
+    <button type="button" class="mobile-drawer-close" onclick="closeMobileSearch()" aria-label="بستن جستجو">&times;</button>
+  </div>
+  <form action="{{ route('directory') }}" method="get" class="mobile-search-overlay-form">
+    <input type="text" id="mobileSearchInput" name="q" value="{{ request('q') }}" placeholder="جستجو برای نام شرکت، محصول یا رسته..." autocomplete="off">
+    <button type="submit">جستجو</button>
+  </form>
+</div>
 @yield('hero')
 <main class="container">
   @if(session('ok'))<div class="notice ok" style="margin-bottom:16px">{{ session('ok') }}</div>@endif
@@ -700,7 +762,8 @@ html.dark .theme-icon-moon { display: none !important; }
   background: rgba(220, 38, 38, 0.08);
   color: #dc2626;
 }
-.mobile-menu-toggle {
+.mobile-menu-toggle,
+.mobile-icon-btn {
   display: none;
   width: 38px;
   height: 38px;
@@ -711,45 +774,235 @@ html.dark .theme-icon-moon { display: none !important; }
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  text-decoration: none;
+}
+.mobile-drawer-header,
+.mobile-drawer-backdrop,
+.mobile-dashboard-drawer,
+.mobile-search-overlay {
+  display: none;
 }
 @media (max-width: 960px) {
   .header-top-row {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .header-search-form {
-    order: 3;
-    flex: 1 1 100%;
-    max-width: 100%;
-  }
-  .header-add-dropdown {
-    display: none;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    position: relative;
   }
   .mobile-menu-toggle {
     display: inline-flex;
+    order: 1;
+    flex-shrink: 0;
+  }
+  .header-brand {
+    order: 2;
+    margin: 0 auto;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .header-user-actions {
+    order: 3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .mobile-icon-btn {
+    display: inline-flex;
+  }
+  .header-search-form,
+  .header-add-dropdown,
+  .theme-toggle-btn,
+  .header-user-actions > .header-dropdown,
+  .header-user-actions > .header-account-btn {
+    display: none !important;
+  }
+
+  /* کشوی منوی اصلی از راست به چپ */
+  .mobile-drawer-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 9990;
   }
   .header-bottom-row {
-    display: none;
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 290px;
+    max-width: 85vw;
+    background: var(--card, #fff);
+    z-index: 9995;
+    transform: translateX(100%);
+    transition: transform 0.28s ease;
+    overflow-y: auto;
+    box-shadow: -8px 0 28px rgba(15, 23, 42, 0.18);
+    border-top: none;
   }
   .header-bottom-row.mobile-open {
-    display: block;
+    transform: translateX(0);
+  }
+  .mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-drawer-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 22px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
   }
   .header-nav-list {
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
-    padding-top: 10px;
-    padding-bottom: 12px;
+    padding: 12px 14px 24px;
   }
   .header-nav-sep {
     display: none;
   }
-  .header-dropdown-menu {
+  .header-bottom-row .header-dropdown {
+    width: 100%;
+  }
+  .header-bottom-row .header-nav-link {
+    justify-content: flex-start;
+    width: 100%;
+    padding: 10px 12px;
+  }
+  .header-bottom-row .header-nav-link svg:last-child {
+    margin-right: auto;
+    transition: transform 0.2s;
+  }
+  .header-bottom-row .header-dropdown.open > .header-nav-link svg:last-child {
+    transform: rotate(180deg);
+  }
+  .header-bottom-row .header-dropdown-menu {
+    display: none;
     position: static;
     box-shadow: none;
     border: none;
-    padding-right: 16px;
+    padding: 4px 20px 6px 8px;
     background: transparent;
+  }
+  .header-bottom-row .header-dropdown.open > .header-dropdown-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* کشوی داشبورد در موبایل (از چپ به راست) */
+  .mobile-dashboard-drawer {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 85vw;
+    background: var(--card, #fff);
+    z-index: 9995;
+    transform: translateX(-100%);
+    transition: transform 0.28s ease;
+    overflow-y: auto;
+    box-shadow: 8px 0 28px rgba(15, 23, 42, 0.18);
+  }
+  .mobile-dashboard-drawer.open {
+    transform: translateX(0);
+  }
+  .mobile-dash-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px 24px;
+  }
+  .mobile-dash-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .mobile-dash-nav a:hover {
+    background: var(--bg);
+  }
+  .mobile-dash-logout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: right;
+  }
+
+  /* جستجوی تمام صفحه در موبایل */
+  .mobile-search-overlay.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    background: var(--card, #fff);
+    z-index: 10000;
+    padding: 18px;
+    gap: 16px;
+  }
+  .mobile-search-overlay-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mobile-search-overlay-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mobile-search-overlay-form input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--primary, #1f5fa8);
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--bg, #fff);
+    color: var(--text);
+  }
+  .mobile-search-overlay-form button {
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary, #1f5fa8);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
   }
 }
 </style>
@@ -769,12 +1022,67 @@ function toggleHeaderDropdown(btn) {
   if (!wasOpen) parent.classList.add('open');
 }
 
+function closeAllMobileDrawers() {
+  const nav = document.getElementById('headerBottomNav');
+  const dash = document.getElementById('mobileDashboardDrawer');
+  const backdrop = document.getElementById('mobileNavBackdrop');
+  if (nav) nav.classList.remove('mobile-open');
+  if (dash) dash.classList.remove('open');
+  if (backdrop) backdrop.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
 function toggleMobileHeaderNav() {
   const nav = document.getElementById('headerBottomNav');
-  if (nav) nav.classList.toggle('mobile-open');
+  const backdrop = document.getElementById('mobileNavBackdrop');
+  const isOpen = nav && nav.classList.contains('mobile-open');
+  closeAllMobileDrawers();
+  if (!isOpen && nav) {
+    nav.classList.add('mobile-open');
+    if (backdrop) backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function toggleMobileDashboardDrawer() {
+  const dash = document.getElementById('mobileDashboardDrawer');
+  const backdrop = document.getElementById('mobileNavBackdrop');
+  const isOpen = dash && dash.classList.contains('open');
+  closeAllMobileDrawers();
+  if (!isOpen && dash) {
+    dash.classList.add('open');
+    if (backdrop) backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function openMobileSearch() {
+  closeAllMobileDrawers();
+  const overlay = document.getElementById('mobileSearchOverlay');
+  if (overlay) {
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    const input = document.getElementById('mobileSearchInput');
+    if (input) setTimeout(() => input.focus(), 60);
+  }
+}
+
+function closeMobileSearch() {
+  const overlay = document.getElementById('mobileSearchOverlay');
+  if (overlay) overlay.classList.remove('open');
+  document.body.style.overflow = '';
 }
 
 document.addEventListener('click', function(e) {
+  if (window.innerWidth <= 960) {
+    const navLink = e.target.closest('#headerBottomNav .header-dropdown > .header-nav-link');
+    if (navLink) {
+      e.preventDefault();
+      const dropdown = navLink.closest('.header-dropdown');
+      if (dropdown) dropdown.classList.toggle('open');
+      return;
+    }
+  }
   if (!e.target.closest('.header-dropdown')) {
     document.querySelectorAll('.header-dropdown.open').forEach(el => el.classList.remove('open'));
   }
