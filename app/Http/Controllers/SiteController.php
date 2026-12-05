@@ -444,6 +444,9 @@ class SiteController extends Controller
         abort_unless($pillar, 404);
 
         $cat = $this->resolveCategoryUnderPillar($pillar, $category);
+        if (! $cat && slugify($pillar->name) === slugify(urldecode($category))) {
+            $cat = $pillar;
+        }
         abort_unless($cat, 404);
 
         if (urldecode($role) !== $cat->role_slug || urldecode($category) !== slugify($cat->name)) {
@@ -460,6 +463,9 @@ class SiteController extends Controller
         abort_unless($pillar, 404);
 
         $cat = $this->resolveCategoryUnderPillar($pillar, $category);
+        if (! $cat && slugify($pillar->name) === slugify(urldecode($category))) {
+            $cat = $pillar;
+        }
         abort_unless($cat, 404);
 
         $prov = $this->resolveProvince($province);
