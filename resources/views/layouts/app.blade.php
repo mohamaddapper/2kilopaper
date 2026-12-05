@@ -217,14 +217,15 @@
     <button type="button" class="mobile-drawer-close" onclick="closeAllMobileDrawers()" aria-label="بستن">&times;</button>
   </div>
   <nav class="mobile-dash-nav">
-    <a href="{{ route('dashboard') }}">{!! svg_icon('home', 16) !!} داشبورد</a>
-    <a href="{{ route('dashboard') }}#companies">{!! svg_icon('building', 16) !!} شرکت‌های من</a>
-    <a href="{{ route('dashboard') }}#jobs">{!! svg_icon('briefcase', 16) !!} آگهی‌های استخدام من</a>
-    <a href="{{ route('dashboard') }}#resumes">{!! svg_icon('user', 16) !!} رزومه‌ها</a>
-    <a href="{{ route('dashboard') }}#alerts">{!! svg_icon('bell', 16) !!} گوش‌به‌زنگ</a>
-    <a href="{{ route('dashboard') }}#analytics">{!! svg_icon('bar-chart', 16) !!} آمار بازدید</a>
-    <a href="{{ route('dashboard') }}#subscription">{!! svg_icon('star-filled', 16) !!} اشتراک و پرداخت</a>
-    <a href="{{ route('dashboard') }}#messages">{!! svg_icon('mail', 16) !!} پیام‌ها و اعلان‌ها</a>
+    <a href="{{ route('dashboard') }}" onclick="closeAllMobileDrawers()">{!! svg_icon('home', 16) !!} داشبورد</a>
+    <a href="{{ route('dashboard') }}#companies" onclick="closeAllMobileDrawers()">{!! svg_icon('building', 16) !!} شرکت‌های من</a>
+    <a href="{{ route('dashboard') }}#saved" onclick="closeAllMobileDrawers()">{!! svg_icon('star-filled', 16) !!} شرکت‌های ذخیره‌شده</a>
+    <a href="{{ route('dashboard') }}#jobs" onclick="closeAllMobileDrawers()">{!! svg_icon('briefcase', 16) !!} آگهی‌های استخدام من</a>
+    <a href="{{ route('dashboard') }}#resumes" onclick="closeAllMobileDrawers()">{!! svg_icon('user', 16) !!} رزومه‌ها</a>
+    <a href="{{ route('dashboard') }}#alerts" onclick="closeAllMobileDrawers()">{!! svg_icon('bell', 16) !!} گوش‌به‌زنگ</a>
+    <a href="{{ route('dashboard') }}#analytics" onclick="closeAllMobileDrawers()">{!! svg_icon('bar-chart', 16) !!} آمار بازدید</a>
+    <a href="{{ route('dashboard') }}#subscription" onclick="closeAllMobileDrawers()">{!! svg_icon('crown', 16) !!} اشتراک و پرداخت</a>
+    <a href="{{ route('dashboard') }}#messages" onclick="closeAllMobileDrawers()">{!! svg_icon('mail', 16) !!} پیام‌ها و اعلان‌ها</a>
     @if(auth()->user()->isAdmin())
       <a href="{{ route('admin.dashboard') }}" style="color:#0369a1;font-weight:700;background:#eff6ff">{!! svg_icon('crown', 16) !!} پنل مدیریت کل سایت</a>
     @endif

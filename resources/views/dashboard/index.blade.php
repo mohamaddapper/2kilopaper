@@ -1,6 +1,13 @@
 @extends('layouts.app', ['title' => 'داشبورد کاربری', 'dashboardNav' => true])
 
 @section('content')
+<style>
+@media (max-width: 960px) {
+  .dashboard-sidebar-card {
+    display: none !important;
+  }
+}
+</style>
 <div class="dashboard-layout">
   <!-- سایدبار منو (ستون راست در RTL) -->
   <aside class="dashboard-sidebar-card">
