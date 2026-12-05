@@ -669,7 +669,7 @@
                 </p>
 
                 @if(!empty($loc['phone']) || !empty($loc['phone2']))
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+                  <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:10px">
                     @if(!empty($loc['phone']))
                       <a href="tel:{{ $loc['phone'] }}" dir="ltr" style="font-size:15px;font-weight:700;color:var(--primary);text-decoration:none;display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:normal;word-break:break-word;overflow-wrap:anywhere">
                         {!! svg_icon('phone', 15) !!} <span>{{ $loc['phone'] }}</span>
@@ -970,7 +970,7 @@
 
   <!-- بخش شرکت‌های وابسته و هم‌گروه -->
   @if(isset($affiliateCompanies) && $affiliateCompanies->count())
-    <section class="affiliate-companies-section" style="margin-top:14px;margin-bottom:20px">
+    <section class="affiliate-companies-section" style="margin-top:16px;margin-bottom:16px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
         <h2 style="margin:0;font-size:20px;font-weight:900;color:#0f172a;display:flex;align-items:center;gap:8px">
           <span>شرکت‌های وابسته</span>
@@ -1002,7 +1002,7 @@
 
   <!-- بخش شرکت‌های مشابه (اسلایدر ۶ تایی با چرخش خودکار) -->
   @if(isset($similarCompanies) && $similarCompanies->count())
-    <section class="similar-companies-section" style="margin-top:0">
+    <section class="similar-companies-section" style="margin-top:16px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
         <div>
           <h2 style="margin:0;font-size:20px;font-weight:900;color:#0f172a;display:flex;align-items:center;gap:8px">
