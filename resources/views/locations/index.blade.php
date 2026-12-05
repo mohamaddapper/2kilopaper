@@ -45,17 +45,29 @@
   </div>
 
   <!-- Provinces Grid -->
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">
+  <div class="locations-grid-4">
     @foreach($provinces as $prov)
-      <a href="{{ $prov->url }}" style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:all 0.2s;box-shadow:0 1px 2px rgba(0,0,0,0.02)">
-        <div style="display:flex;align-items:center;gap:10px">
-          <span style="width:36px;height:36px;border-radius:10px;background:#f0f9ff;color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">{!! svg_icon('map-pin', 15) !!}</span>
-          <span style="font-size:15px;font-weight:800;color:#0f172a">{{ $prov->name }}</span>
+      <div class="hub-cat-card" onclick="if(!event.target.closest('a')) window.location='{{ $prov->url }}'" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <a href="{{ $prov->url }}" style="font-size:14px;font-weight:800;color:#0f172a;text-decoration:none">
+            {{ $prov->name }}
+          </a>
+          <span style="font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap;{{ $prov->companies_count > 0 ? 'background:#e0f2fe;color:#0369a1' : 'background:#f1f5f9;color:#94a3b8' }}">
+            {{ number_format($prov->companies_count) }}
+          </span>
         </div>
-        <span style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;{{ $prov->companies_count > 0 ? 'background:#ecfdf5;color:#047857;border:1px solid #a7f3d0' : 'background:#f8fafc;color:#94a3b8;border:1px solid #e2e8f0' }}">
-          {{ number_format($prov->companies_count) }} شرکت
-        </span>
-      </a>
+
+        @if($prov->cities->isNotEmpty())
+          <div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:6px;border-top:1px dashed #e2e8f0">
+            @foreach($prov->cities as $city)
+              <a href="{{ route('directory', ['province' => $prov->id, 'city' => $city->id]) }}" class="city-chip">
+                <bdi>{{ $city->name }}</bdi>
+                <span style="color:#94a3b8">({{ $city->companies_count }})</span>
+              </a>
+            @endforeach
+          </div>
+        @endif
+      </div>
     @endforeach
   </div>
 </div>

@@ -76,13 +76,13 @@
  $childCount += ($countsByCatId[$gc->id] ?? 0);
  }
  @endphp
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+            <div class="hub-cat-card" onclick="if(!event.target.closest('a')) window.location='{{ $child->url }}'" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                 <a href="{{ $child->url }}" style="font-size:14px;font-weight:800;color:#0f172a;text-decoration:none">
-                  {{ $child->name }}
+                  <bdi>{{ $child->name }}</bdi>
                 </a>
                 <span style="font-size:11.5px;font-weight:700;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:20px;white-space:nowrap">
-                  {{ number_format($childCount) }} شرکت
+                  {{ number_format($childCount) }}
                 </span>
               </div>
 
@@ -90,7 +90,7 @@
                 <div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:6px;border-top:1px dashed #e2e8f0">
                   @foreach($child->children as $grandChild)
                     <a href="{{ $grandChild->url }}" style="font-size:12px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:2px 8px;text-decoration:none">
-                      {{ $grandChild->name }}
+                      <bdi>{{ $grandChild->name }}</bdi>
                       @if(($countsByCatId[$grandChild->id] ?? 0) > 0)
                         <span style="color:#94a3b8">({{ $countsByCatId[$grandChild->id] }})</span>
                       @endif

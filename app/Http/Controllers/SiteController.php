@@ -486,7 +486,13 @@ class SiteController extends Controller
 
     public function locationsIndex()
     {
-        $provinces = Province::withCount(['companies' => fn($q) => $q->approved()])
+        $provinces = Province::with(['cities' => function ($q) {
+            $q->withCount(['companies' => fn($cq) => $cq->approved()])
+                ->having('companies_count', '>', 0)
+                ->orderByDesc('companies_count')
+                ->orderBy('name');
+        }])
+            ->withCount(['companies' => fn($q) => $q->approved()])
             ->orderByDesc('companies_count')
             ->orderBy('name')
             ->get();
