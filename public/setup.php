@@ -96,10 +96,30 @@ try {
         }
     }
 
-    // 2. Clear Caches
-    echo '<p><b>۲. پاک‌سازی کش‌ها و کامپایل مجدد فایل‌ها:</b></p>';
+    // 2. Clear Caches & Sync Assets to public_html
+    echo '<p><b>۲. پاک‌سازی کش‌ها و همگام‌سازی فایل‌های assets:</b></p>';
     $kernel->call('optimize:clear');
     echo '<pre>' . htmlspecialchars($kernel->output()) . '</pre>';
+
+    $srcAssets = base_path('public/assets');
+    $dstAssets = __DIR__ . '/assets';
+    if (is_dir($srcAssets) && realpath($srcAssets) !== realpath($dstAssets)) {
+        $copied = 0;
+        $it = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($srcAssets, RecursiveDirectoryIterator::SKIP_DOTS),
+            RecursiveIteratorIterator::SELF_FIRST
+        );
+        foreach ($it as $item) {
+            $target = $dstAssets . DIRECTORY_SEPARATOR . $it->getSubPathName();
+            if ($item->isDir()) {
+                if (!is_dir($target)) @mkdir($target, 0755, true);
+            } else {
+                if (!is_dir(dirname($target))) @mkdir(dirname($target), 0755, true);
+                if (@copy($item->getPathname(), $target)) $copied++;
+            }
+        }
+        echo '<p style="color:#16a34a">✅ تعداد ' . $copied . ' فایل در <code>public_html/assets</code> همگام‌سازی شد.</p>';
+    }
 
     // 3. Migrations & Schema Adjustments
     if (in_array($action, ['all', 'clear', 'migrate', 'import_companies', 'import_resumes'])) {
