@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
       timer = setTimeout(function () {
-        fetch('{{ route('search.suggest') }}?q=' + encodeURIComponent(q))
+        fetch('/search-suggest?q=' + encodeURIComponent(q))
           .then(r => r.json())
           .then(data => {
             let html = '';
