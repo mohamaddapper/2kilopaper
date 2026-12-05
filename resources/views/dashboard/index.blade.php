@@ -144,8 +144,8 @@
               <div style="width:44px;height:44px;border-radius:50%;background:#eff6ff;color:#1f5fa8;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px">
                 {!! svg_icon('lock', 20) !!}
               </div>
-              <h4 style="margin:0 0 6px;font-size:15.5px;font-weight:800;color:#0f172a">آمار پیشرفته مخصوص اشتراک فعال</h4>
-              <p style="margin:0 0 16px;font-size:13px;color:#475569;line-height:1.7">برای مشاهده آمار دقیق بازدید و تعامل مشتریان، اشتراک فعال (۳، ۶ یا ۱۲ ماهه) تهیه کنید.</p>
+              <h4 style="margin:0 0 6px;font-size:15.5px;font-weight:800;color:#0f172a">آمار پیشرفته مخصوص مشترکین</h4>
+              <p style="margin:0 0 16px;font-size:13px;color:#475569;line-height:1.7">برای مشاهده آمار دقیق بازدید و تعامل مشتریان، اشتراک تهیه کنید.</p>
               <button type="button" onclick="switchTab('subscription')" class="btn" style="padding:9px 20px;font-size:13.5px;font-weight:700">فعال‌سازی اشتراک</button>
             </div>
           </div>
@@ -936,8 +936,8 @@
                 <div style="width:48px;height:48px;border-radius:50%;background:#eff6ff;color:#1f5fa8;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px">
                   {!! svg_icon('lock', 22) !!}
                 </div>
-                <h4 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0f172a">آمار پیشرفته مخصوص اشتراک فعال</h4>
-                <p style="margin:0 0 18px;font-size:13.5px;color:#475569;line-height:1.7">مشاهده آمار دقیق بازدید، کلیک شماره تماس، واتساپ، وب‌سایت و نمایش کارت مخصوص شرکت‌های دارای اشتراک فعال (۳، ۶ یا ۱۲ ماهه) است.</p>
+                <h4 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0f172a">آمار پیشرفته مخصوص مشترکین</h4>
+                <p style="margin:0 0 18px;font-size:13.5px;color:#475569;line-height:1.7">برای مشاهده آمار دقیق بازدید، کلیک شماره تماس، واتساپ، وب‌سایت و نمایش کارت، اشتراک تهیه کنید.</p>
                 <button type="button" onclick="switchTab('subscription')" class="btn" style="padding:10px 22px;font-size:14px;font-weight:700">فعال‌سازی اشتراک</button>
               </div>
             </div>
