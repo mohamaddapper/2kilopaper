@@ -30,54 +30,54 @@
 
     <nav class="dashboard-menu">
       <a href="javascript:void(0)" onclick="switchTab('dashboard')" id="nav-dashboard" class="dashboard-menu-link active">
-        <span>داشبورد</span>
+        <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('home', 16) !!} داشبورد</span>
       </a>
       <a href="javascript:void(0)" onclick="switchTab('companies')" id="nav-companies" class="dashboard-menu-link">
-        <span>شرکت‌های من</span>
+        <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('building', 16) !!} شرکت‌های من</span>
         @if($companies->count() > 0)
           <span class="badge" style="background:#eff6ff;color:var(--primary);font-size:11px;padding:2px 7px">{{ $companies->count() }}</span>
         @endif
       </a>
       <a href="javascript:void(0)" onclick="switchTab('saved')" id="nav-saved" class="dashboard-menu-link">
-        <span>شرکت‌های ذخیره‌شده</span>
+        <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('star-filled', 16) !!} شرکت‌های ذخیره‌شده</span>
         <span id="saved-badge-count" class="badge" style="background:#fef3c7;color:#92400e;font-size:11px;padding:2px 7px;{{ $savedCompanies->count() > 0 ? '' : 'display:none' }}">{{ $savedCompanies->count() }}</span>
       </a>
       <a href="javascript:void(0)" onclick="switchTab('jobs')" id="nav-jobs" class="dashboard-menu-link">
-        <span>آگهی‌های استخدام</span>
+        <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('briefcase', 16) !!} آگهی‌های استخدام</span>
         @if($jobs->count() > 0)
           <span class="badge" style="background:#eff6ff;color:var(--primary);font-size:11px;padding:2px 7px">{{ $jobs->count() }}</span>
         @endif
       </a>
       <a href="javascript:void(0)" onclick="switchTab('resumes')" id="nav-resumes" class="dashboard-menu-link">
-        <span>رزومه‌ها</span>
+        <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('user', 16) !!} رزومه‌ها</span>
         @if($totalApplications > 0)
           <span class="badge" style="background:#f0fdf4;color:#166534;font-size:11px;padding:2px 7px">{{ $totalApplications }}</span>
         @endif
       </a>
       <a href="javascript:void(0)" onclick="switchTab('alerts')" id="nav-alerts" class="dashboard-menu-link">
-        <span>گوش‌به‌زنگ</span>
+        <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('bell', 16) !!} گوش‌به‌زنگ</span>
       </a>
       <a href="javascript:void(0)" onclick="switchTab('analytics')" id="nav-analytics" class="dashboard-menu-link">
-        <span>آمار بازدید</span>
+        <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('bar-chart', 16) !!} آمار بازدید</span>
       </a>
       <a href="javascript:void(0)" onclick="switchTab('subscription')" id="nav-subscription" class="dashboard-menu-link">
-        <span>اشتراک و پرداخت</span>
+        <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('crown', 16) !!} اشتراک و پرداخت</span>
       </a>
       <a href="javascript:void(0)" onclick="switchTab('messages');markAllAlertsRead()" id="nav-messages" class="dashboard-menu-link">
-        <span>پیام‌ها و اعلان‌ها</span>
+        <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('mail', 16) !!} پیام‌ها و اعلان‌ها</span>
         <span id="nav-messages-badge" class="badge" style="background:#ef4444;color:#fff;font-size:11px;padding:2px 7px;{{ ($unreadAlertsCount ?? 0) > 0 ? '' : 'display:none' }}">{{ $unreadAlertsCount ?? 0 }}</span>
       </a>
       @if(auth()->user()->isAdmin())
         <hr style="margin:10px 0;border:none;border-top:1px solid #e2e8f0">
         <a href="{{ route('admin.dashboard') }}" class="dashboard-menu-link" style="background:#eff6ff;color:#0369a1;font-weight:700">
-          <span>{!! svg_icon('crown', 15) !!} پنل مدیریت کل سایت</span>
+          <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('crown', 16) !!} پنل مدیریت کل سایت</span>
         </a>
       @endif
       <hr style="margin:10px 0;border:none;border-top:1px solid #e2e8f0">
       <form method="post" action="{{ route('logout') }}" style="margin:0">
         @csrf
         <button type="submit" class="dashboard-menu-link" style="width:100%;border:none;background:#fef2f2;color:#dc2626;font-weight:700;cursor:pointer;font-family:inherit;font-size:inherit;text-align:right">
-          <span>خروج از حساب</span>
+          <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('x-circle', 16) !!} خروج از حساب</span>
         </button>
       </form>
     </nav>
