@@ -671,12 +671,12 @@
                 @if(!empty($loc['phone']) || !empty($loc['phone2']))
                   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
                     @if(!empty($loc['phone']))
-                      <a href="tel:{{ $loc['phone'] }}" dir="ltr" class="btn ghost small" style="font-size:15px;padding:6px 12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:normal;word-break:break-word;overflow-wrap:anywhere">
+                      <a href="tel:{{ $loc['phone'] }}" dir="ltr" style="font-size:15px;font-weight:700;color:var(--primary);text-decoration:none;display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:normal;word-break:break-word;overflow-wrap:anywhere">
                         {!! svg_icon('phone', 15) !!} <span>{{ $loc['phone'] }}</span>
                       </a>
                     @endif
                     @if(!empty($loc['phone2']))
-                      <a href="tel:{{ $loc['phone2'] }}" dir="ltr" class="btn ghost small" style="font-size:15px;padding:6px 12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:normal;word-break:break-word;overflow-wrap:anywhere">
+                      <a href="tel:{{ $loc['phone2'] }}" dir="ltr" style="font-size:15px;font-weight:700;color:var(--primary);text-decoration:none;display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:normal;word-break:break-word;overflow-wrap:anywhere">
                         {!! svg_icon('phone', 15) !!} <span>{{ $loc['phone2'] }}</span>
                       </a>
                     @endif
