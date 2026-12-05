@@ -913,7 +913,21 @@
       </div>
 
       @if($ownerAnalytics)
-        <div class="dash-table-card" style="padding:18px 20px;margin-bottom:20px">
+        @php $hasActiveSub = $companies->contains(fn($c) => (bool) $c->activeSubscription()); @endphp
+        <div class="dash-table-card" style="padding:18px 20px;margin-bottom:20px;position:relative;overflow:hidden">
+          @if(!$hasActiveSub)
+            <div style="position:absolute;inset:0;z-index:10;background:rgba(255,255,255,0.65);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:24px">
+              <div style="background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:24px 28px;max-width:440px;text-align:center;box-shadow:0 12px 32px rgba(15,23,42,0.12)">
+                <div style="width:48px;height:48px;border-radius:50%;background:#eff6ff;color:#1f5fa8;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px">
+                  {!! svg_icon('lock', 22) !!}
+                </div>
+                <h4 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0f172a">آمار پیشرفته مخصوص اشتراک فعال</h4>
+                <p style="margin:0 0 18px;font-size:13.5px;color:#475569;line-height:1.7">مشاهده آمار دقیق بازدید، کلیک شماره تماس، واتساپ، وب‌سایت و نمایش کارت مخصوص شرکت‌های دارای اشتراک فعال (۳، ۶ یا ۱۲ ماهه) است.</p>
+                <button type="button" onclick="switchTab('subscription')" class="btn" style="padding:10px 22px;font-size:14px;font-weight:700">فعال‌سازی اشتراک</button>
+              </div>
+            </div>
+          @endif
+          <div style="{{ !$hasActiveSub ? 'filter:blur(6px);pointer-events:none;user-select:none;' : '' }}">
           <h3 style="margin:0 0 14px;font-size:15.5px;font-weight:700;color:var(--text)">آمار بازدید صفحات شرکت</h3>
 
           <!-- کارت‌های بزرگ بازه‌های زمانی -->
@@ -970,6 +984,7 @@
           <div style="margin-top:14px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);font-size:12.5px;color:#475569;line-height:1.8">
             <div><b style="color:#0284c7">• بازدید کل:</b> مجموع دفعاتی که صفحه شرکت شما باز شده است (حتی اگر یک نفر چند بار مراجعه کند).</div>
             <div><b style="color:#16a34a">• بازدید یکتا:</b> تعداد افراد/بازدیدکنندگان منحصربه‌فردی که صفحه شرکت شما را مشاهده کرده‌اند.</div>
+          </div>
           </div>
         </div>
       @else
@@ -1095,6 +1110,7 @@
               @endif
             </div>
           @endforeach
+          </div>
         </div>
       @else
         <div class="dash-table-card" style="padding:36px;text-align:center;color:var(--muted)">
