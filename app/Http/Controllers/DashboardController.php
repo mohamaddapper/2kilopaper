@@ -85,6 +85,24 @@ class DashboardController extends Controller
                         ->where('view_date', '>=', $monthStart)
                         ->sum('total_views');
 
+                    $cardImpressions = \Illuminate\Support\Facades\DB::table('daily_views')
+                        ->selectRaw('COALESCE(SUM(total_views),0) as total, COALESCE(SUM(unique_views),0) as uniq')
+                        ->where('subject_type', 'company_card_impression')
+                        ->whereIn('subject_id', $companyIds)
+                        ->where('view_date', '>=', $monthStart)
+                        ->first();
+                    $ownerAnalytics['card_impressions_30d'] = (int) ($cardImpressions->total ?? 0);
+                    $ownerAnalytics['card_impressions_unique_30d'] = (int) ($cardImpressions->uniq ?? 0);
+
+                    $cardClicks = \Illuminate\Support\Facades\DB::table('daily_views')
+                        ->selectRaw('COALESCE(SUM(total_views),0) as total, COALESCE(SUM(unique_views),0) as uniq')
+                        ->where('subject_type', 'company_card_click')
+                        ->whereIn('subject_id', $companyIds)
+                        ->where('view_date', '>=', $monthStart)
+                        ->first();
+                    $ownerAnalytics['card_clicks_30d'] = (int) ($cardClicks->total ?? 0);
+                    $ownerAnalytics['card_clicks_unique_30d'] = (int) ($cardClicks->uniq ?? 0);
+
                     $perCompanyViews = \Illuminate\Support\Facades\DB::table('daily_views')
                         ->selectRaw('subject_id, SUM(total_views) as views_30d')
                         ->where('subject_type', 'company')

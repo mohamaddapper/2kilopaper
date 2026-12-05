@@ -166,6 +166,14 @@
             <span style="font-size:12px;color:var(--muted);display:block">ذخیره توسط کاربران</span>
             <b style="font-size:18px;color:#d97706">{{ number_format($ownerAnalytics['bookmark_clicks']) }}</b>
           </div>
+          <div style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
+            <span style="font-size:12px;color:var(--muted);display:block">نمایش کارت (کل / یکتا)</span>
+            <b style="font-size:18px;color:#0284c7">{{ number_format($ownerAnalytics['card_impressions_30d'] ?? 0) }} <span style="font-size:13px;color:var(--muted);font-weight:600">/ {{ number_format($ownerAnalytics['card_impressions_unique_30d'] ?? 0) }}</span></b>
+          </div>
+          <div style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
+            <span style="font-size:12px;color:var(--muted);display:block">کلیک کارت (کل / یکتا)</span>
+            <b style="font-size:18px;color:#16a34a">{{ number_format($ownerAnalytics['card_clicks_30d'] ?? 0) }} <span style="font-size:13px;color:var(--muted);font-weight:600">/ {{ number_format($ownerAnalytics['card_clicks_unique_30d'] ?? 0) }}</span></b>
+          </div>
         </div>
 
         <div style="position:relative;height:210px">
