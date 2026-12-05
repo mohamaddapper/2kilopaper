@@ -182,13 +182,9 @@
           </div>
         </div>
 
-        @if($hasActiveSub)
-          <div style="position:relative;height:210px">
-            <canvas id="ownerAnalyticsChart"></canvas>
-          </div>
-        @else
-          <div style="height:180px;border-radius:12px;background:linear-gradient(180deg,#f1f5f9 0%,#e2e8f0 100%)"></div>
-        @endif
+        <div style="position:relative;height:210px">
+          <canvas id="ownerAnalyticsChart"></canvas>
+        </div>
         </div>
       </div>
       @endif
