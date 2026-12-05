@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => $resume->job_title . ' - ' . $resume->full_name])
 
 @section('content')
-<div class="page-wrapper" style="margin:0 0 56px">
+<div class="page-wrapper">
   <div style="margin-bottom:14px">
     <a href="{{ route('resumes.index') }}" style="font-size:13px;color:var(--primary);text-decoration:none;font-weight:700">→ بازگشت به بانک کارجویان</a>
   </div>

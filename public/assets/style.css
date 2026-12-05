@@ -129,7 +129,7 @@ footer{background:#fff;border-top:1px solid var(--border);padding:20px 0;text-al
 .dash-table tr:last-child td{border-bottom:0}
 
 /* Unified Page Width & Responsive Grid Utilities */
-.page-wrapper{width:100%;margin:20px 0 48px}
+.page-wrapper{width:100%;margin:0 0 48px}
 
 .company-content-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
 @media(max-width:860px){.company-content-grid{grid-template-columns:1fr}}
