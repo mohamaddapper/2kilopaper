@@ -135,41 +135,60 @@
       </div>
 
       @if($companies->count() > 0 && isset($ownerAnalytics))
+      @php $hasActiveSub = $companies->contains(fn($c) => (bool) $c->activeSubscription()); @endphp
       <!-- آمار بازدید و تعامل مشتریان -->
-      <div class="dash-table-card" style="padding:18px 20px;margin-bottom:24px">
+      <div class="dash-table-card" style="padding:18px 20px;margin-bottom:24px;position:relative;overflow:hidden">
+        @if(!$hasActiveSub)
+          <div style="position:absolute;inset:0;z-index:10;background:rgba(255,255,255,0.65);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:24px">
+            <div style="background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:22px 26px;max-width:420px;text-align:center;box-shadow:0 12px 32px rgba(15,23,42,0.12)">
+              <div style="width:44px;height:44px;border-radius:50%;background:#eff6ff;color:#1f5fa8;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px">
+                {!! svg_icon('lock', 20) !!}
+              </div>
+              <h4 style="margin:0 0 6px;font-size:15.5px;font-weight:800;color:#0f172a">آمار پیشرفته مخصوص اشتراک فعال</h4>
+              <p style="margin:0 0 16px;font-size:13px;color:#475569;line-height:1.7">برای مشاهده آمار دقیق بازدید و تعامل مشتریان، اشتراک فعال (۳، ۶ یا ۱۲ ماهه) تهیه کنید.</p>
+              <button type="button" onclick="switchTab('subscription')" class="btn" style="padding:9px 20px;font-size:13.5px;font-weight:700">فعال‌سازی اشتراک</button>
+            </div>
+          </div>
+        @endif
+        <div style="{{ !$hasActiveSub ? 'filter:blur(6px);pointer-events:none;user-select:none;' : '' }}">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
           <div>
             <h3 style="margin:0 0 4px;font-size:15.5px;color:var(--text);font-weight:700">{!! svg_icon('bar-chart', 16) !!} آمار بازدید و تعامل مشتریان</h3>
             <span style="font-size:12.5px;color:var(--muted)">گزارش عملکرد صفحه‌های شرکت شما در ۳۰ روز گذشته</span>
           </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px">
-            <span style="padding:5px 10px;border-radius:8px;background:#eff6ff;color:#0369a1;font-weight:700">امروز: {{ number_format($ownerAnalytics['views_today']) }}</span>
-            <span style="padding:5px 10px;border-radius:8px;background:#f0fdf4;color:#15803d;font-weight:700">۷ روز: {{ number_format($ownerAnalytics['views_7d']) }}</span>
-            <span style="padding:5px 10px;border-radius:8px;background:#fef3c7;color:#92400e;font-weight:700">۳۰ روز: {{ number_format($ownerAnalytics['views_30d']) }}</span>
+            <span style="padding:5px 10px;border-radius:8px;background:#eff6ff;color:#0369a1;font-weight:700">امروز: {{ $hasActiveSub ? number_format($ownerAnalytics['views_today']) : '•••' }}</span>
+            <span style="padding:5px 10px;border-radius:8px;background:#f0fdf4;color:#15803d;font-weight:700">۷ روز: {{ $hasActiveSub ? number_format($ownerAnalytics['views_7d']) : '•••' }}</span>
+            <span style="padding:5px 10px;border-radius:8px;background:#fef3c7;color:#92400e;font-weight:700">۳۰ روز: {{ $hasActiveSub ? number_format($ownerAnalytics['views_30d']) : '•••' }}</span>
           </div>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px" class="dash-lead-grid">
           <div style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
             <span style="font-size:12px;color:var(--muted);display:block">کلیک شماره تماس</span>
-            <b style="font-size:18px;color:#0284c7">{{ number_format($ownerAnalytics['phone_clicks']) }}</b>
+            <b style="font-size:18px;color:#0284c7">{{ $hasActiveSub ? number_format($ownerAnalytics['phone_clicks']) : '•••' }}</b>
           </div>
           <div style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
             <span style="font-size:12px;color:var(--muted);display:block">کلیک واتساپ</span>
-            <b style="font-size:18px;color:#16a34a">{{ number_format($ownerAnalytics['whatsapp_clicks']) }}</b>
+            <b style="font-size:18px;color:#16a34a">{{ $hasActiveSub ? number_format($ownerAnalytics['whatsapp_clicks']) : '•••' }}</b>
           </div>
           <div style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
             <span style="font-size:12px;color:var(--muted);display:block">کلیک وب‌سایت</span>
-            <b style="font-size:18px;color:#6366f1">{{ number_format($ownerAnalytics['website_clicks']) }}</b>
+            <b style="font-size:18px;color:#6366f1">{{ $hasActiveSub ? number_format($ownerAnalytics['website_clicks']) : '•••' }}</b>
           </div>
           <div style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
             <span style="font-size:12px;color:var(--muted);display:block">ذخیره توسط کاربران</span>
-            <b style="font-size:18px;color:#d97706">{{ number_format($ownerAnalytics['bookmark_clicks']) }}</b>
+            <b style="font-size:18px;color:#d97706">{{ $hasActiveSub ? number_format($ownerAnalytics['bookmark_clicks']) : '•••' }}</b>
           </div>
         </div>
 
-        <div style="position:relative;height:210px">
-          <canvas id="ownerAnalyticsChart"></canvas>
+        @if($hasActiveSub)
+          <div style="position:relative;height:210px">
+            <canvas id="ownerAnalyticsChart"></canvas>
+          </div>
+        @else
+          <div style="height:180px;border-radius:12px;background:linear-gradient(180deg,#f1f5f9 0%,#e2e8f0 100%)"></div>
+        @endif
         </div>
       </div>
       @endif
@@ -934,7 +953,7 @@
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px" class="dash-lead-grid">
             <div style="padding:14px 16px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe">
               <span style="font-size:12.5px;color:#0369a1;display:block;margin-bottom:4px">بازدید امروز</span>
-              <b style="font-size:24px;color:#0c4a6e">{{ number_format($ownerAnalytics['views_today']) }}</b>
+              <b style="font-size:24px;color:#0c4a6e">{{ $hasActiveSub ? number_format($ownerAnalytics['views_today']) : '•••' }}</b>
             </div>
             <div style="padding:14px 16px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0">
               <span style="font-size:12.5px;color:#15803d;display:block;margin-bottom:4px">۷ روز گذشته</span>
