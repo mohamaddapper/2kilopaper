@@ -225,6 +225,7 @@
     <a href="{{ route('dashboard') }}#analytics" onclick="closeAllMobileDrawers()">{!! svg_icon('bar-chart', 16) !!} آمار بازدید</a>
     <a href="{{ route('dashboard') }}#subscription" onclick="closeAllMobileDrawers()">{!! svg_icon('crown', 16) !!} اشتراک و پرداخت</a>
     <a href="{{ route('dashboard') }}#messages" onclick="closeAllMobileDrawers()">{!! svg_icon('mail', 16) !!} پیام‌ها و اعلان‌ها</a>
+    <a href="{{ route('dashboard') }}#account" onclick="closeAllMobileDrawers()">{!! svg_icon('settings', 16) !!} ویرایش حساب کاربری</a>
     @if(auth()->user()->isAdmin())
       <a href="{{ route('admin.dashboard') }}" style="color:#0369a1;font-weight:700;background:#eff6ff">{!! svg_icon('crown', 16) !!} پنل مدیریت کل سایت</a>
     @endif

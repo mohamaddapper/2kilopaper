@@ -21,18 +21,6 @@
           <div style="font-size:14px;color:var(--muted);direction:ltr;text-align:right;margin-top:2px">{{ $dashUser->phone }}</div>
         </div>
       </div>
-      <div style="margin-top:8px">
-        <button type="button" onclick="const f=document.getElementById('dashProfileForm');f.style.display=f.style.display==='none'?'block':'none';" style="background:none;border:none;padding:0;font-size:11.5px;color:var(--primary);cursor:pointer;font-family:inherit;font-weight:600">
-          {!! svg_icon('edit', 12) !!} {{ $dashUser->name ? 'ویرایش نام' : 'ثبت نام و نام خانوادگی' }}
-        </button>
-        <form id="dashProfileForm" method="POST" action="{{ route('dashboard.profile') }}" style="display:none;margin-top:8px">
-          @csrf
-          <div style="display:flex;gap:6px">
-            <input type="text" name="name" value="{{ $dashUser->name }}" placeholder="نام و نام خانوادگی" required style="flex:1;min-width:0;padding:5px 8px;font-size:12px;border-radius:7px">
-            <button type="submit" class="btn small" style="padding:5px 10px;font-size:11.5px">ثبت</button>
-          </div>
-        </form>
-      </div>
     </div>
 
     <nav class="dashboard-menu">
@@ -73,6 +61,9 @@
       <a href="javascript:void(0)" onclick="switchTab('messages');markAllAlertsRead()" id="nav-messages" class="dashboard-menu-link">
         <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('mail', 16) !!} پیام‌ها و اعلان‌ها</span>
         <span id="nav-messages-badge" class="badge" style="background:#ef4444;color:#fff;font-size:11px;padding:2px 7px;{{ ($unreadAlertsCount ?? 0) > 0 ? '' : 'display:none' }}">{{ $unreadAlertsCount ?? 0 }}</span>
+      </a>
+      <a href="javascript:void(0)" onclick="switchTab('account')" id="nav-account" class="dashboard-menu-link">
+        <span style="display:inline-flex;align-items:center;gap:8px">{!! svg_icon('settings', 16) !!} ویرایش حساب کاربری</span>
       </a>
       @if(auth()->user()->isAdmin())
         <hr style="margin:10px 0;border:none;border-top:1px solid #e2e8f0">
@@ -1210,6 +1201,28 @@
             </a>
           </div>
         @endif
+      </div>
+    </div>
+
+    <!-- تب ۹: ویرایش حساب کاربری -->
+    <div id="tab-account" class="dashboard-tab-content" style="display:none">
+      <div class="dash-table-card" style="padding:20px 22px">
+        <h2 style="margin:0 0 6px;font-size:18px;color:var(--text)">{!! svg_icon('settings', 16) !!} ویرایش حساب کاربری</h2>
+        <p style="margin:0 0 18px;font-size:13px;color:var(--muted)">اطلاعات حساب کاربری خود را در این بخش ویرایش کنید</p>
+        <form method="POST" action="{{ route('dashboard.profile') }}" style="max-width:440px;display:flex;flex-direction:column;gap:14px">
+          @csrf
+          <div>
+            <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--text)">نام و نام خانوادگی</label>
+            <input type="text" name="name" value="{{ $dashUser->name }}" placeholder="نام و نام خانوادگی" required style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit">
+          </div>
+          <div>
+            <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--text)">شماره موبایل</label>
+            <input type="text" value="{{ $dashUser->phone }}" disabled dir="ltr" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;background:#f8fafc;color:var(--muted);text-align:right">
+          </div>
+          <div>
+            <button type="submit" class="btn" style="padding:10px 22px;font-size:14px;font-weight:700">ذخیره تغییرات</button>
+          </div>
+        </form>
       </div>
     </div>
 
