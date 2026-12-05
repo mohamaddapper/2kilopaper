@@ -196,7 +196,7 @@
 }
 </style>
 
-<div class="page-wrapper" style="margin:20px 0 48px">
+<div class="page-wrapper" style="margin:0 0 48px">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
     <h2 style="margin:0;font-size:22px;color:var(--primary)">{{ $company->exists ? 'ویرایش شرکت: ' . $company->name : 'ثبت نام و اطلاعات شرکت' }}</h2>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">

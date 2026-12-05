@@ -4,7 +4,7 @@
 ])
 
 @section('content')
-<div class="page-wrapper" style="margin:24px 0 60px">
+<div class="page-wrapper" style="margin:0 0 60px">
   @include('partials.subscription-plans', ['mode' => 'info'])
 </div>
 @endsection

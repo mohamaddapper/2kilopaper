@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => $job->exists ? 'ویرایش آگهی استخدام' : 'درج آگهی استخدام جدید', 'dashboardNav' => true])
 
 @section('content')
-<div class="page-wrapper" style="margin:24px 0 48px">
+<div class="page-wrapper" style="margin:0 0 48px">
   
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
     <div>

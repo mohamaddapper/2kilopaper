@@ -5,7 +5,7 @@
 ])
 
 @section('content')
-<div class="page-wrapper" style="margin:24px 0 60px">
+<div class="page-wrapper" style="margin:0 0 60px">
 
   <!-- بنر هدر و معرفی -->
   <div style="text-align:center;padding:36px 20px;background:#fff;border:1px solid var(--border);border-radius:16px;margin-bottom:32px;box-shadow:0 2px 10px rgba(0,0,0,0.02)">
