@@ -845,7 +845,12 @@
       @endif
 
       <!-- توانمندی‌ها و مشخصات فنی -->
-      @if($company->tech_specs && count(array_filter($company->tech_specs)) > 0)
+      @php
+        $techSpecs = $company->tech_specs ?? [];
+        $hasTechSpecs = collect(['capacity', 'moq', 'production_width', 'gsm_range', 'custom_order', 'certificates'])
+          ->contains(fn ($k) => filled(data_get($techSpecs, $k)));
+      @endphp
+      @if($hasTechSpecs)
         <div class="card" style="margin-bottom:20px">
           <h3 style="margin-top:0;font-size:16px;color:var(--text);border-bottom:1px solid var(--border);padding-bottom:8px">{!! svg_icon('settings', 15) !!} مشخصات فنی کارخانه</h3>
           <ul style="list-style:none;padding:0;margin:0;font-size:14px">
