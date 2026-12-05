@@ -1202,12 +1202,21 @@ function switchTab(tabId) {
  }
 }
 
-// Check URL hash on page load
+// Check URL hash on page load and hashchange
 document.addEventListener('DOMContentLoaded', function() {
- const hash = window.location.hash.replace('#', '');
- if (hash && document.getElementById('tab-' + hash)) {
- switchTab(hash);
- }
+  const hash = window.location.hash.replace('#', '');
+  if (hash && document.getElementById('tab-' + hash)) {
+    switchTab(hash);
+  }
+});
+
+window.addEventListener('hashchange', function() {
+  const hash = window.location.hash.replace('#', '');
+  if (hash && document.getElementById('tab-' + hash)) {
+    switchTab(hash);
+  } else if (!hash && document.getElementById('tab-dashboard')) {
+    switchTab('dashboard');
+  }
 });
 
 function removeSavedCompany(id) {
