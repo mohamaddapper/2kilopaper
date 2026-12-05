@@ -1005,14 +1005,6 @@ html.dark .theme-icon-moon { display: none !important; }
     cursor: pointer;
   }
 }
-main.container {
-  padding-top: 30px;
-}
-@media (max-width: 960px) {
-  main.container {
-    padding-top: 16px;
-  }
-}
 </style>
 
 <script>

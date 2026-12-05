@@ -118,7 +118,7 @@
 <style>
 .privacy-page-container {
   width: 100%;
-  margin: 24px 0 60px;
+  margin: 0 0 60px;
   padding: 0;
 }
 .privacy-hero {

@@ -4,7 +4,7 @@
 ])
 
 @section('content')
-<div style="margin:20px 0 40px">
+<div style="margin:0 0 40px">
   
   <!-- ناوبری سلسله‌مراتبی (Breadcrumb) -->
   <div style="font-size:13px;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">

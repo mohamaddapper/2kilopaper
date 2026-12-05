@@ -4,7 +4,7 @@
 ])
 
 @section('content')
-<div style="margin:24px 0 16px">
+<div style="margin:0 0 16px">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
     <div>
       <h1 style="margin:0 0 6px;font-size:24px;color:var(--text)">فرصت‌های شغلی صنعت کاغذ، چاپ و بسته‌بندی</h1>
