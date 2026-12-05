@@ -957,42 +957,42 @@
             </div>
             <div style="padding:14px 16px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0">
               <span style="font-size:12.5px;color:#15803d;display:block;margin-bottom:4px">۷ روز گذشته</span>
-              <b style="font-size:24px;color:#14532d">{{ number_format($ownerAnalytics['views_7d']) }}</b>
+              <b style="font-size:24px;color:#14532d">{{ $hasActiveSub ? number_format($ownerAnalytics['views_7d']) : '•••' }}</b>
             </div>
             <div style="padding:14px 16px;border-radius:12px;background:#fefce8;border:1px solid #fde68a">
               <span style="font-size:12.5px;color:#92400e;display:block;margin-bottom:4px">۳۰ روز گذشته</span>
-              <b style="font-size:24px;color:#78350f">{{ number_format($ownerAnalytics['views_30d']) }}</b>
+              <b style="font-size:24px;color:#78350f">{{ $hasActiveSub ? number_format($ownerAnalytics['views_30d']) : '•••' }}</b>
             </div>
             <div style="padding:14px 16px;border-radius:12px;background:#f8fafc;border:1px solid var(--border)">
               <span style="font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px">کل بازدیدها</span>
-              <b style="font-size:24px;color:var(--text)">{{ number_format($companies->sum('views_count')) }}</b>
+              <b style="font-size:24px;color:var(--text)">{{ $hasActiveSub ? number_format($companies->sum('views_count')) : '•••' }}</b>
             </div>
           </div>
 
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px" class="dash-lead-grid">
             <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
               <span style="font-size:12px;color:var(--muted);display:block">کلیک شماره تماس</span>
-              <b style="font-size:20px;color:#0284c7">{{ number_format($ownerAnalytics['phone_clicks']) }}</b>
+              <b style="font-size:20px;color:#0284c7">{{ $hasActiveSub ? number_format($ownerAnalytics['phone_clicks']) : '•••' }}</b>
             </div>
             <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
               <span style="font-size:12px;color:var(--muted);display:block">کلیک واتساپ</span>
-              <b style="font-size:20px;color:#16a34a">{{ number_format($ownerAnalytics['whatsapp_clicks']) }}</b>
+              <b style="font-size:20px;color:#16a34a">{{ $hasActiveSub ? number_format($ownerAnalytics['whatsapp_clicks']) : '•••' }}</b>
             </div>
             <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
               <span style="font-size:12px;color:var(--muted);display:block">کلیک وب‌سایت</span>
-              <b style="font-size:20px;color:#6366f1">{{ number_format($ownerAnalytics['website_clicks']) }}</b>
+              <b style="font-size:20px;color:#6366f1">{{ $hasActiveSub ? number_format($ownerAnalytics['website_clicks']) : '•••' }}</b>
             </div>
             <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
               <span style="font-size:12px;color:var(--muted);display:block">ذخیره توسط کاربران</span>
-              <b style="font-size:20px;color:#d97706">{{ number_format($ownerAnalytics['bookmark_clicks']) }}</b>
+              <b style="font-size:20px;color:#d97706">{{ $hasActiveSub ? number_format($ownerAnalytics['bookmark_clicks']) : '•••' }}</b>
             </div>
             <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
               <span style="font-size:12px;color:var(--muted);display:block">نمایش کارت (کل / یکتا)</span>
-              <b style="font-size:20px;color:#0284c7">{{ number_format($ownerAnalytics['card_impressions_30d'] ?? 0) }} <span style="font-size:13px;color:var(--muted);font-weight:600">/ {{ number_format($ownerAnalytics['card_impressions_unique_30d'] ?? 0) }}</span></b>
+              <b style="font-size:20px;color:#0284c7">{{ $hasActiveSub ? number_format($ownerAnalytics['card_impressions_30d'] ?? 0) : '•••' }} <span style="font-size:13px;color:var(--muted);font-weight:600">/ {{ $hasActiveSub ? number_format($ownerAnalytics['card_impressions_unique_30d'] ?? 0) : '•••' }}</span></b>
             </div>
             <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
               <span style="font-size:12px;color:var(--muted);display:block">کلیک کارت (کل / یکتا)</span>
-              <b style="font-size:20px;color:#16a34a">{{ number_format($ownerAnalytics['card_clicks_30d'] ?? 0) }} <span style="font-size:13px;color:var(--muted);font-weight:600">/ {{ number_format($ownerAnalytics['card_clicks_unique_30d'] ?? 0) }}</span></b>
+              <b style="font-size:20px;color:#16a34a">{{ $hasActiveSub ? number_format($ownerAnalytics['card_clicks_30d'] ?? 0) : '•••' }} <span style="font-size:13px;color:var(--muted);font-weight:600">/ {{ $hasActiveSub ? number_format($ownerAnalytics['card_clicks_unique_30d'] ?? 0) : '•••' }}</span></b>
             </div>
           </div>
 
