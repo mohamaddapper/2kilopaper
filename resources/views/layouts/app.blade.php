@@ -244,8 +244,7 @@
     <button type="button" class="mobile-drawer-close" onclick="closeMobileSearch()" aria-label="بستن جستجو">&times;</button>
   </div>
   <form action="{{ route('directory') }}" method="get" class="mobile-search-overlay-form">
-    <input type="text" id="mobileSearchInput" name="q" value="{{ request('q') }}" placeholder="جستجو برای نام شرکت، محصول یا رسته..." autocomplete="off">
-    <button type="submit">جستجو</button>
+    <input type="search" id="mobileSearchInput" name="q" value="{{ request('q') }}" placeholder="جستجو برای نام شرکت، محصول یا رسته..." autocomplete="off">
   </form>
 </div>
 @yield('hero')
@@ -1006,6 +1005,14 @@ html.dark .theme-icon-moon { display: none !important; }
     cursor: pointer;
   }
 }
+main.container {
+  padding-top: 30px;
+}
+@media (max-width: 960px) {
+  main.container {
+    padding-top: 16px;
+  }
+}
 </style>
 
 <script>
@@ -1151,6 +1158,14 @@ document.addEventListener('click', function(e) {
 .live-search-item:hover{background:#f1f5f9}
 .live-search-logo{width:44px;height:44px;border-radius:8px;object-fit:contain;background:#f8fafc;border:1px solid #e2e8f0;flex-shrink:0}
 .live-search-empty{padding:14px;text-align:center;font-size:12.5px;color:#64748b}
+main.container {
+  padding-top: 30px;
+}
+@media (max-width: 960px) {
+  main.container {
+    padding-top: 16px;
+  }
+}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', function () {

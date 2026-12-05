@@ -30,19 +30,19 @@
       @if($homeSliderBanners->isNotEmpty())
         @php $lastSlide = $homeSliderBanners->last(); $firstSlide = $homeSliderBanners->first(); @endphp
         <div class="home-slider-item" data-clone="{{ $homeSliderBanners->count() }}">
-          <a href="{{ route('banners.click', $lastSlide) }}" target="_blank" rel="noopener" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
+          <a href="{{ route('banners.click', $lastSlide) }}" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
             <img src="{{ asset($lastSlide->image) }}" alt="{{ $lastSlide->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
           </a>
         </div>
         @foreach($homeSliderBanners as $banner)
           <div class="home-slider-item">
-            <a href="{{ route('banners.click', $banner) }}" target="_blank" rel="noopener" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
+            <a href="{{ route('banners.click', $banner) }}" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
               <img src="{{ asset($banner->image) }}" alt="{{ $banner->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
             </a>
           </div>
         @endforeach
         <div class="home-slider-item" data-clone="1">
-          <a href="{{ route('banners.click', $firstSlide) }}" target="_blank" rel="noopener" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
+          <a href="{{ route('banners.click', $firstSlide) }}" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
             <img src="{{ asset($firstSlide->image) }}" alt="{{ $firstSlide->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
           </a>
         </div>
@@ -287,7 +287,7 @@
   @if($homeBelowBanners->isNotEmpty())
     <div class="triple-banners-grid">
       @foreach($homeBelowBanners as $banner)
-        <a href="{{ route('banners.click', $banner) }}" target="_blank" rel="noopener" title="{{ $banner->title }}" style="display:block;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 12px rgba(15,23,42,0.06)">
+        <a href="{{ route('banners.click', $banner) }}" title="{{ $banner->title }}" style="display:block;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 12px rgba(15,23,42,0.06)">
           <img src="{{ asset($banner->image) }}" alt="{{ $banner->title }}" style="width:100%;height:auto;aspect-ratio:417/500;object-fit:cover;display:block">
         </a>
       @endforeach
