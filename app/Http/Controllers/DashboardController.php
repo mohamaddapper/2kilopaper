@@ -452,6 +452,7 @@ class DashboardController extends Controller
             $data['category_id'] = $uniqueIds[0];
         }
 
+        $oldStatus = $company->status;
         $company->fill($data);
         if ($r->user()->isAdmin()) {
             if ($r->has('admin_note')) {
@@ -477,6 +478,11 @@ class DashboardController extends Controller
             }
         }
         $company->save();
+
+        if ($r->user()->isAdmin() && $company->status !== $oldStatus && in_array($company->status, ['approved', 'rejected'], true)) {
+            $company->loadMissing('user');
+            \App\Services\SmsService::notifyCompanyStatus($company, $company->status);
+        }
 
         $syncData = [];
         foreach ($uniqueIds as $idx => $catId) {
