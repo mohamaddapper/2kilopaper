@@ -95,13 +95,17 @@
       @if($expiringCompany)
         <div class="dash-alert dash-alert-warn" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <span>اشتراک شرکت «{{ $expiringCompany->name }}» {{ max(1, (int) now()->diffInDays($expiringCompany->subscription_expires_at, false)) }} روز دیگر منقضی می‌شود.</span>
-          <a href="javascript:void(0)" onclick="switchTab('subscription')" style="color:#2563eb;font-weight:600;text-decoration:none">تمدید</a>
+          <div style="display:flex;align-items:center;gap:10px">
+            <a href="javascript:void(0)" onclick="switchTab('subscription')" style="color:#2563eb;font-weight:600;text-decoration:none">تمدید</a>
+            <button type="button" onclick="this.closest('.dash-alert').remove()" aria-label="بستن" style="background:none;border:none;color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0 4px">&times;</button>
+          </div>
         </div>
       @endif
 
       @if($rejectedCompany)
-        <div class="dash-alert dash-alert-danger">
-          شرکت «{{ $rejectedCompany->name }}» نیاز به اصلاح دارد: {{ ($rejectedCompany->admin_note && !str_starts_with($rejectedCompany->admin_note, 'تغییرات کاربر:')) ? $rejectedCompany->admin_note : 'لطفاً اطلاعات را بررسی و ویرایش کنید.' }}
+        <div class="dash-alert dash-alert-danger" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <span>شرکت «{{ $rejectedCompany->name }}» نیاز به اصلاح دارد: {{ ($rejectedCompany->admin_note && !str_starts_with($rejectedCompany->admin_note, 'تغییرات کاربر:')) ? $rejectedCompany->admin_note : 'لطفاً اطلاعات را بررسی و ویرایش کنید.' }}</span>
+          <button type="button" onclick="this.closest('.dash-alert').remove()" aria-label="بستن" style="background:none;border:none;color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0 4px;flex-shrink:0">&times;</button>
         </div>
       @endif
 
