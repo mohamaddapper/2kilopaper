@@ -54,6 +54,9 @@ class AuthController extends Controller
         $user = User::firstOrCreate(['phone' => $phone]);
         if ($needsName && $r->filled('name')) {
             $user->name = trim((string) $r->input('name'));
+            if ($r->filled('company_name')) {
+                $user->company_name = trim((string) $r->input('company_name'));
+            }
             $user->save();
         }
         try {

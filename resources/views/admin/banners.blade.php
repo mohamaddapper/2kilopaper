@@ -46,6 +46,10 @@
         <input type="file" name="image" accept="image/*" required style="width:100%;height:42px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;box-sizing:border-box">
       </div>
       <div>
+        <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">تصویر بنر موبایل <span style="font-weight:500;color:var(--muted)">(اختیاری - ۱۰۸۰×۱۰۸۰ ویژه اسلایدر اصلی)</span></label>
+        <input type="file" name="mobile_image" accept="image/*" style="width:100%;height:42px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;box-sizing:border-box">
+      </div>
+      <div>
         <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">ترتیب نمایش</label>
         <input type="number" name="sort_order" value="0" min="0" style="width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;box-sizing:border-box">
       </div>
@@ -182,6 +186,10 @@
           <div>
             <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">تصویر جدید (اختیاری)</label>
             <input type="file" name="image" accept="image/*" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
+          </div>
+          <div>
+            <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">تصویر موبایل جدید (اختیاری - ۱۰۸۰×۱۰۸۰)</label>
+            <input type="file" name="mobile_image" accept="image/*" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
           </div>
         </div>
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">

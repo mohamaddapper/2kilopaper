@@ -74,18 +74,18 @@
             <span>{{ \Illuminate\Support\Str::limit($authUser->name ?: $authUser->phone, 18) }}</span>
             {!! svg_icon('chevron-down', 13) !!}
           </button>
-          <div class="header-dropdown-menu">
-            <div style="padding:10px 12px;border-bottom:1px solid var(--border);margin-bottom:4px">
+          <div class="header-dropdown-menu header-account-menu">
+            <div style="padding:8px 12px;border-bottom:1px solid var(--border);margin-bottom:2px">
               <div style="font-size:15px;font-weight:700;color:var(--text)">{{ $authUser->name ?: 'کاربر گرامی' }}</div>
-              <div style="font-size:15px;color:var(--muted);direction:ltr;text-align:right;margin-top:2px">{{ $authUser->phone }}</div>
+              <div style="font-size:14px;color:var(--muted);direction:ltr;text-align:right;margin-top:2px">{{ $authUser->phone }}</div>
             </div>
-            <a href="{{ route('dashboard') }}" style="font-size:15px">{!! svg_icon('user', 16) !!} میز کار من</a>
+            <a href="{{ route('dashboard') }}" style="font-size:14.5px">{!! svg_icon('user', 16) !!} میز کار من</a>
             @if($authUser->isAdmin())
-              <a href="{{ route('admin.dashboard') }}" style="color:#d97706;font-weight:700;font-size:15px">{!! svg_icon('star-filled', 16) !!} پنل مدیریت</a>
+              <a href="{{ route('admin.dashboard') }}" style="color:#d97706;font-weight:700;font-size:14.5px">{!! svg_icon('star-filled', 16) !!} پنل مدیریت</a>
             @endif
-            <form method="post" action="{{ route('logout') }}" style="margin:0">
+            <form method="post" action="{{ route('logout') }}" style="margin:2px 0 0">
               @csrf
-              <button type="submit" class="header-logout-item" style="font-size:15px">{!! svg_icon('x-circle', 16) !!} خروج از حساب</button>
+              <button type="submit" class="header-logout-item" style="font-size:14.5px">{!! svg_icon('x-circle', 16) !!} خروج از حساب</button>
             </form>
           </div>
         </div>
@@ -213,7 +213,13 @@
       <div style="font-weight:800;font-size:15px;color:var(--text)">{{ auth()->user()->name ?: 'کاربر گرامی' }}</div>
       <div style="font-size:12px;color:var(--muted);direction:ltr;text-align:right">{{ auth()->user()->phone }}</div>
     </div>
-    <button type="button" class="mobile-drawer-close" onclick="closeAllMobileDrawers()" aria-label="بستن">&times;</button>
+    <div style="display:flex;align-items:center;gap:6px">
+      <button type="button" class="mobile-drawer-close" onclick="toggleSiteTheme()" title="تغییر حالت شب و روز" aria-label="تغییر حالت شب و روز" style="font-size:16px">
+        <span class="theme-icon-sun" style="display:none">{!! svg_icon('sun', 17) !!}</span>
+        <span class="theme-icon-moon">{!! svg_icon('moon', 17) !!}</span>
+      </button>
+      <button type="button" class="mobile-drawer-close" onclick="closeAllMobileDrawers()" aria-label="بستن">&times;</button>
+    </div>
   </div>
   <nav class="mobile-dash-nav">
     <a href="{{ route('dashboard') }}" onclick="closeAllMobileDrawers()">{!! svg_icon('home', 16) !!} داشبورد</a>

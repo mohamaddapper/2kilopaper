@@ -101,12 +101,25 @@
         {{ $categoriesText }}
       </p>
 
-      <!-- موقعیت مکانی (شهر و استان - بزرگ‌تر و خواناتر) -->
+      <!-- موقعیت مکانی (فقط شهر؛ در صورت داشتن آدرس دوم، شهر دوم هم نمایش داده می‌شود) -->
+      @php
+        $cardCities = [];
+        if ($company->city && $company->city->name) {
+            $cardCities[] = trim($company->city->name);
+        }
+        if (is_array($company->locations)) {
+            foreach ($company->locations as $loc) {
+                $locCity = trim((string) ($loc['city_name'] ?? $loc['city'] ?? ''));
+                if ($locCity !== '' && !in_array($locCity, $cardCities, true)) {
+                    $cardCities[] = $locCity;
+                }
+                if (count($cardCities) >= 2) break;
+            }
+        }
+        $cardCityText = !empty($cardCities) ? implode(' · ', $cardCities) : 'ایران';
+      @endphp
       <p style="margin:0 0 5px;font-size:11.5px;color:#64748b;line-height:1.4;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
-        {{ $company->city->name ?? 'ایران' }}
-        @if($company->province && $company->city && $company->province->name !== $company->city->name)
-          · {{ $company->province->name }}
-        @endif
+        {{ $cardCityText }}
       </p>
     </div>
 

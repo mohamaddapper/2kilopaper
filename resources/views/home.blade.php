@@ -31,19 +31,34 @@
         @php $lastSlide = $homeSliderBanners->last(); $firstSlide = $homeSliderBanners->first(); @endphp
         <div class="home-slider-item" data-clone="{{ $homeSliderBanners->count() }}">
           <a href="{{ route('banners.click', $lastSlide) }}" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
-            <img src="{{ asset($lastSlide->image) }}" alt="{{ $lastSlide->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            <picture>
+              @if($lastSlide->mobile_image)
+                <source media="(max-width: 768px)" srcset="{{ asset($lastSlide->mobile_image) }}">
+              @endif
+              <img src="{{ asset($lastSlide->image) }}" alt="{{ $lastSlide->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            </picture>
           </a>
         </div>
         @foreach($homeSliderBanners as $banner)
           <div class="home-slider-item">
             <a href="{{ route('banners.click', $banner) }}" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
-              <img src="{{ asset($banner->image) }}" alt="{{ $banner->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+              <picture>
+                @if($banner->mobile_image)
+                  <source media="(max-width: 768px)" srcset="{{ asset($banner->mobile_image) }}">
+                @endif
+                <img src="{{ asset($banner->image) }}" alt="{{ $banner->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+              </picture>
             </a>
           </div>
         @endforeach
         <div class="home-slider-item" data-clone="1">
           <a href="{{ route('banners.click', $firstSlide) }}" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
-            <img src="{{ asset($firstSlide->image) }}" alt="{{ $firstSlide->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            <picture>
+              @if($firstSlide->mobile_image)
+                <source media="(max-width: 768px)" srcset="{{ asset($firstSlide->mobile_image) }}">
+              @endif
+              <img src="{{ asset($firstSlide->image) }}" alt="{{ $firstSlide->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            </picture>
           </a>
         </div>
       @else

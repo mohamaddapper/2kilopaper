@@ -1198,3 +1198,10 @@ html, body {
     flex: 1 1 100%;
   }
 }
+
+@media (max-width: 768px) {
+  .home-slider-item .home-banner-card {
+    aspect-ratio: 1 / 1;
+    height: auto !important;
+  }
+}

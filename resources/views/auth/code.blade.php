@@ -10,6 +10,10 @@
         <label>نام و نام خانوادگی <span style="color:red">*</span></label>
         <input name="name" value="{{ old('name') }}" required placeholder="مثال: علی محمدی">
       </div>
+      <div class="field">
+        <label>نام شرکت <span style="color:var(--muted);font-weight:400">(اختیاری)</span></label>
+        <input name="company_name" value="{{ old('company_name') }}" placeholder="مثال: کارتن‌سازی ...">
+      </div>
       @error('name')<p style="color:#c0392b">{{ $message }}</p>@enderror
     @endif
     <button class="btn" style="width:100%">ورود</button>

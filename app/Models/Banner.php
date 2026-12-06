@@ -16,6 +16,7 @@ class Banner extends Model
         'title',
         'position',
         'image',
+        'mobile_image',
         'target_url',
         'company_id',
         'sort_order',

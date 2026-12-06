@@ -410,14 +410,8 @@
             <span class="nav-label">{!! svg_icon('eye', 16) !!} آمار و بازدیدها</span>
           </a>
         @endif
-        <form method="post" action="{{ route('admin.cache.clear') }}" style="margin:6px 0 0">
-          @csrf
-          <button type="submit" style="width:100%;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer">
-            <span>{!! svg_icon('refresh', 15) !!} پاکسازی کش سایت</span>
-          </button>
-        </form>
 
-        <div class="admin-nav-section">مدیریت محتوا</div>
+        <div class="admin-nav-section">مدیریت دایرکتوری و تبلیغات</div>
         @if($u->hasPermission('companies'))
           <a href="{{ route('admin.companies') }}" class="{{ request()->routeIs('admin.companies') ? 'active' : '' }}">
             <span class="nav-label">{!! svg_icon('building', 16) !!} شرکت‌ها</span>
@@ -431,17 +425,38 @@
             <span class="nav-label">{!! svg_icon('tag', 16) !!} دسته‌بندی و سئو</span>
           </a>
         @endif
-        @if($u->hasPermission('jobs'))
-          @php $pendingJobsCount = \App\Models\JobPosting::where('status', 'pending')->count(); @endphp
-          <a href="{{ route('admin.jobs') }}" class="{{ request()->routeIs('admin.jobs') ? 'active' : '' }}">
-            <span class="nav-label">{!! svg_icon('briefcase', 16) !!} آگهی‌های شغلی</span>
-            @if($pendingJobsCount > 0)
-              <span class="admin-nav-badge">{{ $pendingJobsCount }}</span>
-            @endif
-          </a>
-        @endif
         <a href="{{ route('admin.banners.index') }}" class="{{ request()->routeIs('admin.banners.*') ? 'active' : '' }}">
           <span class="nav-label">{!! svg_icon('image', 16) !!} بنرهای تبلیغاتی</span>
+        </a>
+
+        @if($u->hasPermission('jobs') || $u->hasPermission('applications'))
+          <div class="admin-nav-section">کاریابی و استخدام</div>
+          @if($u->hasPermission('jobs'))
+            @php $pendingJobsCount = \App\Models\JobPosting::where('status', 'pending')->count(); @endphp
+            <a href="{{ route('admin.jobs') }}" class="{{ request()->routeIs('admin.jobs') ? 'active' : '' }}">
+              <span class="nav-label">{!! svg_icon('briefcase', 16) !!} آگهی‌های شغلی</span>
+              @if($pendingJobsCount > 0)
+                <span class="admin-nav-badge">{{ $pendingJobsCount }}</span>
+              @endif
+            </a>
+          @endif
+          @if($u->hasPermission('applications'))
+            <a href="{{ route('admin.applications') }}" class="{{ request()->routeIs('admin.applications') ? 'active' : '' }}">
+              <span class="nav-label">{!! svg_icon('users', 16) !!} رزومه‌های ارسالی</span>
+            </a>
+            @php $pendingResumesCount = \App\Models\Resume::where('status', 'pending')->count(); @endphp
+            <a href="{{ route('admin.resumes') }}" class="{{ request()->routeIs('admin.resumes*') ? 'active' : '' }}">
+              <span class="nav-label">{!! svg_icon('user', 16) !!} بانک کارجویان</span>
+              @if($pendingResumesCount > 0)
+                <span class="admin-nav-badge">{{ $pendingResumesCount }}</span>
+              @endif
+            </a>
+          @endif
+        @endif
+
+        <div class="admin-nav-section">مالی و ارتباطات</div>
+        <a href="{{ route('admin.payments.index') }}" class="{{ request()->routeIs('admin.payments.*') ? 'active' : '' }}">
+          <span class="nav-label">{!! svg_icon('credit-card', 16) !!} تراکنش‌ها و پرداخت‌ها</span>
         </a>
         @php $unreadContactCount = \App\Models\ContactMessage::where('is_read', false)->count(); @endphp
         <a href="{{ route('admin.contact-messages.index') }}" class="{{ request()->routeIs('admin.contact-messages.*') ? 'active' : '' }}">
@@ -450,41 +465,30 @@
             <span class="admin-nav-badge">{{ $unreadContactCount }}</span>
           @endif
         </a>
-        <a href="{{ route('admin.settings.index') }}" class="{{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
-          <span class="nav-label">{!! svg_icon('settings', 16) !!} تنظیمات سایت</span>
-        </a>
-        <a href="{{ route('admin.payments.index') }}" class="{{ request()->routeIs('admin.payments.*') ? 'active' : '' }}">
-          <span class="nav-label">{!! svg_icon('credit-card', 16) !!} تراکنش‌ها و پرداخت‌ها</span>
-        </a>
         <a href="{{ route('admin.user-messages.index') }}" class="{{ request()->routeIs('admin.user-messages.*') ? 'active' : '' }}">
           <span class="nav-label">{!! svg_icon('mail', 16) !!} ارسال پیام به کاربران</span>
         </a>
-        @if($u->hasPermission('applications'))
-          <a href="{{ route('admin.applications') }}" class="{{ request()->routeIs('admin.applications') ? 'active' : '' }}">
-            <span class="nav-label">{!! svg_icon('users', 16) !!} رزومه‌های ارسالی</span>
-          </a>
-          @php $pendingResumesCount = \App\Models\Resume::where('status', 'pending')->count(); @endphp
-          <a href="{{ route('admin.resumes') }}" class="{{ request()->routeIs('admin.resumes*') ? 'active' : '' }}">
-            <span class="nav-label">{!! svg_icon('user', 16) !!} بانک کارجویان</span>
-            @if($pendingResumesCount > 0)
-              <span class="admin-nav-badge">{{ $pendingResumesCount }}</span>
-            @endif
-          </a>
-        @endif
 
-        @if($u->hasPermission('users') || $u->hasPermission('logs'))
-          <div class="admin-nav-section">سیستم و همکاران</div>
-          @if($u->hasPermission('users'))
-            <a href="{{ route('admin.users') }}" class="{{ request()->routeIs('admin.users') ? 'active' : '' }}">
-              <span class="nav-label">{!! svg_icon('user', 16) !!} کاربران و همکاران</span>
-            </a>
-          @endif
-          @if($u->hasPermission('logs'))
-            <a href="{{ route('admin.logs') }}" class="{{ request()->routeIs('admin.logs') ? 'active' : '' }}">
-              <span class="nav-label">{!! svg_icon('clock', 16) !!} گزارش فعالیت همکاران</span>
-            </a>
-          @endif
+        <div class="admin-nav-section">تنظیمات و سیستم</div>
+        <a href="{{ route('admin.settings.index') }}" class="{{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
+          <span class="nav-label">{!! svg_icon('settings', 16) !!} تنظیمات سایت</span>
+        </a>
+        @if($u->hasPermission('users'))
+          <a href="{{ route('admin.users') }}" class="{{ request()->routeIs('admin.users') ? 'active' : '' }}">
+            <span class="nav-label">{!! svg_icon('user', 16) !!} کاربران و همکاران</span>
+          </a>
         @endif
+        @if($u->hasPermission('logs'))
+          <a href="{{ route('admin.logs') }}" class="{{ request()->routeIs('admin.logs') ? 'active' : '' }}">
+            <span class="nav-label">{!! svg_icon('clock', 16) !!} گزارش فعالیت همکاران</span>
+          </a>
+        @endif
+        <form method="post" action="{{ route('admin.cache.clear') }}" style="margin:6px 0 0">
+          @csrf
+          <button type="submit" style="width:100%;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#e2e8f0;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer">
+            <span>{!! svg_icon('refresh', 15) !!} پاکسازی کش سایت</span>
+          </button>
+        </form>
       </nav>
 
       <div class="admin-sidebar-footer">

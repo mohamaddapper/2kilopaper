@@ -32,6 +32,7 @@ class BannerController extends Controller
             'target_url' => 'nullable|url|max:2000',
             'sort_order' => 'nullable|integer|min:0',
             'image' => 'required|image|mimes:jpg,jpeg,png,webp,gif|max:4096',
+            'mobile_image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:4096',
             'is_active' => 'nullable|boolean',
         ]);
 
@@ -43,6 +44,14 @@ class BannerController extends Controller
         }
         $file->move($dest, $fileName);
 
+        $mobileImagePath = null;
+        if ($request->hasFile('mobile_image')) {
+            $mFile = $request->file('mobile_image');
+            $mName = time() . '_m_' . Str::random(8) . '.' . $mFile->getClientOriginalExtension();
+            $mFile->move($dest, $mName);
+            $mobileImagePath = 'uploads/banners/' . $mName;
+        }
+
         Banner::create([
             'title' => $validated['title'],
             'position' => $validated['position'],
@@ -50,6 +59,7 @@ class BannerController extends Controller
             'target_url' => $validated['target_url'] ?? null,
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
             'image' => 'uploads/banners/' . $fileName,
+            'mobile_image' => $mobileImagePath,
             'is_active' => $request->boolean('is_active', true),
         ]);
 
@@ -65,6 +75,7 @@ class BannerController extends Controller
             'target_url' => 'nullable|url|max:2000',
             'sort_order' => 'nullable|integer|min:0',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:4096',
+            'mobile_image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:4096',
             'is_active' => 'nullable|boolean',
         ]);
 
@@ -89,6 +100,20 @@ class BannerController extends Controller
             }
             $file->move($dest, $fileName);
             $data['image'] = 'uploads/banners/' . $fileName;
+        }
+
+        if ($request->hasFile('mobile_image')) {
+            if ($banner->mobile_image && file_exists(public_path($banner->mobile_image))) {
+                @unlink(public_path($banner->mobile_image));
+            }
+            $mFile = $request->file('mobile_image');
+            $mName = time() . '_m_' . Str::random(8) . '.' . $mFile->getClientOriginalExtension();
+            $dest = public_path('uploads/banners');
+            if (!file_exists($dest)) {
+                mkdir($dest, 0755, true);
+            }
+            $mFile->move($dest, $mName);
+            $data['mobile_image'] = 'uploads/banners/' . $mName;
         }
 
         $banner->update($data);

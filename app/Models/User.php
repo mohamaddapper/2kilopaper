@@ -40,7 +40,7 @@ class User extends Authenticatable
         ],
     ];
 
-    protected $fillable = ['phone', 'name', 'is_admin', 'admin_role', 'admin_permissions', 'last_login_at'];
+    protected $fillable = ['phone', 'name', 'company_name', 'is_admin', 'admin_role', 'admin_permissions', 'last_login_at'];
     protected $hidden = ['remember_token'];
     protected $casts = [
         'is_admin' => 'boolean',

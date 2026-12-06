@@ -853,15 +853,17 @@ class DashboardController extends Controller
     {
         $validated = $r->validate([
             'name' => 'required|string|max:190',
+            'company_name' => 'nullable|string|max:190',
         ], [
             'name.required' => 'لطفاً نام و نام خانوادگی خود را وارد کنید.',
         ]);
 
         $r->user()->update([
             'name' => trim($validated['name']),
+            'company_name' => filled($validated['company_name'] ?? null) ? trim($validated['company_name']) : null,
         ]);
 
-        return back()->with('ok', 'نام شما با موفقیت ذخیره شد.');
+        return back()->with('ok', 'اطلاعات حساب کاربری با موفقیت ذخیره شد.');
     }
 
     public function requestUpgrade(Request $r)
