@@ -197,12 +197,10 @@
             <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">تصویر جدید (اختیاری)</label>
             <input type="file" name="image" accept="image/*" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
           </div>
-          @if($banner->position === 'home_hero_slider')
-          <div>
+          <div id="editMobileImageWrap">
             <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">تصویر موبایل جدید (اختیاری - ۱۰۸۰×۱۰۸۰)</label>
             <input type="file" name="mobile_image" accept="image/*" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit">
           </div>
-          @endif
         </div>
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
           <input type="checkbox" name="is_active" id="eb_is_active" value="1"> فعال باشد
