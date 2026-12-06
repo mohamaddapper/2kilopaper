@@ -165,6 +165,14 @@ document.addEventListener('DOMContentLoaded', function () {
           .then(r => r.json())
           .then(data => {
             let html = '';
+            if (data.companies && data.companies.length) {
+              html += '<div class="live-search-group">شرکت‌ها</div>';
+              data.companies.forEach(c => {
+                const img = c.logo ? `<img src="${c.logo}" class="live-search-logo" alt="">` : `<div class="live-search-logo" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:#94a3b8">2K</div>`;
+                const meta = [c.category, c.city].filter(Boolean).join(' • ');
+                html += `<a href="${c.url}" class="live-search-item">${img}<div style="min-width:0"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.name}</div>${meta ? `<div style="font-size:11.5px;color:#64748b">${meta}</div>` : ''}</div></a>`;
+              });
+            }
             if (data.categories && data.categories.length) {
               html += '<div class="live-search-group">دسته‌بندی‌ها</div>';
               data.categories.forEach(cat => {
@@ -176,14 +184,6 @@ document.addEventListener('DOMContentLoaded', function () {
               html += '<div class="live-search-group">شهرها و استان‌ها</div>';
               data.locations.forEach(loc => {
                 html += `<a href="${loc.url}" class="live-search-item"><span style="font-size:13px;font-weight:700;color:#059669">${loc.name}</span></a>`;
-              });
-            }
-            if (data.companies && data.companies.length) {
-              html += '<div class="live-search-group">شرکت‌ها</div>';
-              data.companies.forEach(c => {
-                const img = c.logo ? `<img src="${c.logo}" class="live-search-logo" alt="">` : `<div class="live-search-logo" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:#94a3b8">2K</div>`;
-                const meta = [c.category, c.city].filter(Boolean).join(' • ');
-                html += `<a href="${c.url}" class="live-search-item">${img}<div style="min-width:0"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.name}</div>${meta ? `<div style="font-size:11.5px;color:#64748b">${meta}</div>` : ''}</div></a>`;
               });
             }
             if (!html) {
