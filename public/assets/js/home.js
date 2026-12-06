@@ -115,8 +115,9 @@ document.addEventListener('DOMContentLoaded', function () {
  items.forEach(item => { item.style.transition = ''; });
  }
 
+ const activeDotIdx = (totalRealSlides - 1) - realIndex;
  dots.forEach((dot, dotIdx) => {
- if (dotIdx === realIndex) {
+ if (dotIdx === activeDotIdx) {
  dot.classList.add('active');
  } else {
  dot.classList.remove('active');
