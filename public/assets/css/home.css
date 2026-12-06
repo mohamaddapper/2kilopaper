@@ -1200,16 +1200,19 @@ html, body {
 }
 
 @media (max-width: 768px) {
-  .home-slider-viewport,
+  .home-slider-wrapper,
   .home-slider-track,
   .home-slider-item {
     height: auto !important;
+    max-height: none !important;
   }
   .home-slider-item .home-banner-card {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1 / 1 !important;
     height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
   }
-  .home-banners-grid-4 {
+  .triple-banners-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;
   }
