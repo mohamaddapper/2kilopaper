@@ -15,6 +15,7 @@ class SmsSettingsController extends Controller
     {
         $credit = OtpService::getCredit();
         $events = SmsService::EVENTS;
+        $templates = SmsService::TEMPLATES;
         $settings = [
             'sms_enabled' => Setting::getValue('sms_enabled', '1'),
             'sms_username' => Setting::getValue('sms_username', ''),
@@ -24,8 +25,11 @@ class SmsSettingsController extends Controller
         foreach ($events as $key => $label) {
             $settings['sms_event_' . $key] = Setting::getValue('sms_event_' . $key, '1');
         }
+        foreach ($templates as $key => $tpl) {
+            $settings['sms_tpl_' . $key] = Setting::getValue('sms_tpl_' . $key, $tpl['default']);
+        }
 
-        return view('admin.sms', compact('credit', 'events', 'settings'));
+        return view('admin.sms', compact('credit', 'events', 'templates', 'settings'));
     }
 
     public function update(Request $request)
@@ -39,6 +43,10 @@ class SmsSettingsController extends Controller
 
         foreach (SmsService::EVENTS as $key => $label) {
             Setting::setValue('sms_event_' . $key, $request->boolean('sms_event_' . $key) ? '1' : '0');
+        }
+        foreach (SmsService::TEMPLATES as $key => $tpl) {
+            $val = trim((string) $request->input('sms_tpl_' . $key, ''));
+            Setting::setValue('sms_tpl_' . $key, $val !== '' ? $val : $tpl['default']);
         }
 
         Cache::forget('melipayamak_credit');

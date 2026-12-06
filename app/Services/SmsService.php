@@ -19,6 +19,54 @@ class SmsService
         'job_alert' => 'اطلاع‌رسانی گوش‌به‌زنگ آگهی جدید',
     ];
 
+    public const TEMPLATES = [
+        'company_approved' => [
+            'label' => 'متن پیامک تأیید شرکت',
+            'vars' => '{company} (نام شرکت)، {url} (لینک صفحه شرکت)',
+            'default' => "شرکت «{company}» در ۲ کیلو کاغذ تأیید و منتشر شد.\n{url}",
+        ],
+        'company_rejected' => [
+            'label' => 'متن پیامک رد / نیاز به ویرایش شرکت',
+            'vars' => '{company} (نام شرکت)',
+            'default' => "شرکت «{company}» در ۲ کیلو کاغذ نیاز به ویرایش دارد. لطفاً به میز کار مراجعه کنید.",
+        ],
+        'job_approved' => [
+            'label' => 'متن پیامک تأیید آگهی استخدام',
+            'vars' => '{job} (عنوان آگهی)',
+            'default' => "آگهی استخدام «{job}» در ۲ کیلو کاغذ تأیید و منتشر شد.",
+        ],
+        'job_rejected' => [
+            'label' => 'متن پیامک رد آگهی استخدام',
+            'vars' => '{job} (عنوان آگهی)',
+            'default' => "آگهی استخدام «{job}» در ۲ کیلو کاغذ نیاز به ویرایش دارد.",
+        ],
+        'subscription_activated' => [
+            'label' => 'متن پیامک فعال‌سازی اشتراک',
+            'vars' => '{plan} (نام پلن اشتراک)',
+            'default' => "اشتراک «{plan}» شما در ۲ کیلو کاغذ با موفقیت فعال شد.",
+        ],
+        'new_application' => [
+            'label' => 'متن پیامک ارسال رزومه جدید برای کارفرما',
+            'vars' => '{applicant} (نام کارجو)، {job} (عنوان آگهی)',
+            'default' => "رزومه جدید از {applicant} برای آگهی «{job}» در ۲ کیلو کاغذ ثبت شد.",
+        ],
+        'job_alert' => [
+            'label' => 'متن پیامک گوش‌به‌زنگ آگهی جدید',
+            'vars' => '{job} (عنوان آگهی)',
+            'default' => "آگهی جدید مطابق گوش‌به‌زنگ شما: «{job}» در ۲ کیلو کاغذ منتشر شد.",
+        ],
+    ];
+
+    public static function renderTemplate(string $key, array $vars = []): string
+    {
+        $default = self::TEMPLATES[$key]['default'] ?? '';
+        $text = (string) Setting::getValue('sms_tpl_' . $key, $default);
+        foreach ($vars as $k => $v) {
+            $text = str_replace('{' . $k . '}', (string) $v, $text);
+        }
+        return $text;
+    }
+
     public static function isEnabled(): bool
     {
         return Setting::getValue('sms_enabled', '1') === '1';
@@ -94,9 +142,8 @@ class SmsService
         if (!self::isEventEnabled('company_status') || !$company->user?->phone) {
             return;
         }
-        $msg = $status === 'approved'
-            ? "شرکت «{$company->name}» در ۲ کیلو کاغذ تأیید و منتشر شد.\n{$company->url}"
-            : "شرکت «{$company->name}» در ۲ کیلو کاغذ نیاز به ویرایش دارد. لطفاً به میز کار مراجعه کنید.";
+        $key = $status === 'approved' ? 'company_approved' : 'company_rejected';
+        $msg = self::renderTemplate($key, ['company' => $company->name, 'url' => $company->url]);
         self::send($company->user->phone, $msg);
     }
 
@@ -105,9 +152,8 @@ class SmsService
         if (!self::isEventEnabled('job_status') || !$job->user?->phone) {
             return;
         }
-        $msg = $status === 'approved'
-            ? "آگهی استخدام «{$job->title}» در ۲ کیلو کاغذ تأیید و منتشر شد."
-            : "آگهی استخدام «{$job->title}» در ۲ کیلو کاغذ نیاز به ویرایش دارد.";
+        $key = $status === 'approved' ? 'job_approved' : 'job_rejected';
+        $msg = self::renderTemplate($key, ['job' => $job->title]);
         self::send($job->user->phone, $msg);
     }
 
@@ -116,7 +162,7 @@ class SmsService
         if (!self::isEventEnabled('subscription_activated') || !$user->phone) {
             return;
         }
-        self::send($user->phone, "اشتراک «{$planTitle}» شما در ۲ کیلو کاغذ با موفقیت فعال شد.");
+        self::send($user->phone, self::renderTemplate('subscription_activated', ['plan' => $planTitle]));
     }
 
     public static function notifyNewApplication(JobPosting $job, string $applicantName): void
@@ -124,7 +170,7 @@ class SmsService
         if (!self::isEventEnabled('new_application') || !$job->user?->phone) {
             return;
         }
-        self::send($job->user->phone, "رزومه جدید از {$applicantName} برای آگهی «{$job->title}» در ۲ کیلو کاغذ ثبت شد.");
+        self::send($job->user->phone, self::renderTemplate('new_application', ['applicant' => $applicantName, 'job' => $job->title]));
     }
 
     public static function notifyJobAlert(User $user, JobPosting $job): void
@@ -132,6 +178,6 @@ class SmsService
         if (!self::isEventEnabled('job_alert') || !$user->phone) {
             return;
         }
-        self::send($user->phone, "آگهی جدید مطابق گوش‌به‌زنگ شما: «{$job->title}» در ۲ کیلو کاغذ منتشر شد.");
+        self::send($user->phone, self::renderTemplate('job_alert', ['job' => $job->title]));
     }
 }

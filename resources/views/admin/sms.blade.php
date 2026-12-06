@@ -49,6 +49,17 @@
       @endforeach
     </div>
 
+    <h3 style="margin:18px 0 12px;font-size:16px;color:#0f172a;border-top:1px solid var(--border);padding-top:16px">متن پیامک‌های خودکار</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;margin-bottom:18px">
+      @foreach($templates as $key => $tpl)
+        <div style="padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:#f8fafc">
+          <label style="display:block;font-size:13.5px;font-weight:700;margin-bottom:4px;color:#0f172a">{{ $tpl['label'] }}</label>
+          <div style="font-size:11.5px;color:#64748b;margin-bottom:8px">متغیرها: <code style="direction:ltr;unicode-bidi:isolate">{{ $tpl['vars'] }}</code></div>
+          <textarea name="sms_tpl_{{ $key }}" rows="2" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;background:#fff">{{ $settings['sms_tpl_' . $key] ?? $tpl['default'] }}</textarea>
+        </div>
+      @endforeach
+    </div>
+
     <button type="submit" class="btn" style="padding:10px 24px;font-weight:700">ذخیره تنظیمات پیامک</button>
   </form>
 
