@@ -118,7 +118,13 @@
   <nav class="header-bottom-row" id="headerBottomNav" aria-label="منوی اصلی">
     <div class="mobile-drawer-header">
       <span style="font-weight:800;font-size:16px;color:var(--text)">منوی سایت</span>
-      <button type="button" class="mobile-drawer-close" onclick="closeAllMobileDrawers()" aria-label="بستن منو">&times;</button>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button type="button" class="mobile-drawer-close" onclick="toggleSiteTheme()" title="تغییر حالت شب و روز" aria-label="تغییر حالت شب و روز" style="font-size:16px">
+          <span class="theme-icon-sun" style="display:none">{!! svg_icon('sun', 17) !!}</span>
+          <span class="theme-icon-moon">{!! svg_icon('moon', 17) !!}</span>
+        </button>
+        <button type="button" class="mobile-drawer-close" onclick="closeAllMobileDrawers()" aria-label="بستن منو">&times;</button>
+      </div>
     </div>
     <div class="container header-nav-list">
       <a href="{{ route('home') }}" class="header-nav-link {{ request()->routeIs('home') ? 'active' : '' }}">
