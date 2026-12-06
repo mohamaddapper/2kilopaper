@@ -37,8 +37,8 @@ document.addEventListener('DOMContentLoaded', function () {
  let slideH;
 
  if (isMobile) {
- // در گوشی: بنر اصلی بزرگ‌تر باشد (۸۸٪ عرض صفحه)، گپ ۱۰ پیکسل
- const mobileRatio = isSmallMobile ? 0.88 : 0.86;
+ // در گوشی: بنر اصلی بزرگ‌تر باشد (۹۲٪ عرض صفحه) و بنرهای کناری باریک‌تر
+ const mobileRatio = isSmallMobile ? 0.92 : 0.90;
  slideW = Math.floor(wrapperW * mobileRatio);
  // نسبت ۱:۱ مربعی ۱۰۸۰ در ۱۰۸۰ در گوشی متناسب با عرض
  slideH = slideW;

@@ -199,11 +199,28 @@
   border-radius: 5px;
   background: #cbd5e1;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: width 0.3s ease, background 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 .home-slider-dot.active {
-  width: 28px;
+  width: 36px;
+  background: #cbd5e1;
+}
+.home-slider-dot.active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 0%;
   background: #0284c7;
+  border-radius: 5px;
+  animation: sliderDotFill 4.5s linear forwards;
+}
+@keyframes sliderDotFill {
+  from { width: 0%; }
+  to { width: 100%; }
 }
 
 /* ==========================================================================
@@ -1086,7 +1103,10 @@ html, body {
 
 @media (max-width: 768px) {
   .home-slider-section {
-    padding: 20px 0 20px; /* فاصله مناسب از منوی بالای سایت در موبایل */
+    padding: 15px 0 15px; /* فاصله مناسب از منوی بالای سایت در موبایل */
+  }
+  .home-slider-arrow {
+    display: none !important;
   }
   .home-banner-card {
     aspect-ratio: 1 / 1;
