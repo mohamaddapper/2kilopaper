@@ -33,6 +33,16 @@ class UserMessageController extends Controller
             'type' => $validated['type'],
         ]);
 
+        if ($request->boolean('send_sms')) {
+            $smsText = ($validated['title'] ? $validated['title'] . "\n" : '') . $validated['message'];
+            if (!empty($validated['user_id'])) {
+                $targetUser = \App\Models\User::find($validated['user_id']);
+                if ($targetUser && $targetUser->phone) {
+                    \App\Services\SmsService::send($targetUser->phone, $smsText);
+                }
+            }
+        }
+
         return back()->with('success', 'پیام با موفقیت ارسال شد.');
     }
 

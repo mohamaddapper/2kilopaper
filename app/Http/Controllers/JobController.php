@@ -177,6 +177,7 @@ class JobController extends Controller
         $validated['status'] = 'new';
 
         JobApplication::create($validated);
+        \App\Services\SmsService::notifyNewApplication($job, $validated['applicant_name'] ?? 'یک کارجو');
 
         $msg = 'درخواست همکاری و رزومه شما با موفقیت برای کارفرما ارسال گردید.';
         if ($request->boolean('save_to_resumes')) {

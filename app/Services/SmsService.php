@@ -1,0 +1,137 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Company;
+use App\Models\JobPosting;
+use App\Models\SiteSetting;
+use App\Models\User;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+
+class SmsService
+{
+    public const EVENTS = [
+        'company_status' => 'تأیید یا رد شرکت توسط مدیریت',
+        'job_status' => 'تأیید یا رد آگهی استخدام',
+        'subscription_activated' => 'فعال‌سازی اشتراک و پرداخت موفق',
+        'new_application' => 'ارسال رزومه جدید برای کارفرما',
+        'job_alert' => 'اطلاع‌رسانی گوش‌به‌زنگ آگهی جدید',
+    ];
+
+    public static function isEnabled(): bool
+    {
+        return SiteSetting::get('sms_enabled', '1') === '1';
+    }
+
+    public static function isEventEnabled(string $eventKey): bool
+    {
+        if (!self::isEnabled()) {
+            return false;
+        }
+        return SiteSetting::get('sms_event_' . $eventKey, '1') === '1';
+    }
+
+    public static function getConfig(): array
+    {
+        $env = config('gap.sms', []);
+        return [
+            'driver' => $env['driver'] ?? 'melipayamak',
+            'username' => SiteSetting::get('sms_username') ?: ($env['username'] ?? ''),
+            'password' => SiteSetting::get('sms_password') ?: ($env['password'] ?? ''),
+            'from' => SiteSetting::get('sms_from') ?: ($env['from'] ?? ''),
+        ];
+    }
+
+    public static function send(?string $phone, string $text): bool
+    {
+        $phone = trim((string) $phone);
+        if ($phone === '' || !self::isEnabled()) {
+            return false;
+        }
+
+        $c = self::getConfig();
+        if (($c['driver'] ?? 'log') === 'log') {
+            Log::info("SMS to {$phone}: {$text}");
+            return true;
+        }
+
+        if (empty($c['username']) || empty($c['password']) || empty($c['from'])) {
+            Log::warning('SmsService: Melipayamak credentials missing.');
+            return false;
+        }
+
+        try {
+            $res = Http::asForm()
+                ->connectTimeout(5)
+                ->timeout(10)
+                ->withOptions([
+                    'curl' => [
+                        CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+                    ],
+                ])
+                ->post('https://rest.payamak-panel.com/api/SendSMS/SendSMS', [
+                    'username' => $c['username'],
+                    'password' => $c['password'],
+                    'to' => $phone,
+                    'from' => $c['from'],
+                    'text' => $text . "\nلغو11",
+                    'isFlash' => false,
+                ]);
+            $ok = $res->successful() && ((int) $res->json('RetStatus') === 1);
+            if (!$ok) {
+                Log::warning('SmsService failed', ['to' => $phone, 'status' => $res->status(), 'body' => $res->body()]);
+            }
+            return $ok;
+        } catch (\Throwable $e) {
+            Log::error('SmsService error: ' . $e->getMessage());
+            return false;
+        }
+    }
+
+    public static function notifyCompanyStatus(Company $company, string $status): void
+    {
+        if (!self::isEventEnabled('company_status') || !$company->user?->phone) {
+            return;
+        }
+        $msg = $status === 'approved'
+            ? "شرکت «{$company->name}» در ۲ کیلو کاغذ تأیید و منتشر شد.\n{$company->url}"
+            : "شرکت «{$company->name}» در ۲ کیلو کاغذ نیاز به ویرایش دارد. لطفاً به میز کار مراجعه کنید.";
+        self::send($company->user->phone, $msg);
+    }
+
+    public static function notifyJobStatus(JobPosting $job, string $status): void
+    {
+        if (!self::isEventEnabled('job_status') || !$job->user?->phone) {
+            return;
+        }
+        $msg = $status === 'approved'
+            ? "آگهی استخدام «{$job->title}» در ۲ کیلو کاغذ تأیید و منتشر شد."
+            : "آگهی استخدام «{$job->title}» در ۲ کیلو کاغذ نیاز به ویرایش دارد.";
+        self::send($job->user->phone, $msg);
+    }
+
+    public static function notifySubscriptionActivated(User $user, string $planTitle): void
+    {
+        if (!self::isEventEnabled('subscription_activated') || !$user->phone) {
+            return;
+        }
+        self::send($user->phone, "اشتراک «{$planTitle}» شما در ۲ کیلو کاغذ با موفقیت فعال شد.");
+    }
+
+    public static function notifyNewApplication(JobPosting $job, string $applicantName): void
+    {
+        if (!self::isEventEnabled('new_application') || !$job->user?->phone) {
+            return;
+        }
+        self::send($job->user->phone, "رزومه جدید از {$applicantName} برای آگهی «{$job->title}» در ۲ کیلو کاغذ ثبت شد.");
+    }
+
+    public static function notifyJobAlert(User $user, JobPosting $job): void
+    {
+        if (!self::isEventEnabled('job_alert') || !$user->phone) {
+            return;
+        }
+        self::send($user->phone, "آگهی جدید مطابق گوش‌به‌زنگ شما: «{$job->title}» در ۲ کیلو کاغذ منتشر شد.");
+    }
+}

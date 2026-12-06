@@ -473,6 +473,9 @@
         <a href="{{ route('admin.settings.index') }}" class="{{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
           <span class="nav-label">{!! svg_icon('settings', 16) !!} تنظیمات سایت</span>
         </a>
+        <a href="{{ route('admin.sms.index') }}" class="{{ request()->routeIs('admin.sms.*') ? 'active' : '' }}">
+          <span class="nav-label">{!! svg_icon('message', 16) !!} سرویس پیامک</span>
+        </a>
         @if($u->hasPermission('users'))
           <a href="{{ route('admin.users') }}" class="{{ request()->routeIs('admin.users') ? 'active' : '' }}">
             <span class="nav-label">{!! svg_icon('user', 16) !!} کاربران و همکاران</span>

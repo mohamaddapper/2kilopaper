@@ -135,6 +135,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::delete('/contact-messages/{contactMessage}', [\App\Http\Controllers\Admin\ContactMessageController::class, 'destroy'])->name('contact-messages.destroy');
     Route::get('/settings', [\App\Http\Controllers\Admin\SettingsController::class, 'index'])->name('settings.index');
     Route::put('/settings', [\App\Http\Controllers\Admin\SettingsController::class, 'update'])->name('settings.update');
+    Route::get('/sms', [\App\Http\Controllers\Admin\SmsSettingsController::class, 'index'])->name('sms.index');
+    Route::put('/sms', [\App\Http\Controllers\Admin\SmsSettingsController::class, 'update'])->name('sms.update');
+    Route::post('/sms/test', [\App\Http\Controllers\Admin\SmsSettingsController::class, 'sendTest'])->name('sms.test');
     Route::get('/payments', [\App\Http\Controllers\Admin\PaymentController::class, 'index'])->name('payments.index');
     Route::get('/user-messages', [\App\Http\Controllers\Admin\UserMessageController::class, 'index'])->name('user-messages.index');
     Route::post('/user-messages', [\App\Http\Controllers\Admin\UserMessageController::class, 'store'])->name('user-messages.store');

@@ -125,6 +125,7 @@ class AdminController extends Controller
         $company->save();
 
         AdminLog::record('company.approve', "تأیید و انتشار شرکت «{$company->name}»", 'company', $company->id);
+        \App\Services\SmsService::notifyCompanyStatus($company, 'approved');
         return back()->with('ok', "شرکت «{$company->name}» با موفقیت تأیید و در دایرکتوری منتشر شد.");
     }
 
@@ -137,6 +138,7 @@ class AdminController extends Controller
         $company->save();
 
         AdminLog::record('company.reject', "رد / تعلیق شرکت «{$company->name}»", 'company', $company->id);
+        \App\Services\SmsService::notifyCompanyStatus($company, 'rejected');
         return back()->with('ok', "شرکت «{$company->name}» معلق/رد گردید.");
     }
 
