@@ -1,7 +1,7 @@
 @extends('admin.layout', ['title' => 'تنظیمات سرویس پیامک'])
 
 @section('content')
-<div style="max-width:900px">
+<div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
     <div>
       <h1 style="margin:0 0 6px;font-size:22px;color:#0f172a">{!! svg_icon('message', 18) !!} مدیریت سرویس پیامک</h1>
