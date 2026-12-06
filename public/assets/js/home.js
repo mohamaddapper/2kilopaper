@@ -93,18 +93,12 @@ document.addEventListener('DOMContentLoaded', function () {
  track.style.transition = 'transform 0.45s cubic-bezier(0.25, 1, 0.5, 1)';
  } else {
  track.style.transition = 'none';
+ items.forEach(item => { item.style.transition = 'none'; });
  }
 
  track.style.transform = 'translateX(' + translateX + 'px)';
 
- let realIndex = 0;
- if (currentTrackIndex === 0) {
- realIndex = 4;
- } else if (currentTrackIndex === totalRealSlides + 1) {
- realIndex = 0;
- } else {
- realIndex = currentTrackIndex - 1;
- }
+ const realIndex = ((currentTrackIndex - leadingClones) % totalRealSlides + totalRealSlides) % totalRealSlides;
 
  items.forEach((item, idx) => {
  if (idx === currentTrackIndex) {
@@ -115,6 +109,11 @@ document.addEventListener('DOMContentLoaded', function () {
  item.classList.add('is-peek');
  }
  });
+
+ if (!animate) {
+ void track.offsetWidth;
+ items.forEach(item => { item.style.transition = ''; });
+ }
 
  dots.forEach((dot, dotIdx) => {
  if (dotIdx === realIndex) {
