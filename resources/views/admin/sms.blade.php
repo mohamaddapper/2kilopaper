@@ -78,5 +78,41 @@
     </div>
     <button type="submit" class="btn ghost" style="padding:9px 20px;font-weight:700">ارسال پیامک</button>
   </form>
+
+  <div class="card" style="padding:20px;margin-top:20px">
+    <h3 style="margin:0 0 14px;font-size:16px;color:#0f172a">گزارش آخرین پیامک‌های ارسالی</h3>
+    @if(isset($logs) && $logs->isNotEmpty())
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead>
+            <tr style="border-bottom:1px solid var(--border);text-align:right;color:#64748b">
+              <th style="padding:8px">شماره گیرنده</th>
+              <th style="padding:8px">متن پیامک</th>
+              <th style="padding:8px">وضعیت</th>
+              <th style="padding:8px">تاریخ</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach($logs as $log)
+              <tr style="border-bottom:1px solid #f1f5f9">
+                <td style="padding:8px;direction:ltr;text-align:right;font-weight:700;white-space:nowrap">{{ $log->phone }}</td>
+                <td style="padding:8px;color:#334155;max-width:460px">{{ $log->message }}</td>
+                <td style="padding:8px;white-space:nowrap">
+                  @if($log->status === 'sent')
+                    <span class="badge ok">ارسال شد</span>
+                  @else
+                    <span class="badge bad">ناموفق</span>
+                  @endif
+                </td>
+                <td style="padding:8px;color:#64748b;white-space:nowrap;font-size:12px">{{ \Carbon\Carbon::parse($log->created_at)->diffForHumans() }}</td>
+              </tr>
+            @endforeach
+          </tbody>
+        </table>
+      </div>
+    @else
+      <p style="margin:0;color:#64748b;font-size:13.5px">هنوز پیامکی در گزارش ثبت نشده است.</p>
+    @endif
+  </div>
 </div>
 @endsection

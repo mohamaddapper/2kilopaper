@@ -91,7 +91,7 @@ class SmsService
         ];
     }
 
-    public static function send(?string $phone, string $text): bool
+    public static function send(?string $phone, string $text, ?string $eventKey = null): bool
     {
         $phone = trim((string) $phone);
         if ($phone === '' || !self::isEnabled()) {
@@ -101,11 +101,13 @@ class SmsService
         $c = self::getConfig();
         if (($c['driver'] ?? 'log') === 'log') {
             Log::info("SMS to {$phone}: {$text}");
+            self::logSms($phone, $text, $eventKey, 'sent', 'log_driver');
             return true;
         }
 
         if (empty($c['username']) || empty($c['password']) || empty($c['from'])) {
             Log::warning('SmsService: Melipayamak credentials missing.');
+            self::logSms($phone, $text, $eventKey, 'failed', 'credentials_missing');
             return false;
         }
 
@@ -130,11 +132,29 @@ class SmsService
             if (!$ok) {
                 Log::warning('SmsService failed', ['to' => $phone, 'status' => $res->status(), 'body' => $res->body()]);
             }
+            self::logSms($phone, $text, $eventKey, $ok ? 'sent' : 'failed', substr((string) $res->body(), 0, 500));
             return $ok;
         } catch (\Throwable $e) {
             Log::error('SmsService error: ' . $e->getMessage());
+            self::logSms($phone, $text, $eventKey, 'failed', substr($e->getMessage(), 0, 500));
             return false;
         }
+    }
+
+    private static function logSms(string $phone, string $message, ?string $eventKey, string $status, ?string $response = null): void
+    {
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('sms_logs')) {
+                \Illuminate\Support\Facades\DB::table('sms_logs')->insert([
+                    'phone' => $phone,
+                    'message' => $message,
+                    'event_key' => $eventKey,
+                    'status' => $status,
+                    'response' => $response,
+                    'created_at' => now(),
+                ]);
+            }
+        } catch (\Throwable $e) {}
     }
 
     public static function notifyCompanyStatus(Company $company, string $status): void

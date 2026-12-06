@@ -29,7 +29,11 @@ class SmsSettingsController extends Controller
             $settings['sms_tpl_' . $key] = Setting::getValue('sms_tpl_' . $key, $tpl['default']);
         }
 
-        return view('admin.sms', compact('credit', 'events', 'templates', 'settings'));
+        $logs = \Illuminate\Support\Facades\Schema::hasTable('sms_logs')
+            ? \Illuminate\Support\Facades\DB::table('sms_logs')->latest('id')->limit(30)->get()
+            : collect();
+
+        return view('admin.sms', compact('credit', 'events', 'templates', 'settings', 'logs'));
     }
 
     public function update(Request $request)
