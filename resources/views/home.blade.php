@@ -61,6 +61,19 @@
             </picture>
           </a>
         </div>
+        @if($homeSliderBanners->count() > 1)
+          @php $secondSlide = $homeSliderBanners->values()->get(1); @endphp
+          <div class="home-slider-item" data-clone="2">
+            <a href="{{ route('banners.click', $secondSlide) }}" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
+              <picture>
+                @if($secondSlide->mobile_image)
+                  <source media="(max-width: 768px)" srcset="{{ asset($secondSlide->mobile_image) }}">
+                @endif
+                <img src="{{ asset($secondSlide->image) }}" alt="{{ $secondSlide->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+              </picture>
+            </a>
+          </div>
+        @endif
       @else
 
       <!-- آیتم ۰: کلون اسلاید ۵ (جهت چرخش بی‌نهایت بدون پرش) -->
