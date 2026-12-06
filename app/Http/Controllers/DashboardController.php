@@ -458,7 +458,7 @@ class DashboardController extends Controller
             if ($r->has('admin_note')) {
                 $company->admin_note = trim((string) $r->input('admin_note')) ?: null;
             }
-            if ($company->status === 'approved' && str_starts_with((string) $company->admin_note, 'تغییرات کاربر:')) {
+            if ($company->status === 'approved') {
                 $company->admin_note = null;
             }
         } else {

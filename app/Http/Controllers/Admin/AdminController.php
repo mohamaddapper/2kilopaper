@@ -119,9 +119,7 @@ class AdminController extends Controller
     public function approveCompany(Company $company)
     {
         $company->status = 'approved';
-        if (str_starts_with((string) $company->admin_note, 'تغییرات کاربر:')) {
-            $company->admin_note = null;
-        }
+        $company->admin_note = null;
         $company->save();
 
         AdminLog::record('company.approve', "تأیید و انتشار شرکت «{$company->name}»", 'company', $company->id);

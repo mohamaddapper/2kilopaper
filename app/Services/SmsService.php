@@ -163,8 +163,9 @@ class SmsService
             return;
         }
         $key = $status === 'approved' ? 'company_approved' : 'company_rejected';
-        $msg = self::renderTemplate($key, ['company' => $company->name, 'url' => $company->url]);
-        self::send($company->user->phone, $msg);
+        $shortUrl = url('/c/' . $company->id);
+        $msg = self::renderTemplate($key, ['company' => $company->name, 'url' => $shortUrl]);
+        self::send($company->user->phone, $msg, $key);
     }
 
     public static function notifyJobStatus(JobPosting $job, string $status): void
