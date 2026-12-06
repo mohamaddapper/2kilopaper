@@ -54,7 +54,7 @@
           const sel = document.querySelector('form select[name="position"]');
           const wrap = document.getElementById('createMobileImageWrap');
           if (!sel || !wrap) return;
-          function sync() { wrap.style.display = sel.value === 'home_hero_slider' ? '' : 'none'; }
+          function sync() { wrap.style.display = sel.value === 'home_slider' ? '' : 'none'; }
           sel.addEventListener('change', sync);
           sync();
         })();
@@ -229,10 +229,20 @@ function syncCompanyUrl(selectEl, inputId) {
     input.style.background = '#fff';
   }
 }
+function syncEditMobileImage() {
+  const pos = document.getElementById('eb_position');
+  const wrap = document.getElementById('editMobileImageWrap');
+  if (pos && wrap) wrap.style.display = pos.value === 'home_slider' ? '' : 'none';
+}
+document.addEventListener('DOMContentLoaded', function() {
+  const pos = document.getElementById('eb_position');
+  if (pos) pos.addEventListener('change', syncEditMobileImage);
+});
 function openEditBanner(b) {
   document.getElementById('editBannerForm').action = '/admin/banners/' + b.id;
   document.getElementById('eb_title').value = b.title || '';
   document.getElementById('eb_position').value = b.position || 'home_slider';
+  syncEditMobileImage();
   const companySel = document.getElementById('eb_company_id');
   companySel.value = b.company_id || '';
   document.getElementById('eb_target_url').value = b.target_url || '';
