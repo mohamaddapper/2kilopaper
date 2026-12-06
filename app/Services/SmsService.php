@@ -21,7 +21,7 @@ class SmsService
 
     public static function isEnabled(): bool
     {
-        return Setting::get('sms_enabled', '1') === '1';
+        return Setting::getValue('sms_enabled', '1') === '1';
     }
 
     public static function isEventEnabled(string $eventKey): bool
@@ -29,7 +29,7 @@ class SmsService
         if (!self::isEnabled()) {
             return false;
         }
-        return Setting::get('sms_event_' . $eventKey, '1') === '1';
+        return Setting::getValue('sms_event_' . $eventKey, '1') === '1';
     }
 
     public static function getConfig(): array
@@ -37,9 +37,9 @@ class SmsService
         $env = config('gap.sms', []);
         return [
             'driver' => $env['driver'] ?? 'melipayamak',
-            'username' => Setting::get('sms_username') ?: ($env['username'] ?? ''),
-            'password' => Setting::get('sms_password') ?: ($env['password'] ?? ''),
-            'from' => Setting::get('sms_from') ?: ($env['from'] ?? ''),
+            'username' => Setting::getValue('sms_username') ?: ($env['username'] ?? ''),
+            'password' => Setting::getValue('sms_password') ?: ($env['password'] ?? ''),
+            'from' => Setting::getValue('sms_from') ?: ($env['from'] ?? ''),
         ];
     }
 
