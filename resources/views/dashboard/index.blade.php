@@ -1217,7 +1217,7 @@
           </div>
           <div>
             <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--text)">نام شرکت <span style="font-weight:500;color:var(--muted)">(اختیاری)</span></label>
-            <input type="text" name="company_name" value="{{ $dashUser->company_name }}" placeholder="مثلاً: کارتن‌سازی ..." style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit">
+            <input type="text" name="company_name" value="{{ $dashUser->company_name }}" placeholder="مثال: ۲ کیلو کاغذ" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit">
           </div>
           <div>
             <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--text)">شماره موبایل</label>

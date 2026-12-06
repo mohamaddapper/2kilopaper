@@ -543,7 +543,7 @@
       </main>
 
       <footer style="text-align:center;padding:20px 0;color:#94a3b8;font-size:12.5px">
-        پنل مدیریت سیستم ۲ کیلو کاغذ · طراحی شده برای مدیریت B2B صنایع کاغذ، کارتن و چاپ
+        پنل مدیریت سیستم ۲ کیلو کاغذ
       </footer>
     </div>
   </div>

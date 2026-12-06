@@ -12,7 +12,7 @@
       </div>
       <div class="field">
         <label>نام شرکت <span style="color:var(--muted);font-weight:400">(اختیاری)</span></label>
-        <input name="company_name" value="{{ old('company_name') }}" placeholder="مثال: کارتن‌سازی ...">
+        <input name="company_name" value="{{ old('company_name') }}" placeholder="مثال: ۲ کیلو کاغذ">
       </div>
       @error('name')<p style="color:#c0392b">{{ $message }}</p>@enderror
     @endif
