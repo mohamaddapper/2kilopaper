@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Models\Company;
 use App\Models\JobPosting;
-use App\Models\SiteSetting;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -21,7 +21,7 @@ class SmsService
 
     public static function isEnabled(): bool
     {
-        return SiteSetting::get('sms_enabled', '1') === '1';
+        return Setting::get('sms_enabled', '1') === '1';
     }
 
     public static function isEventEnabled(string $eventKey): bool
@@ -29,7 +29,7 @@ class SmsService
         if (!self::isEnabled()) {
             return false;
         }
-        return SiteSetting::get('sms_event_' . $eventKey, '1') === '1';
+        return Setting::get('sms_event_' . $eventKey, '1') === '1';
     }
 
     public static function getConfig(): array
@@ -37,9 +37,9 @@ class SmsService
         $env = config('gap.sms', []);
         return [
             'driver' => $env['driver'] ?? 'melipayamak',
-            'username' => SiteSetting::get('sms_username') ?: ($env['username'] ?? ''),
-            'password' => SiteSetting::get('sms_password') ?: ($env['password'] ?? ''),
-            'from' => SiteSetting::get('sms_from') ?: ($env['from'] ?? ''),
+            'username' => Setting::get('sms_username') ?: ($env['username'] ?? ''),
+            'password' => Setting::get('sms_password') ?: ($env['password'] ?? ''),
+            'from' => Setting::get('sms_from') ?: ($env['from'] ?? ''),
         ];
     }
 
