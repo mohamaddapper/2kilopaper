@@ -52,6 +52,32 @@ class OtpService
         return true;
     }
 
+    public static function getCredit(): ?float
+    {
+        $c = config('gap.sms');
+        if (($c['driver'] ?? 'log') === 'log' || empty($c['username']) || empty($c['password'])) {
+            return null;
+        }
+        return \Illuminate\Support\Facades\Cache::remember('melipayamak_credit', 300, function () use ($c) {
+            try {
+                $res = Http::asForm()
+                    ->connectTimeout(5)
+                    ->timeout(8)
+                    ->withOptions(['curl' => [CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4]])
+                    ->post('https://rest.payamak-panel.com/api/SendSMS/GetCredit', [
+                        'username' => $c['username'],
+                        'password' => $c['password'],
+                    ]);
+                if ($res->successful() && (int) $res->json('RetStatus') === 1) {
+                    return (float) $res->json('Value');
+                }
+            } catch (\Throwable $e) {
+                Log::warning('Melipayamak GetCredit error: ' . $e->getMessage());
+            }
+            return null;
+        });
+    }
+
     private function deliver(string $phone, string $code): bool
     {
         $c = config('gap.sms');

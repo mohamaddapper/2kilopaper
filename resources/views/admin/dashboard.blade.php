@@ -29,6 +29,15 @@
       </div>
     </div>
 
+    @php $smsCredit = \App\Services\OtpService::getCredit(); @endphp
+    <div class="stat-card" style="border-right:4px solid #16a34a;padding:12px 14px">
+      <div class="stat-icon" style="background:#dcfce7;color:#15803d">{!! svg_icon('message', 15) !!}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">
+        <span style="font-size:13px;color:#475569;white-space:nowrap">اعتبار پیامک</span>
+        <b style="font-size:18px;color:#15803d;white-space:nowrap">{{ $smsCredit !== null ? number_format((int) $smsCredit) . ' پیامک' : 'نامشخص' }}</b>
+      </div>
+    </div>
+
     <div class="stat-card" style="border-right:4px solid #0284c7;padding:12px 14px">
       <div class="stat-icon" style="background:#e0f2fe;color:#0284c7">{!! svg_icon('building', 15) !!}</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0">

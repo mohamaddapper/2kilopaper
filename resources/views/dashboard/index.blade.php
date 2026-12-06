@@ -974,11 +974,11 @@
               <b style="font-size:20px;color:#d97706">{{ $hasActiveSub ? number_format($ownerAnalytics['bookmark_clicks']) : '•••' }}</b>
             </div>
             <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
-              <span style="font-size:12px;color:var(--muted);display:block">نمایش کارت (کل / یکتا)</span>
+              <span style="font-size:12px;color:var(--muted);display:block">نمایش شرکت (کل / یکتا)</span>
               <b style="font-size:20px;color:#0284c7">{{ $hasActiveSub ? number_format($ownerAnalytics['card_impressions_30d'] ?? 0) : '•••' }} <span style="font-size:13px;color:var(--muted);font-weight:600">/ {{ $hasActiveSub ? number_format($ownerAnalytics['card_impressions_unique_30d'] ?? 0) : '•••' }}</span></b>
             </div>
             <div style="padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)">
-              <span style="font-size:12px;color:var(--muted);display:block">کلیک کارت (کل / یکتا)</span>
+              <span style="font-size:12px;color:var(--muted);display:block">کلیک شرکت (کل / یکتا)</span>
               <b style="font-size:20px;color:#16a34a">{{ $hasActiveSub ? number_format($ownerAnalytics['card_clicks_30d'] ?? 0) : '•••' }} <span style="font-size:13px;color:var(--muted);font-weight:600">/ {{ $hasActiveSub ? number_format($ownerAnalytics['card_clicks_unique_30d'] ?? 0) : '•••' }}</span></b>
             </div>
           </div>
