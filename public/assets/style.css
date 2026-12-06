@@ -18,8 +18,9 @@ header.site{background:#fff;border-bottom:1px solid var(--border);position:stick
 .hero h1{margin:0 0 8px;font-size:28px}
 .search{display:flex;gap:8px;max-width:720px;margin:20px auto 0;flex-wrap:wrap}
 .search input,.search select{flex:1;min-width:150px;padding:11px 14px;border-radius:8px;border:0;font-family:inherit;font-size:14px}
-main{padding-top:30px;padding-bottom:48px}
+main{padding-top:20px;padding-bottom:48px}
 @media(max-width:960px){main{padding-top:16px}}
+@media(max-width:768px){.company-ad-banners{gap:10px!important}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:16px}
 @media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
