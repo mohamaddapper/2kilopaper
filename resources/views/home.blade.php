@@ -28,7 +28,21 @@
         }
       @endphp
       @if($homeSliderBanners->isNotEmpty())
-        @php $lastSlide = $homeSliderBanners->last(); $firstSlide = $homeSliderBanners->first(); @endphp
+        @php
+          $lastSlide = $homeSliderBanners->last();
+          $firstSlide = $homeSliderBanners->first();
+          $prevLastSlide = $homeSliderBanners->count() > 1 ? $homeSliderBanners->values()->get($homeSliderBanners->count() - 2) : $lastSlide;
+        @endphp
+        <div class="home-slider-item" data-clone="prev-last">
+          <a href="{{ route('banners.click', $prevLastSlide) }}" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
+            <picture>
+              @if($prevLastSlide->mobile_image)
+                <source media="(max-width: 768px)" srcset="{{ asset($prevLastSlide->mobile_image) }}">
+              @endif
+              <img src="{{ asset($prevLastSlide->image) }}" alt="{{ $prevLastSlide->title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            </picture>
+          </a>
+        </div>
         <div class="home-slider-item" data-clone="{{ $homeSliderBanners->count() }}">
           <a href="{{ route('banners.click', $lastSlide) }}" class="home-banner-card" style="padding:0;display:block;overflow:hidden">
             <picture>

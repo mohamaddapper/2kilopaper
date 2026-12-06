@@ -20,7 +20,8 @@ document.addEventListener('DOMContentLoaded', function () {
  
  if (!wrapper || !track || items.length === 0) return;
 
- let currentTrackIndex = totalRealSlides;
+ const leadingClones = items.length >= totalRealSlides + 4 ? 2 : 1;
+ let currentTrackIndex = totalRealSlides + leadingClones - 1;
  let isAnimating = false;
  let autoPlayTimer = null;
 
@@ -40,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
  const mobileRatio = isSmallMobile ? 0.88 : 0.86;
  slideW = Math.floor(wrapperW * mobileRatio);
  // نسبت ۱:۱ مربعی ۱۰۸۰ در ۱۰۸۰ در گوشی متناسب با عرض
- slideH = Math.round(slideW * (500 / 1320));
+ slideH = slideW;
  } else {
  // در دسکتاپ: اندازه بنر اسلایدی از عرض باکس اصلی سایت بیشتر نشود و دقیقاً با آن یکی باشد
  const mainContainer = document.querySelector('main.container');
@@ -133,11 +134,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
  track.addEventListener('transitionend', function () {
  isAnimating = false;
- if (currentTrackIndex === 0) {
- currentTrackIndex = totalRealSlides;
+ if (currentTrackIndex === leadingClones - 1) {
+ currentTrackIndex = totalRealSlides + leadingClones - 1;
  updatePosition(false);
- } else if (currentTrackIndex === totalRealSlides + 1) {
- currentTrackIndex = 1;
+ } else if (currentTrackIndex === totalRealSlides + leadingClones) {
+ currentTrackIndex = leadingClones;
  updatePosition(false);
  }
  });
