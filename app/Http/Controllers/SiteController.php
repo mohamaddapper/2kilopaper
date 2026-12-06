@@ -333,7 +333,9 @@ class SiteController extends Controller
 
     public function company(Request $request, $role, $category, Company $company)
     {
-        abort_unless($company->status === 'approved', 404);
+        $viewer = $request->user();
+        $canPreviewUnapproved = $viewer && ($viewer->isAdmin() || (int) $viewer->id === (int) $company->user_id);
+        abort_unless($company->status === 'approved' || $canPreviewUnapproved, 404);
 
         // اعتبارسنجی ساختار یکپارچه URL: هدایت ریدایرکت 301 در صورت عدم تطابق با نقش یا دسته اصلی
         $inputRole = urldecode((string) $role);
@@ -387,7 +389,9 @@ class SiteController extends Controller
 
     public function legacyCompany(Company $company)
     {
-        abort_unless($company->status === 'approved', 404);
+        $viewer = $request->user();
+        $canPreviewUnapproved = $viewer && ($viewer->isAdmin() || (int) $viewer->id === (int) $company->user_id);
+        abort_unless($company->status === 'approved' || $canPreviewUnapproved, 404);
         return redirect()->to($company->url, 301);
     }
 
