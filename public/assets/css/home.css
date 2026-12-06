@@ -6,7 +6,7 @@
   position: relative;
   overflow: hidden;
   margin: 0;
-  padding: 16px 0 12px;
+  padding: 20px 0 12px;
   background: transparent;
 }
 .home-slider-wrapper {
@@ -1086,7 +1086,7 @@ html, body {
 
 @media (max-width: 768px) {
   .home-slider-section {
-    padding: 24px 0 20px; /* فاصله مناسب از منوی بالای سایت در موبایل */
+    padding: 20px 0 20px; /* فاصله مناسب از منوی بالای سایت در موبایل */
   }
   .home-banner-card {
     aspect-ratio: 1 / 1;
