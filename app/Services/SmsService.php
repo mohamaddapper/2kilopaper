@@ -17,6 +17,8 @@ class SmsService
         'subscription_activated' => 'فعال‌سازی اشتراک و پرداخت موفق',
         'new_application' => 'ارسال رزومه جدید برای کارفرما',
         'job_alert' => 'اطلاع‌رسانی گوش‌به‌زنگ آگهی جدید',
+        'expiry_7d' => 'یادآوری ۷ روز مانده به پایان اشتراک / ویژه / تبلیغات',
+        'expiry_now' => 'اطلاع‌رسانی زمان پایان اشتراک / ویژه / تبلیغات',
     ];
 
     public const TEMPLATES = [
@@ -54,6 +56,16 @@ class SmsService
             'label' => 'متن پیامک گوش‌به‌زنگ آگهی جدید',
             'vars' => '{job} (عنوان آگهی)',
             'default' => "آگهی جدید مطابق گوش‌به‌زنگ شما: «{job}» در ۲ کیلو کاغذ منتشر شد.",
+        ],
+        'expiry_7d' => [
+            'label' => 'متن پیامک یادآوری ۷ روز مانده به پایان (اشتراک / ویژه / تبلیغات)',
+            'vars' => '{type} (نوع سرویس)، {company} (نام شرکت)',
+            'default' => "یادآوری: ۷ روز تا پایان {type} شرکت «{company}» در ۲ کیلو کاغذ باقی مانده است. جهت تمدید به میز کار مراجعه کنید.",
+        ],
+        'expiry_now' => [
+            'label' => 'متن پیامک زمان پایان اعتبار (اشتراک / ویژه / تبلیغات)',
+            'vars' => '{type} (نوع سرویس)، {company} (نام شرکت)',
+            'default' => "{type} شرکت «{company}» در ۲ کیلو کاغذ به پایان رسید. جهت تمدید مجدد به میز کار مراجعه کنید.",
         ],
     ];
 
@@ -199,6 +211,51 @@ class SmsService
         if (!self::isEventEnabled('job_alert') || !$user->phone) {
             return;
         }
-        self::send($user->phone, self::renderTemplate('job_alert', ['job' => $job->title]));
+        self::send($user->phone, self::renderTemplate('job_alert', ['job' => $job->title]), 'job_alert');
+    }
+
+    public static function runExpiryReminders(): array
+    {
+        $sent7d = 0;
+        $sentNow = 0;
+        $target7d = now()->addDays(7)->toDateString();
+        $today = now()->toDateString();
+
+        $checks = [
+            'subscription_expires_at' => 'اشتراک',
+            'featured_until' => 'پکیج ویژه',
+        ];
+
+        foreach ($checks as $col => $typeLabel) {
+            if (!\Illuminate\Support\Facades\Schema::hasColumn('companies', $col)) {
+                continue;
+            }
+
+            if (self::isEventEnabled('expiry_7d')) {
+                $companies7d = Company::with('user')->whereNotNull('user_id')->whereDate($col, $target7d)->get();
+                foreach ($companies7d as $c) {
+                    if (!$c->user?->phone) continue;
+                    $dedupe = "sms_rem_7d_{$col}_{$c->id}_{$target7d}";
+                    if (\Illuminate\Support\Facades\Cache::add($dedupe, 1, now()->addDays(10))) {
+                        $msg = self::renderTemplate('expiry_7d', ['type' => $typeLabel, 'company' => $c->name]);
+                        if (self::send($c->user->phone, $msg, 'expiry_7d')) $sent7d++;
+                    }
+                }
+            }
+
+            if (self::isEventEnabled('expiry_now')) {
+                $companiesNow = Company::with('user')->whereNotNull('user_id')->whereDate($col, $today)->get();
+                foreach ($companiesNow as $c) {
+                    if (!$c->user?->phone) continue;
+                    $dedupe = "sms_rem_now_{$col}_{$c->id}_{$today}";
+                    if (\Illuminate\Support\Facades\Cache::add($dedupe, 1, now()->addDays(10))) {
+                        $msg = self::renderTemplate('expiry_now', ['type' => $typeLabel, 'company' => $c->name]);
+                        if (self::send($c->user->phone, $msg, 'expiry_now')) $sentNow++;
+                    }
+                }
+            }
+        }
+
+        return ['sent_7d' => $sent7d, 'sent_now' => $sentNow];
     }
 }

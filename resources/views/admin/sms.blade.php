@@ -80,6 +80,15 @@
   </form>
 
   <div class="card" style="padding:20px;margin-top:20px">
+    <h3 style="margin:0 0 8px;font-size:16px;color:#0f172a">لینک کرون‌جاب یادآور خودکار (۷ روز مانده و زمان پایان)</h3>
+    <p style="margin:0 0 10px;font-size:13px;color:#64748b">این آدرس را در بخش <b>Cron Jobs</b> هاست cPanel روی اجرای روزی یک‌بار (مثلاً ساعت ۱۰ صبح) قرار دهید:</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input type="text" readonly value="curl -s &quot;{{ $cronUrl }}&quot;" dir="ltr" style="flex:1;min-width:260px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:#f8fafc;font-family:monospace;font-size:12.5px">
+      <a href="{{ $cronUrl }}" target="_blank" class="btn ghost small" style="padding:9px 14px;font-weight:700">اجرای دستی الان</a>
+    </div>
+  </div>
+
+  <div class="card" style="padding:20px;margin-top:20px">
     <h3 style="margin:0 0 14px;font-size:16px;color:#0f172a">گزارش آخرین پیامک‌های ارسالی</h3>
     @if(isset($logs) && $logs->isNotEmpty())
       <div style="overflow-x:auto">

@@ -114,6 +114,14 @@ Route::post('/track/card-click', function (\Illuminate\Http\Request $r) {
     \App\Services\ViewTracker::recordBatchDailyViews('company_card_click', [(int) $r->input('id')]);
     return response()->noContent();
 })->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class])->name('track.card_click');
+
+Route::get('/cron/sms-reminders', function (\Illuminate\Http\Request $r) {
+    $key = \App\Models\Setting::getValue('sms_cron_key');
+    if (!$key || $r->query('key') !== $key) {
+        abort(403);
+    }
+    return response()->json(['ok' => true] + \App\Services\SmsService::runExpiryReminders());
+})->name('cron.sms_reminders');
 Route::get('/c/{company:id}', fn(\App\Models\Company $company) => redirect()->route('company', $company, 301))->name('company.short');
 Route::get('/j/{job:id}', fn(\App\Models\JobPosting $job) => redirect()->route('jobs.show', $job, 301))->name('jobs.short');
 Route::get('/r/{resume:id}', fn(\App\Models\Resume $resume) => redirect()->route('resumes.show', $resume, 301))->name('resumes.short');

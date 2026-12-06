@@ -29,11 +29,18 @@ class SmsSettingsController extends Controller
             $settings['sms_tpl_' . $key] = Setting::getValue('sms_tpl_' . $key, $tpl['default']);
         }
 
+        $cronKey = Setting::getValue('sms_cron_key');
+        if (!$cronKey) {
+            $cronKey = \Illuminate\Support\Str::random(24);
+            Setting::setValue('sms_cron_key', $cronKey);
+        }
+        $cronUrl = route('cron.sms_reminders', ['key' => $cronKey]);
+
         $logs = \Illuminate\Support\Facades\Schema::hasTable('sms_logs')
             ? \Illuminate\Support\Facades\DB::table('sms_logs')->latest('id')->limit(30)->get()
             : collect();
 
-        return view('admin.sms', compact('credit', 'events', 'templates', 'settings', 'logs'));
+        return view('admin.sms', compact('credit', 'events', 'templates', 'settings', 'logs', 'cronUrl'));
     }
 
     public function update(Request $request)
